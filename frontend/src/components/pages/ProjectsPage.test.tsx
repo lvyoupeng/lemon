@@ -28,6 +28,19 @@ describe("ProjectsPage", () => {
     useProjectsStore.setState(useProjectsStore.getInitialState(), true);
     useAppStore.setState(useAppStore.getInitialState(), true);
     vi.restoreAllMocks();
+    window.sessionStorage.clear();
+  });
+
+
+  it("mounts the cinematic lobby opening layer on first lobby entry", async () => {
+    window.sessionStorage.clear();
+    vi.spyOn(API, "listProjects").mockResolvedValue({ projects: [] });
+
+    renderPage();
+
+    const overlay = await screen.findByTestId("studio-ritual-overlay");
+    expect(overlay).toHaveAttribute("data-variant", "lobby-opening");
+    expect(screen.getByText("PROJECT HALL"));
   });
 
   it("shows loading state while projects are being fetched", () => {

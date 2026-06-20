@@ -1,4 +1,4 @@
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
@@ -39,6 +39,7 @@ describe("LoginPage returnTo consumption", () => {
       isAuthenticated: false,
       isLoading: false,
     });
+    window.sessionStorage.clear();
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -74,6 +75,18 @@ describe("LoginPage returnTo consumption", () => {
     await waitFor(() => {
       expect(history.at(-1)).toBe("/app/projects");
     });
+  });
+
+
+  it("shows a cinematic login transition after successful authentication", async () => {
+    const { container } = renderLoginAt("/login");
+    submitLogin(container);
+
+    expect(await screen.findByTestId("studio-ritual-overlay")).toHaveAttribute(
+      "data-variant",
+      "login-entry",
+    );
+    expect(screen.getByText("STUDIO GATE")).toBeInTheDocument();
   });
 
   it("falls back to /app/projects when no ?from is present", async () => {

@@ -229,3 +229,305 @@ body {
     cursor: not-allowed;
     transform: none;
 }
+
+
+/* === Studio ritual overlays — login gate and project hall opening === */
+.studio-ritual-overlay {
+    --ritual-duration: 1400ms;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--color-text);
+    background:
+        radial-gradient(700px 420px at 50% 44%, oklch(0.34 0.05 295 / 0.35), transparent 64%),
+        radial-gradient(900px 520px at 50% 115%, oklch(0.20 0.04 75 / 0.22), transparent 60%),
+        linear-gradient(180deg, oklch(0.055 0.006 265), oklch(0.11 0.009 265) 52%, oklch(0.045 0.006 265));
+    isolation: isolate;
+    animation: studio-ritual-fade-out var(--ritual-duration) ease-in-out forwards;
+}
+
+.studio-ritual-grid {
+    position: absolute;
+    inset: -12%;
+    background:
+        linear-gradient(oklch(1 0 0 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(1 0 0 / 0.045) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(60% 58% at 50% 48%, black, transparent 72%);
+    -webkit-mask-image: radial-gradient(60% 58% at 50% 48%, black, transparent 72%);
+    transform: perspective(600px) rotateX(58deg) translateY(18%);
+    animation: studio-grid-drift var(--ritual-duration) ease-out forwards;
+}
+
+.studio-ritual-curtain {
+    position: absolute;
+    inset-block: 0;
+    width: 52vw;
+    background:
+        repeating-linear-gradient(90deg, oklch(0.105 0.012 25) 0 18px, oklch(0.055 0.010 25) 18px 30px),
+        linear-gradient(180deg, oklch(0.16 0.020 25), oklch(0.045 0.010 25));
+    box-shadow: inset 0 0 80px oklch(0 0 0 / 0.62);
+    animation-duration: var(--ritual-duration);
+    animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+    animation-fill-mode: forwards;
+    z-index: 2;
+}
+
+.studio-ritual-curtain-left {
+    left: 0;
+    transform-origin: left center;
+    animation-name: studio-curtain-left;
+}
+
+.studio-ritual-curtain-right {
+    right: 0;
+    transform-origin: right center;
+    animation-name: studio-curtain-right;
+}
+
+.studio-ritual-stage {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    width: min(940px, calc(100vw - 48px));
+    min-height: min(520px, calc(100vh - 80px));
+    grid-template-columns: minmax(260px, .9fr) minmax(300px, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 70px);
+    animation: studio-stage-rise var(--ritual-duration) cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.studio-ritual-portal {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    min-width: 260px;
+}
+
+.studio-ritual-lens {
+    position: absolute;
+    border-radius: 999px;
+    border: 1px solid oklch(0.88 0.05 295 / 0.38);
+    box-shadow:
+        0 0 0 1px oklch(1 0 0 / 0.08) inset,
+        0 0 48px oklch(0.76 0.09 295 / 0.35),
+        0 0 120px oklch(0.76 0.09 295 / 0.18);
+}
+
+.studio-ritual-lens-outer {
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(from 180deg, transparent, oklch(0.76 0.09 295 / 0.2), transparent 34%, oklch(0.84 0.10 75 / 0.16), transparent 68%, oklch(0.76 0.09 295 / 0.18), transparent);
+    animation: studio-portal-spin calc(var(--ritual-duration) * 1.35) linear forwards;
+}
+
+.studio-ritual-lens-inner {
+    width: 58%;
+    height: 58%;
+    background:
+        radial-gradient(circle at 50% 50%, oklch(0.88 0.05 295 / 0.22), transparent 48%),
+        linear-gradient(180deg, oklch(0.19 0.014 265 / 0.76), oklch(0.08 0.010 265 / 0.9));
+}
+
+.studio-ritual-monitor {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    color: var(--color-accent-2);
+    filter: drop-shadow(0 0 20px var(--color-accent-glow));
+}
+
+.studio-ritual-copy {
+    max-width: 480px;
+}
+
+.studio-ritual-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    border: 1px solid var(--color-hairline-soft);
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: oklch(0.18 0.010 265 / 0.58);
+    color: var(--color-text-2);
+    font: 600 12px/1 var(--font-sans);
+}
+
+.studio-ritual-brand img {
+    width: 18px;
+    height: 18px;
+}
+
+.studio-ritual-eyebrow,
+.studio-ritual-cue {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.studio-ritual-eyebrow {
+    margin: 0 0 10px;
+    color: var(--color-accent-2);
+}
+
+.studio-ritual-copy h2 {
+    margin: 0;
+    max-width: 11ch;
+    font-family: var(--font-editorial);
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 400;
+    line-height: .92;
+    letter-spacing: 0;
+    color: var(--color-text);
+}
+
+.studio-ritual-subtitle {
+    margin: 18px 0 0;
+    max-width: 420px;
+    color: var(--color-text-3);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.studio-ritual-cue {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: oklch(0.86 0.06 75);
+}
+
+.studio-ritual-cue svg {
+    width: 15px;
+    height: 15px;
+}
+
+.studio-ritual-card-stack {
+    position: absolute;
+    right: 4%;
+    bottom: 10%;
+    width: 190px;
+    height: 96px;
+    pointer-events: none;
+}
+
+.studio-ritual-card-stack span {
+    position: absolute;
+    inset: 0;
+    border: 1px solid oklch(1 0 0 / 0.10);
+    border-radius: 8px;
+    background:
+        linear-gradient(115deg, oklch(1 0 0 / 0.11), transparent 34%),
+        linear-gradient(180deg, oklch(0.20 0.012 265 / 0.86), oklch(0.12 0.010 265 / 0.86));
+    box-shadow: 0 18px 40px -24px oklch(0 0 0 / 0.9);
+}
+
+.studio-ritual-card-stack span:nth-child(1) { transform: translate(-32px, 12px) rotate(-10deg); }
+.studio-ritual-card-stack span:nth-child(2) { transform: translate(4px, 0) rotate(3deg); }
+.studio-ritual-card-stack span:nth-child(3) { transform: translate(38px, 18px) rotate(12deg); }
+
+.studio-ritual-skip {
+    position: absolute;
+    right: 24px;
+    bottom: 22px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--color-hairline-soft);
+    border-radius: 999px;
+    padding: 8px 12px;
+    color: var(--color-text-3);
+    background: oklch(0.12 0.008 265 / 0.62);
+    font-size: 12px;
+    transition: color 150ms, border-color 150ms, background 150ms;
+}
+
+.studio-ritual-skip:hover,
+.studio-ritual-skip:focus-visible {
+    color: var(--color-text);
+    border-color: var(--color-accent-soft);
+    background: oklch(0.18 0.010 265 / 0.78);
+    outline: none;
+}
+
+.studio-ritual-skip svg {
+    width: 14px;
+    height: 14px;
+}
+
+@keyframes studio-curtain-left {
+    0% { transform: translateX(0) scaleX(1); }
+    58%, 100% { transform: translateX(-92%) scaleX(.82); }
+}
+
+@keyframes studio-curtain-right {
+    0% { transform: translateX(0) scaleX(1); }
+    58%, 100% { transform: translateX(92%) scaleX(.82); }
+}
+
+@keyframes studio-stage-rise {
+    0% { opacity: 0; transform: translateY(18px) scale(.96); filter: blur(10px); }
+    24% { opacity: 1; filter: blur(0); }
+    74% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-12px) scale(1.04); }
+}
+
+@keyframes studio-portal-spin {
+    to { transform: rotate(310deg) scale(1.2); }
+}
+
+@keyframes studio-grid-drift {
+    to { transform: perspective(600px) rotateX(58deg) translateY(5%); }
+}
+
+@keyframes studio-ritual-fade-out {
+    0%, 72% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 720px) {
+    .studio-ritual-stage {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        text-align: center;
+        gap: 24px;
+    }
+    .studio-ritual-portal {
+        min-width: 0;
+        width: min(260px, 70vw);
+        margin-inline: auto;
+    }
+    .studio-ritual-copy h2,
+    .studio-ritual-subtitle {
+        margin-inline: auto;
+    }
+    .studio-ritual-card-stack {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .studio-ritual-overlay,
+    .studio-ritual-grid,
+    .studio-ritual-curtain,
+    .studio-ritual-stage,
+    .studio-ritual-lens-outer {
+        animation-name: none !important;
+    }
+    .studio-ritual-curtain {
+        display: none;
+    }
+    .studio-ritual-stage {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}

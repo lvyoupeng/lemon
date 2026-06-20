@@ -9,6 +9,8 @@ import { safeReturnPath } from "@/utils/safe-url";
 import { BRAND } from "@/branding";
 import type { LoginResponse, ErrorResponse } from "@/api";
 import { FieldLabel } from "@/components/ui/FieldLabel";
+import { StudioRitualOverlay } from "@/components/experience/StudioRitualOverlay";
+import { useOncePerSession } from "@/hooks/useOncePerSession";
 import {
   ACCENT_BTN_CLS,
   ACCENT_BUTTON_STYLE,
@@ -20,6 +22,7 @@ import {
 
 const POSTER_GRID_STYLE = posterGridStyle({ size: 44, maskShape: "60% 60% at 50% 35%", opacity: 0.05 });
 const AMBIENT_GLOW_STYLE = ambientGlowStyle();
+const LOGIN_RITUAL_KEY = "arcreel:studio-ritual:login-entry";
 
 export function LoginPage() {
   const { t, i18n } = useTranslation(["common", "auth"]);
@@ -27,10 +30,13 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [pendingReturnTo, setPendingReturnTo] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   const search = useSearch();
   const login = useAuthStore((s) => s.login);
   const usernameRef = useAutoFocus<HTMLInputElement>();
+  const { shouldRun: shouldRunLoginRitual, markRun: markLoginRitualRun } =
+    useOncePerSession(LOGIN_RITUAL_KEY);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -61,8 +67,12 @@ export function LoginPage() {
       login(data.access_token, username);
       // 登录成功后回跳到进入登录页前的原始地址（由 AuthGuard / 401 拦截以 ?from 传入），
       // 经 safeReturnPath 校验为站内安全路径；非法或缺失时回退到项目列表。
-      const returnTo = safeReturnPath(new URLSearchParams(search).get("from"));
-      setLocation(returnTo ?? "/app/projects");
+      const returnTo = safeReturnPath(new URLSearchParams(search).get("from")) ?? "/app/projects";
+      if (shouldRunLoginRitual) {
+        setPendingReturnTo(returnTo);
+      } else {
+        setLocation(returnTo);
+      }
     } catch (err) {
       setError(errMsg(err, t("auth:login_failed")));
     } finally {
@@ -77,6 +87,18 @@ export function LoginPage() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0" style={AMBIENT_GLOW_STYLE} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={POSTER_GRID_STYLE} />
+
+      {pendingReturnTo ? (
+        <StudioRitualOverlay
+          variant="login-entry"
+          onComplete={() => {
+            const target = pendingReturnTo;
+            markLoginRitualRun();
+            setPendingReturnTo(null);
+            setLocation(target);
+          }}
+        />
+      ) : null}
 
       <div
         className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-hairline p-8 shadow-2xl"
