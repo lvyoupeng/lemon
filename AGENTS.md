@@ -236,3 +236,29 @@ triage 状态机使用五个默认标签：`needs-triage` / `needs-info` / `read
 ### Domain docs
 
 单上下文布局：根目录 `CONTEXT.md` + `docs/adr/`。详见 `docs/agents/domain.md`。
+
+## Jax 产品二开 Git 工作流
+
+本仓库作为用户的 ArcReel 二开产品工作区时，必须遵守以下回退点规则：
+
+- `main` 只用于跟随上游 ArcReel，避免直接在 `main` 上做产品改造。
+- `jax-product-main` 是用户产品主分支；每个功能从该分支切出 `feature/<name>`。
+- 每次开始修改前先检查 `git status --short --branch`、当前分支、未提交改动和基线标签。
+- 大改前必须确认已有 baseline 标签；若没有，先创建形如 `baseline-arcreel-v0.18-before-custom` 的标签。
+- 每个“可独立解释的改动”必须单独提交，提交信息使用 Conventional Commits。
+- UI、品牌、Seedance 工作流、导出包删除/重做必须分别提交，禁止混合在同一个提交中。
+- 删除旧 Excel 分镜包必须作为单独提交，不得混入 UI 重构、品牌替换或 Seedance 工作流改造。
+- 修改后必须运行与改动范围匹配的验证，并展示 `git diff --stat` 与关键变更。
+- 默认不提交 `.env`、密钥、本地日志、部署 PID、生成缓存、`deploy/local/` 等本机部署文件。
+- 默认不自动推送远程，除非用户明确要求。
+- 禁止未经用户明确授权使用 `git reset --hard` 或 `git checkout --` 回退；撤销单个改动优先使用 `git revert <commit>` 或 `git restore --source=<commit> <path>`。
+
+常用检查命令：
+
+```bash
+git status --short --branch
+git diff --stat
+git diff --name-only
+git log --oneline -10
+```
+
