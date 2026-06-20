@@ -28,7 +28,6 @@ import { useProjectsStore } from "@/stores/projects-store";
 import { useAppStore } from "@/stores/app-store";
 import { useConfigStatusStore } from "@/stores/config-status-store";
 import { ArchiveDiagnosticsDialog } from "@/components/shared/ArchiveDiagnosticsDialog";
-import { StudioRitualOverlay } from "@/components/experience/StudioRitualOverlay";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { GlassModal } from "@/components/ui/GlassModal";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -36,7 +35,6 @@ import { SecondaryButton } from "@/components/ui/SecondaryButton";
 import { Typewriter, type TypewriterSegment } from "@/components/ui/Typewriter";
 import { WARM_TONE } from "@/utils/severity-tone";
 import { getProjectDisplayName } from "@/utils/project-display";
-import { useOncePerSession } from "@/hooks/useOncePerSession";
 import { CreateProjectModal } from "./CreateProjectModal";
 import { OpenClawModal } from "./OpenClawModal";
 import { rememberAssetLibraryReturnTo } from "./AssetLibraryPage";
@@ -50,8 +48,6 @@ import {
   type ProjectStatus,
   type ProjectSummary,
 } from "@/types";
-
-const LOBBY_RITUAL_KEY = "arcreel:studio-ritual:lobby-opening";
 
 // 项目大厅 · Darkroom
 // 设计：导演的暗房（Claude Design 交付包 ArcReel Projects B Darkroom.html）
@@ -1152,9 +1148,6 @@ export function ProjectsPage() {
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [phaseFilter, setPhaseFilter] = useState<PhaseFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const { shouldRun: shouldRunLobbyRitual, markRun: markLobbyRitualRun } =
-    useOncePerSession(LOBBY_RITUAL_KEY);
-  const [showLobbyRitual, setShowLobbyRitual] = useState(shouldRunLobbyRitual);
   const importInputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const isConfigComplete = useConfigStatusStore((s) => s.isComplete);
@@ -1382,16 +1375,6 @@ export function ProjectsPage() {
         } as CSSProperties
       }
     >
-      {showLobbyRitual ? (
-        <StudioRitualOverlay
-          variant="lobby-opening"
-          onComplete={() => {
-            markLobbyRitualRun();
-            setShowLobbyRitual(false);
-          }}
-        />
-      ) : null}
-
       <TopBar
         searchValue={searchQuery}
         onSearch={setSearchQuery}

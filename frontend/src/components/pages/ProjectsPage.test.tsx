@@ -32,15 +32,13 @@ describe("ProjectsPage", () => {
   });
 
 
-  it("mounts the cinematic lobby opening layer on first lobby entry", async () => {
-    window.sessionStorage.clear();
+  it("does not mount an automatic lobby opening layer", async () => {
     vi.spyOn(API, "listProjects").mockResolvedValue({ projects: [] });
 
     renderPage();
 
-    const overlay = await screen.findByTestId("studio-ritual-overlay");
-    expect(overlay).toHaveAttribute("data-variant", "lobby-opening");
-    expect(screen.getByText("PROJECT HALL"));
+    expect(screen.queryByTestId("studio-ritual-overlay")).not.toBeInTheDocument();
+    expect(await screen.findByText("新建项目")).toBeInTheDocument();
   });
 
   it("shows loading state while projects are being fetched", () => {

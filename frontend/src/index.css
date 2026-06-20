@@ -249,6 +249,10 @@ body {
     animation: studio-ritual-fade-out var(--ritual-duration) ease-in-out forwards;
 }
 
+.studio-ritual-overlay--manual {
+    animation: none;
+}
+
 .studio-ritual-grid {
     position: absolute;
     inset: -12%;
@@ -463,6 +467,24 @@ body {
     height: 14px;
 }
 
+.studio-ritual-overlay--manual .studio-ritual-skip {
+    right: 50%;
+    bottom: clamp(34px, 7vh, 72px);
+    transform: translateX(50%);
+    padding: 12px 18px;
+    color: oklch(0.14 0 0);
+    background: linear-gradient(180deg, var(--color-accent-2), var(--color-accent));
+    border-color: oklch(1 0 0 / 0.20);
+    box-shadow: 0 18px 44px -20px var(--color-accent-glow), inset 0 1px 0 oklch(1 0 0 / 0.35);
+    font-weight: 700;
+}
+
+.studio-ritual-overlay--manual .studio-ritual-skip:hover,
+.studio-ritual-overlay--manual .studio-ritual-skip:focus-visible {
+    color: oklch(0.10 0 0);
+    background: linear-gradient(180deg, oklch(0.94 0.04 295), var(--color-accent-2));
+}
+
 @keyframes studio-curtain-left {
     0% { transform: translateX(0) scaleX(1); }
     58%, 100% { transform: translateX(-92%) scaleX(.82); }
@@ -478,6 +500,17 @@ body {
     24% { opacity: 1; filter: blur(0); }
     74% { opacity: 1; transform: translateY(0) scale(1); }
     100% { opacity: 0; transform: translateY(-12px) scale(1.04); }
+}
+
+.studio-ritual-overlay--manual .studio-ritual-stage {
+    animation-name: studio-stage-settle;
+    animation-duration: 1800ms;
+}
+
+@keyframes studio-stage-settle {
+    0% { opacity: 0; transform: translateY(18px) scale(.96); filter: blur(10px); }
+    32% { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 @keyframes studio-portal-spin {

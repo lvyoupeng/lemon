@@ -9,6 +9,8 @@ interface StudioRitualOverlayProps {
   variant: StudioRitualVariant;
   onComplete: () => void;
   className?: string;
+  mode?: "auto" | "manual";
+  actionLabel?: string;
 }
 
 const TEST_DURATION_MS = 320;
@@ -19,9 +21,9 @@ const COPY: Record<
 > = {
   "login-entry": {
     eyebrow: "STUDIO GATE",
-    title: "Director monitor online",
-    subtitle: "Loading the production floor, storyboard rails, and live cut room.",
-    cue: "gate opening",
+    title: "故事进入制片棚",
+    subtitle: "开场影像会停在这里。确认准备好后，再进入账号登录和项目工作台。",
+    cue: "waiting for director",
   },
   "lobby-opening": {
     eyebrow: "PROJECT HALL",
@@ -41,6 +43,8 @@ export function StudioRitualOverlay({
   variant,
   onComplete,
   className = "",
+  mode = "auto",
+  actionLabel = mode === "manual" ? "开始创作" : "Skip",
 }: StudioRitualOverlayProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const copy = COPY[variant];
@@ -48,16 +52,18 @@ export function StudioRitualOverlay({
   const style = { "--ritual-duration": `${durationMs}ms` } as CSSProperties;
 
   useEffect(() => {
+    if (mode === "manual") return;
     const timer = window.setTimeout(onComplete, durationMs);
     return () => window.clearTimeout(timer);
-  }, [durationMs, onComplete]);
+  }, [durationMs, mode, onComplete]);
 
   return (
     <div
       data-testid="studio-ritual-overlay"
       data-variant={variant}
       data-reduced-motion={prefersReducedMotion ? "true" : "false"}
-      className={`studio-ritual-overlay ${className}`}
+      data-mode={mode}
+      className={`studio-ritual-overlay studio-ritual-overlay--${mode} ${className}`}
       style={style}
       role="status"
       aria-live="polite"
@@ -97,7 +103,7 @@ export function StudioRitualOverlay({
 
       <button type="button" className="studio-ritual-skip" onClick={onComplete}>
         <FastForward aria-hidden />
-        <span>Skip</span>
+        <span>{actionLabel}</span>
       </button>
     </div>
   );
