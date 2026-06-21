@@ -98,7 +98,7 @@ export function StudioRitualOverlay({
 
         <div className="studio-ritual-copy">
           <div className="studio-ritual-brand">
-            <img src="/android-chrome-192x192.png" alt="" aria-hidden />
+            <img src={BRAND.logoSrc} alt="" aria-hidden />
             <span>{BRAND.name}</span>
           </div>
           <p className="studio-ritual-eyebrow">{copy.eyebrow}</p>

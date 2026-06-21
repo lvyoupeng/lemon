@@ -50,7 +50,7 @@ import {
 } from "@/types";
 
 // 项目大厅 · Darkroom
-// 设计：导演的暗房（Claude Design 交付包 ArcReel Projects B Darkroom.html）
+// 设计：导演的暗房（Lemon Projects Darkroom）
 // 数据：仅消费 ProjectSummary 真实字段；hue 由 project.name 哈希派生
 
 type PhaseFilter = Phase | "all";
@@ -810,7 +810,7 @@ function TopBar({
       <div className="mx-auto flex max-w-[1320px] items-center gap-4 px-6 py-3">
         <div className="flex items-center gap-2.5">
           <img
-            src="/android-chrome-192x192.png"
+            src={BRAND.logoSrc}
             alt={BRAND.name}
             className="h-8 w-8 rounded-lg"
           />
