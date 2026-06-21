@@ -253,6 +253,24 @@ body {
     animation: none;
 }
 
+.studio-ritual-overlay--exiting {
+    pointer-events: none;
+    animation: studio-manual-exit var(--ritual-exit-duration) cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.studio-ritual-overlay--exiting .studio-ritual-stage {
+    animation: studio-stage-exit var(--ritual-exit-duration) cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.studio-ritual-overlay--exiting .studio-ritual-grid {
+    animation: studio-grid-exit var(--ritual-exit-duration) cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.studio-ritual-overlay--exiting .studio-ritual-skip {
+    opacity: 0;
+    transform: translateX(50%) translateY(10px) scale(.92);
+}
+
 .studio-ritual-grid {
     position: absolute;
     inset: -12%;
@@ -325,8 +343,18 @@ body {
 .studio-ritual-lens-outer {
     width: 100%;
     height: 100%;
-    background: conic-gradient(from 180deg, transparent, oklch(0.76 0.09 295 / 0.2), transparent 34%, oklch(0.84 0.10 75 / 0.16), transparent 68%, oklch(0.76 0.09 295 / 0.18), transparent);
-    animation: studio-portal-spin calc(var(--ritual-duration) * 1.35) linear forwards;
+    background: conic-gradient(from 180deg, transparent, oklch(0.76 0.09 295 / 0.22), transparent 34%, oklch(0.84 0.10 75 / 0.18), transparent 68%, oklch(0.76 0.09 295 / 0.20), transparent);
+    animation: studio-portal-spin 16s linear infinite;
+    will-change: transform;
+}
+
+.studio-ritual-lens-outer::after {
+    content: "";
+    position: absolute;
+    inset: 14%;
+    border-radius: inherit;
+    border: 1px solid oklch(1 0 0 / 0.08);
+    background: repeating-radial-gradient(circle, transparent 0 11px, oklch(1 0 0 / 0.045) 12px 13px);
 }
 
 .studio-ritual-lens-inner {
@@ -451,7 +479,7 @@ body {
     color: var(--color-text-3);
     background: oklch(0.12 0.008 265 / 0.62);
     font-size: 12px;
-    transition: color 150ms, border-color 150ms, background 150ms;
+    transition: color 220ms ease, border-color 220ms ease, background 220ms ease, transform 320ms cubic-bezier(.18, .89, .32, 1.28), box-shadow 320ms ease, padding 320ms ease;
 }
 
 .studio-ritual-skip:hover,
@@ -477,12 +505,17 @@ body {
     border-color: oklch(1 0 0 / 0.20);
     box-shadow: 0 18px 44px -20px var(--color-accent-glow), inset 0 1px 0 oklch(1 0 0 / 0.35);
     font-weight: 700;
+    transform-origin: bottom center;
+    will-change: transform;
 }
 
 .studio-ritual-overlay--manual .studio-ritual-skip:hover,
 .studio-ritual-overlay--manual .studio-ritual-skip:focus-visible {
     color: oklch(0.10 0 0);
     background: linear-gradient(180deg, oklch(0.94 0.04 295), var(--color-accent-2));
+    transform: translateX(50%) translateY(-6px) scale(1.16);
+    padding-inline: 23px;
+    box-shadow: 0 24px 58px -22px var(--color-accent-glow), 0 0 0 6px oklch(0.76 0.09 295 / 0.08), inset 0 1px 0 oklch(1 0 0 / 0.42);
 }
 
 @keyframes studio-curtain-left {
@@ -514,7 +547,23 @@ body {
 }
 
 @keyframes studio-portal-spin {
-    to { transform: rotate(310deg) scale(1.2); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes studio-manual-exit {
+    0% { opacity: 1; filter: blur(0); }
+    65% { opacity: 1; }
+    100% { opacity: 0; filter: blur(8px); visibility: hidden; }
+}
+
+@keyframes studio-stage-exit {
+    0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    100% { opacity: 0; transform: translateY(-18px) scale(1.08); filter: blur(7px); }
+}
+
+@keyframes studio-grid-exit {
+    0% { transform: perspective(600px) rotateX(58deg) translateY(5%); opacity: 1; }
+    100% { transform: perspective(600px) rotateX(58deg) translateY(-12%); opacity: .18; }
 }
 
 @keyframes studio-grid-drift {
@@ -562,5 +611,8 @@ body {
         opacity: 1;
         transform: none;
         filter: none;
+    }
+    .studio-ritual-overlay--exiting {
+        animation: studio-manual-exit var(--ritual-exit-duration) ease forwards !important;
     }
 }

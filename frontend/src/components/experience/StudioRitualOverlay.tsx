@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Clapperboard, FastForward, MonitorPlay } from "lucide-react";
 import { BRAND } from "@/branding";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -14,15 +14,15 @@ interface StudioRitualOverlayProps {
 }
 
 const TEST_DURATION_MS = 320;
+const MANUAL_EXIT_MS = 360;
 
 const COPY: Record<
   StudioRitualVariant,
-  { eyebrow: string; title: string; subtitle: string; cue: string }
+  { eyebrow: string; title: string; subtitle?: string; cue: string }
 > = {
   "login-entry": {
     eyebrow: "STUDIO GATE",
     title: "故事进入制片棚",
-    subtitle: "开场影像会停在这里。确认准备好后，再进入账号登录和项目工作台。",
     cue: "waiting for director",
   },
   "lobby-opening": {
@@ -47,9 +47,14 @@ export function StudioRitualOverlay({
   actionLabel = mode === "manual" ? "开始创作" : "Skip",
 }: StudioRitualOverlayProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [isExiting, setIsExiting] = useState(false);
   const copy = COPY[variant];
   const durationMs = durationFor(variant, prefersReducedMotion);
-  const style = { "--ritual-duration": `${durationMs}ms` } as CSSProperties;
+  const exitDurationMs = import.meta.env.MODE === "test" ? MANUAL_EXIT_MS : prefersReducedMotion ? 180 : 1050;
+  const style = {
+    "--ritual-duration": `${durationMs}ms`,
+    "--ritual-exit-duration": `${exitDurationMs}ms`,
+  } as CSSProperties;
 
   useEffect(() => {
     if (mode === "manual") return;
@@ -57,13 +62,24 @@ export function StudioRitualOverlay({
     return () => window.clearTimeout(timer);
   }, [durationMs, mode, onComplete]);
 
+  function handleAction() {
+    if (mode !== "manual") {
+      onComplete();
+      return;
+    }
+    if (isExiting) return;
+    setIsExiting(true);
+    window.setTimeout(onComplete, exitDurationMs);
+  }
+
   return (
     <div
       data-testid="studio-ritual-overlay"
       data-variant={variant}
       data-reduced-motion={prefersReducedMotion ? "true" : "false"}
       data-mode={mode}
-      className={`studio-ritual-overlay studio-ritual-overlay--${mode} ${className}`}
+      data-state={isExiting ? "exiting" : "idle"}
+      className={`studio-ritual-overlay studio-ritual-overlay--${mode} ${isExiting ? "studio-ritual-overlay--exiting" : ""} ${className}`}
       style={style}
       role="status"
       aria-live="polite"
@@ -87,7 +103,7 @@ export function StudioRitualOverlay({
           </div>
           <p className="studio-ritual-eyebrow">{copy.eyebrow}</p>
           <h2>{copy.title}</h2>
-          <p className="studio-ritual-subtitle">{copy.subtitle}</p>
+          {copy.subtitle ? <p className="studio-ritual-subtitle">{copy.subtitle}</p> : null}
           <div className="studio-ritual-cue">
             <Clapperboard aria-hidden />
             <span>{copy.cue}</span>
@@ -101,7 +117,7 @@ export function StudioRitualOverlay({
         </div>
       </div>
 
-      <button type="button" className="studio-ritual-skip" onClick={onComplete}>
+      <button type="button" className="studio-ritual-skip" onClick={handleAction} disabled={isExiting}>
         <FastForward aria-hidden />
         <span>{actionLabel}</span>
       </button>
