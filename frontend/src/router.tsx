@@ -12,6 +12,7 @@ import { ProjectSettingsPage } from "@/components/pages/ProjectSettingsPage";
 import { AssetLibraryPage } from "@/components/pages/AssetLibraryPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { PublicHomePage } from "@/pages/PublicHomePage";
 import { ToastOverlay } from "@/components/layout/ToastOverlay";
 import { API } from "@/api";
 import { useProjectsStore } from "@/stores/projects-store";
@@ -152,10 +153,8 @@ export function AppRoutes() {
         {/* Login page */}
         <Route path="/login" component={LoginPage} />
 
-        {/* Root redirects to projects list */}
-        <Route path="/">
-          <Redirect to="/app/projects" />
-        </Route>
+        {/* Public marketing home */}
+        <Route path="/" component={PublicHomePage} />
 
         {/* /app and /app/ also redirect to projects list */}
         <Route path="/app">
