@@ -1,19 +1,19 @@
 import type { CSSProperties } from "react";
 
 export const ACCENT_BUTTON_STYLE: CSSProperties = {
-  color: "oklch(0.14 0 0)",
+  color: "oklch(0.12 0.025 125)",
   background: "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))",
   boxShadow:
-    "inset 0 1px 0 oklch(1 0 0 / 0.3), 0 0 0 1px oklch(0.55 0.10 295 / 0.4), 0 6px 18px -8px var(--color-accent-glow)",
+    "inset 0 1px 0 oklch(1 0 0 / 0.38), 0 0 0 1px oklch(0.74 0.16 113 / 0.42), 0 10px 26px -14px var(--color-accent-glow)",
 };
 
 export const CARD_STYLE: CSSProperties = {
   background:
-    "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.55), oklch(0.16 0.010 265 / 0.55))",
+    "linear-gradient(180deg, oklch(0.20 0.040 126 / 0.72), oklch(0.14 0.032 130 / 0.72))",
 };
 
 export const INPUT_CLS =
-  "w-full rounded-[8px] border border-hairline bg-bg-grad-a/55 px-3 py-2 text-[13px] text-text placeholder:text-text-4 transition-colors hover:border-hairline-strong focus:border-accent/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50";
+  "w-full rounded-[8px] border border-hairline bg-bg-grad-a/45 px-3 py-2.5 text-[13px] text-text placeholder:text-text-4 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.04)] transition-colors hover:border-hairline-strong focus:border-accent/60 focus:bg-bg-grad-a/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50";
 
 const GHOST_BTN_BASE_CLS =
   "inline-flex items-center rounded-[8px] border border-hairline bg-bg-grad-a/55 text-text-2 transition-colors hover:border-hairline-strong hover:bg-bg-grad-a hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50";
@@ -24,7 +24,7 @@ export const GHOST_BTN_LG_CLS = `${GHOST_BTN_BASE_CLS} gap-2 px-3.5 py-2 text-[1
 
 export const DROPDOWN_PANEL_STYLE: CSSProperties = {
   background:
-    "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.92), oklch(0.16 0.010 265 / 0.92))",
+    "linear-gradient(180deg, oklch(0.20 0.040 126 / 0.94), oklch(0.14 0.032 130 / 0.94))",
   backdropFilter: "blur(12px)",
   WebkitBackdropFilter: "blur(12px)",
 };
@@ -80,6 +80,6 @@ export function ambientGlowStyle(opts?: AmbientGlowOptions): CSSProperties {
   const at = opts?.at ?? "50% 0%";
   const alpha = opts?.intensity ?? 0.16;
   return {
-    background: `radial-gradient(circle at ${at}, oklch(0.76 0.09 295 / ${alpha}), transparent 60%)`,
+    background: `radial-gradient(circle at ${at}, oklch(0.90 0.19 113 / ${alpha}), transparent 60%)`,
   };
 }

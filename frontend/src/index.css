@@ -3,16 +3,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    /* 工作台基础色 — oklch 系 */
-    --color-bg: oklch(0.168 0.009 265);
-    --color-bg-grad-a: oklch(0.182 0.011 270);
-    --color-bg-grad-b: oklch(0.148 0.009 260);
-    --color-surface-2: oklch(0.250 0.012 265);
+    /* 工作台基础色 — Lemon 深黑绿系 */
+    --color-bg: oklch(0.145 0.035 128);
+    --color-bg-grad-a: oklch(0.185 0.042 126);
+    --color-bg-grad-b: oklch(0.112 0.030 130);
+    --color-surface-2: oklch(0.255 0.045 122);
 
     /* 描边 */
-    --color-hairline: oklch(0.40 0.012 265 / 0.35);
-    --color-hairline-strong: oklch(0.45 0.014 265 / 0.55);
-    --color-hairline-soft: oklch(0.40 0.012 265 / 0.18);
+    --color-hairline: oklch(0.56 0.060 118 / 0.35);
+    --color-hairline-strong: oklch(0.70 0.075 112 / 0.55);
+    --color-hairline-soft: oklch(0.62 0.060 116 / 0.18);
 
     /* 文字四档 */
     --color-text: oklch(0.975 0.004 265);
@@ -20,12 +20,12 @@
     --color-text-3: oklch(0.640 0.010 265);
     --color-text-4: oklch(0.490 0.010 265);
 
-    /* Accent — 紫色 */
-    --color-accent: oklch(0.76 0.09 295);
-    --color-accent-2: oklch(0.88 0.05 295);
-    --color-accent-soft: oklch(0.76 0.09 295 / 0.22);
-    --color-accent-dim: oklch(0.76 0.09 295 / 0.12);
-    --color-accent-glow: oklch(0.76 0.09 295 / 0.35);
+    /* Accent — Lemon 黄绿色 */
+    --color-accent: oklch(0.90 0.19 113);
+    --color-accent-2: oklch(0.96 0.13 108);
+    --color-accent-soft: oklch(0.90 0.19 113 / 0.24);
+    --color-accent-dim: oklch(0.90 0.19 113 / 0.13);
+    --color-accent-glow: oklch(0.90 0.19 113 / 0.38);
 
     /* 状态色 */
     --color-good: oklch(0.78 0.10 155);
@@ -57,17 +57,17 @@
     --font-editorial: "Instrument Serif", "Songti SC", "Noto Serif SC", Georgia, serif;
 
     /* 阴影 */
-    --shadow-glow: 0 0 0 1px oklch(0.76 0.09 295 / 0.28), 0 18px 40px oklch(0 0 0 / 0.45);
+    --shadow-glow: 0 0 0 1px oklch(0.90 0.19 113 / 0.28), 0 18px 40px oklch(0 0 0 / 0.45);
 
     /* ---- Legacy aliases — 旧组件继续可用，逐步迁移 ---- */
-    --color-ink-950: oklch(0.148 0.009 260);
-    --color-ink-900: oklch(0.168 0.009 265);
-    --color-ink-850: oklch(0.182 0.011 270);
-    --color-ink-800: oklch(0.250 0.012 265);
-    --color-ink-700: oklch(0.310 0.013 265);
-    --color-neon-500: oklch(0.76 0.09 295);
-    --color-neon-400: oklch(0.82 0.07 295);
-    --color-neon-300: oklch(0.88 0.05 295);
+    --color-ink-950: oklch(0.112 0.030 130);
+    --color-ink-900: oklch(0.145 0.035 128);
+    --color-ink-850: oklch(0.185 0.042 126);
+    --color-ink-800: oklch(0.255 0.045 122);
+    --color-ink-700: oklch(0.335 0.052 120);
+    --color-neon-500: oklch(0.90 0.19 113);
+    --color-neon-400: oklch(0.94 0.16 110);
+    --color-neon-300: oklch(0.96 0.13 108);
     --color-amberx-500: oklch(0.78 0.13 70);
     --color-amberx-400: oklch(0.84 0.10 70);
     --color-amberx-300: oklch(0.90 0.08 75);
@@ -85,8 +85,8 @@ html { color-scheme: dark; }
 
 body {
     background:
-        radial-gradient(1000px 500px at 8% -10%, oklch(0.32 0.05 295 / 0.28), transparent 55%),
-        radial-gradient(900px 500px at 98% 110%, oklch(0.26 0.04 260 / 0.25), transparent 55%),
+        radial-gradient(1000px 500px at 8% -10%, oklch(0.80 0.16 112 / 0.18), transparent 55%),
+        radial-gradient(900px 500px at 98% 110%, oklch(0.36 0.09 128 / 0.30), transparent 55%),
         linear-gradient(180deg, var(--color-bg-grad-a), var(--color-bg-grad-b));
     background-attachment: fixed;
     color: var(--color-text);
@@ -138,7 +138,7 @@ body {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)];
 }
 
-/* 打字机 caret 闪烁 — 紫色 accent-2 + accent-glow */
+/* 打字机 caret 闪烁 — Lemon accent-2 + accent-glow */
 @keyframes tw-blink {
     0%, 50% { opacity: 1; }
     50.01%, 100% { opacity: 0; }
@@ -251,7 +251,7 @@ body {
     overflow: hidden;
     color: var(--color-text);
     background:
-        radial-gradient(700px 420px at 50% 44%, oklch(0.34 0.05 295 / 0.35), transparent 64%),
+        radial-gradient(700px 420px at 50% 44%, oklch(0.34 0.09 126 / 0.35), transparent 64%),
         radial-gradient(900px 520px at 50% 115%, oklch(0.20 0.04 75 / 0.22), transparent 60%),
         linear-gradient(180deg, oklch(0.055 0.006 265), oklch(0.11 0.009 265) 52%, oklch(0.045 0.006 265));
     isolation: isolate;
@@ -342,17 +342,17 @@ body {
 .studio-ritual-lens {
     position: absolute;
     border-radius: 999px;
-    border: 1px solid oklch(0.88 0.05 295 / 0.38);
+    border: 1px solid oklch(0.96 0.13 108 / 0.38);
     box-shadow:
         0 0 0 1px oklch(1 0 0 / 0.08) inset,
-        0 0 48px oklch(0.76 0.09 295 / 0.35),
-        0 0 120px oklch(0.76 0.09 295 / 0.18);
+        0 0 48px oklch(0.90 0.19 113 / 0.35),
+        0 0 120px oklch(0.90 0.19 113 / 0.18);
 }
 
 .studio-ritual-lens-outer {
     width: 100%;
     height: 100%;
-    background: conic-gradient(from 180deg, transparent, oklch(0.76 0.09 295 / 0.22), transparent 34%, oklch(0.84 0.10 75 / 0.18), transparent 68%, oklch(0.76 0.09 295 / 0.20), transparent);
+    background: conic-gradient(from 180deg, transparent, oklch(0.90 0.19 113 / 0.22), transparent 34%, oklch(0.84 0.10 75 / 0.18), transparent 68%, oklch(0.90 0.19 113 / 0.20), transparent);
     animation: studio-portal-spin 16s linear infinite;
     will-change: transform;
 }
@@ -370,7 +370,7 @@ body {
     width: 58%;
     height: 58%;
     background:
-        radial-gradient(circle at 50% 50%, oklch(0.88 0.05 295 / 0.22), transparent 48%),
+        radial-gradient(circle at 50% 50%, oklch(0.96 0.13 108 / 0.22), transparent 48%),
         linear-gradient(180deg, oklch(0.19 0.014 265 / 0.76), oklch(0.08 0.010 265 / 0.9));
 }
 
@@ -521,10 +521,10 @@ body {
 .studio-ritual-overlay--manual .studio-ritual-skip:hover,
 .studio-ritual-overlay--manual .studio-ritual-skip:focus-visible {
     color: oklch(0.10 0 0);
-    background: linear-gradient(180deg, oklch(0.94 0.04 295), var(--color-accent-2));
+    background: linear-gradient(180deg, oklch(0.98 0.10 108), var(--color-accent-2));
     transform: translateX(50%) translateY(-6px) scale(1.16);
     padding-inline: 23px;
-    box-shadow: 0 24px 58px -22px var(--color-accent-glow), 0 0 0 6px oklch(0.76 0.09 295 / 0.08), inset 0 1px 0 oklch(1 0 0 / 0.42);
+    box-shadow: 0 24px 58px -22px var(--color-accent-glow), 0 0 0 6px oklch(0.90 0.19 113 / 0.08), inset 0 1px 0 oklch(1 0 0 / 0.42);
 }
 
 @keyframes studio-curtain-left {
