@@ -359,26 +359,28 @@ export function PublicHomePage() {
             style={{
               backgroundImage: "url('/lemon-grove-gate-hero.png')",
               transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.25}px, 0) scale(${lerp(1.02, 1.62, heroPush)})`,
-              transformOrigin: "51% 43%",
+              transformOrigin: "68% 50%",
               opacity: sceneOneOpacity,
             }}
           />
           <div
             aria-hidden
-            className="absolute inset-0 z-[12] bg-[radial-gradient(circle_at_51%_43%,rgba(255,248,178,0.82),rgba(217,255,69,0.24)_10%,rgba(21,28,10,0.10)_24%,transparent_48%)]"
+            className="absolute inset-0 z-[12] bg-[radial-gradient(circle_at_68%_50%,rgba(255,248,178,0.82),rgba(217,255,69,0.24)_10%,rgba(21,28,10,0.10)_24%,transparent_48%)]"
             style={{
               opacity: reducedMotion ? 0.18 : clamp((scrollProgress - 0.08) / 0.28),
               transform: `scale(${lerp(0.48, 2.25, heroPush)})`,
+              transformOrigin: "68% 50%",
             }}
           />
           <div
             aria-hidden
             data-testid="public-home-rain-layer"
-            className="pointer-events-none absolute inset-0 z-[18] opacity-35 motion-safe:animate-[lemon-rain_780ms_linear_infinite] motion-reduce:opacity-10"
+            className="pointer-events-none absolute inset-0 z-[18] opacity-28 mix-blend-screen motion-safe:animate-[lemon-rain_9s_ease-in-out_infinite_alternate] motion-reduce:opacity-12"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(104deg, rgba(244,255,210,0.22) 0 1px, transparent 1px 22px), repeating-linear-gradient(104deg, transparent 0 12px, rgba(217,255,69,0.16) 12px 13px, transparent 13px 34px)",
-              backgroundSize: "88px 118px, 132px 168px",
+                "radial-gradient(ellipse 8px 12px at 18px 22px, rgba(255,255,255,0.82) 0 9%, rgba(213,231,218,0.38) 20%, rgba(2,7,3,0.36) 48%, transparent 62%), radial-gradient(ellipse 5px 8px at 68px 72px, rgba(255,255,255,0.66) 0 12%, rgba(220,236,228,0.30) 28%, rgba(2,7,3,0.28) 54%, transparent 68%), radial-gradient(circle at 116px 38px, rgba(255,255,255,0.58) 0 2px, rgba(5,10,8,0.22) 3px, transparent 5px), linear-gradient(180deg, transparent 0 42%, rgba(220,238,225,0.16) 45%, rgba(2,7,3,0.18) 52%, transparent 62%)",
+              backgroundSize: "190px 220px, 150px 180px, 96px 130px, 240px 260px",
+              filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.35))",
             }}
           />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(217,255,69,0.06),transparent_18%),linear-gradient(90deg,rgba(2,7,3,0.72)_0%,rgba(2,7,3,0.28)_28%,rgba(2,7,3,0.08)_50%,rgba(2,7,3,0.42)_100%),linear-gradient(180deg,rgba(2,7,3,0.18)_0%,rgba(2,7,3,0.02)_38%,rgba(2,7,3,0.78)_100%)]" />
@@ -496,7 +498,7 @@ export function PublicHomePage() {
           <div
             aria-hidden
             data-testid="public-home-gate-focus"
-            className="absolute left-1/2 top-[42%] z-10 h-[34vh] w-[24vw] min-w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d9ff45]/18 bg-[#d9ff45]/8 blur-2xl"
+            className="absolute left-[68%] top-[50%] z-10 h-[34vh] w-[24vw] min-w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d9ff45]/18 bg-[#d9ff45]/8 blur-2xl"
             style={{
               opacity: sceneOneOpacity,
               transform: `translate(-50%, -50%) scale(${lerp(0.86, 1.8, heroPush)})`,

@@ -49,8 +49,9 @@ describe("PublicHomePage", () => {
 
     expect(screen.getByTestId("public-home-hero-scene")).toHaveStyle({
       backgroundImage: expect.stringContaining("lemon-grove-gate-hero.png"),
+      transformOrigin: "68% 50%",
     });
-    expect(screen.getByTestId("public-home-gate-focus")).toBeInTheDocument();
+    expect(screen.getByTestId("public-home-gate-focus")).toHaveClass("left-[68%]", "top-[50%]");
     expect(screen.queryByLabelText("首个项目预览")).not.toBeInTheDocument();
     expect(screen.queryByText("32")).not.toBeInTheDocument();
     expect(screen.queryByText("shots in production")).not.toBeInTheDocument();
@@ -58,6 +59,8 @@ describe("PublicHomePage", () => {
     expect(screen.queryByTestId("public-home-bottom-fade")).not.toBeInTheDocument();
     expect(screen.getByTestId("public-home-rain-layer")).toHaveClass("pointer-events-none");
     expect(screen.getByTestId("public-home-rain-layer")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("public-home-rain-layer").getAttribute("style")).toContain("radial-gradient");
+    expect(screen.getByTestId("public-home-rain-layer").getAttribute("style")).not.toContain("104deg");
   });
 
   it("uses restrained handwritten typography for the first viewport copy", () => {
@@ -110,8 +113,9 @@ describe("PublicHomePage", () => {
     expect(screen.getByTestId("public-home-sticky-viewport")).toHaveClass("sticky");
     expect(screen.getByTestId("public-home-hero-scene")).toHaveStyle({
       backgroundImage: expect.stringContaining("lemon-grove-gate-hero.png"),
+      transformOrigin: "68% 50%",
     });
-    expect(screen.getByTestId("public-home-gate-focus")).toBeInTheDocument();
+    expect(screen.getByTestId("public-home-gate-focus")).toHaveClass("left-[68%]", "top-[50%]");
 
     const modules = [
       "故事导入",

@@ -146,10 +146,10 @@ body {
 
 @keyframes lemon-rain {
     from {
-        background-position: 0 0, 0 0;
+        background-position: 0 0, 24px 18px, 8px 12px, 0 0;
     }
     to {
-        background-position: -34px 118px, -52px 168px;
+        background-position: 10px 16px, 16px 30px, 2px 22px, 0 18px;
     }
 }
 
