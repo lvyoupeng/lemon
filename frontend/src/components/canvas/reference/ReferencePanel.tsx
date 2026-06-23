@@ -221,7 +221,7 @@ export function ReferencePanel({
           aria-label={t("reference_strip_add")}
           aria-expanded={pickerOpen}
           aria-controls={PICKER_ID}
-          className="focus-ring inline-flex items-center gap-1 rounded-full border border-dashed border-[var(--color-hairline-strong)] bg-[oklch(0.22_0.011_265_/_0.55)] px-2.5 py-1 text-xs text-[var(--color-text-3)] transition-colors hover:border-[var(--color-accent-soft)] hover:text-[var(--color-text)]"
+          className="focus-ring inline-flex items-center gap-1 rounded-full border border-dashed border-[var(--color-hairline-strong)] bg-white px-2.5 py-1 text-xs text-[var(--color-text-3)] transition-colors hover:bg-[oklch(0.955_0_0)] hover:text-[var(--color-text)]"
         >
           <Plus className="h-3 w-3" aria-hidden="true" />
           <span>{t("reference_strip_add")}</span>

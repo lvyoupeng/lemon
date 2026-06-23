@@ -105,37 +105,35 @@ export function AgentHandoffHint({ triggerKey, storageScope }: AgentHandoffHintP
           borderRadius: 14,
           padding: "16px 18px 14px",
           border: "1px solid var(--color-hairline)",
-          background:
-            "linear-gradient(180deg, oklch(0.22 0.014 285 / 0.96), oklch(0.18 0.011 270 / 0.94))",
-          boxShadow:
-            "0 28px 64px -24px oklch(0 0 0 / 0.85), 0 0 0 1px oklch(1 0 0 / 0.04), inset 0 1px 0 oklch(1 0 0 / 0.06)",
-          backdropFilter: "blur(16px) saturate(1.1)",
-          WebkitBackdropFilter: "blur(16px) saturate(1.1)",
+          background: "oklch(1 0 0 / 0.98)",
+          boxShadow: "0 18px 48px -34px oklch(0 0 0 / 0.30)",
+          backdropFilter: "none",
+          WebkitBackdropFilter: "none",
           overflow: "visible",
         }}
       >
-        {/* 顶部紫色发光线 */}
+        {/* Top hairline */}
         <span
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-px"
           style={{
             background:
-              "linear-gradient(90deg, transparent 6%, var(--color-accent-2) 50%, transparent 94%)",
-            opacity: 0.7,
+              "linear-gradient(90deg, transparent 6%, var(--color-hairline-strong) 50%, transparent 94%)",
+            opacity: 0.45,
             borderTopLeftRadius: 14,
             borderTopRightRadius: 14,
           }}
         />
 
-        {/* 内部扫光弧（不溢出） */}
+        {/* Subtle surface wash */}
         <span
           aria-hidden
           className="agent-handoff-arc pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 60% 100% at 50% 0%, oklch(0.86 0.18 113 / 0.18) 0%, transparent 65%)",
+              "radial-gradient(ellipse 60% 100% at 50% 0%, oklch(0.94 0 0) 0%, transparent 65%)",
             borderRadius: 14,
-            mixBlendMode: "screen",
+            mixBlendMode: "normal",
             overflow: "hidden",
           }}
         />
@@ -151,8 +149,8 @@ export function AgentHandoffHint({ triggerKey, storageScope }: AgentHandoffHintP
             height: 1.5,
             borderRadius: 999,
             background:
-              "linear-gradient(90deg, var(--color-accent-2) 0%, var(--color-accent) 100%)",
-            boxShadow: "0 0 8px var(--color-accent-glow)",
+              "linear-gradient(90deg, var(--color-hairline-strong) 0%, var(--color-text) 100%)",
+            boxShadow: "none",
           }}
         />
         <span
@@ -165,8 +163,8 @@ export function AgentHandoffHint({ triggerKey, storageScope }: AgentHandoffHintP
             height: 0,
             borderTop: "6px solid transparent",
             borderBottom: "6px solid transparent",
-            borderLeft: "8px solid var(--color-accent-2)",
-            filter: "drop-shadow(0 0 6px var(--color-accent-glow))",
+            borderLeft: "8px solid var(--color-text)",
+            filter: "none",
           }}
         />
 
@@ -177,11 +175,9 @@ export function AgentHandoffHint({ triggerKey, storageScope }: AgentHandoffHintP
               aria-hidden
               className="grid h-9 w-9 place-items-center rounded-xl"
               style={{
-                background:
-                  "linear-gradient(135deg, oklch(0.85 0.08 295), oklch(0.70 0.12 280))",
-                color: "oklch(0.14 0 0)",
-                boxShadow:
-                  "0 6px 18px -6px var(--color-accent-glow), inset 0 1px 0 oklch(1 0 0 / 0.4)",
+                background: "oklch(0.145 0 0)",
+                color: "oklch(1 0 0)",
+                boxShadow: "none",
               }}
             >
               <Sparkles className="h-[18px] w-[18px]" strokeWidth={2.2} />

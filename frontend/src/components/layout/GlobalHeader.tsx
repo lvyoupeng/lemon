@@ -177,13 +177,11 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
         style={{
           gridTemplateColumns: "minmax(0, 256px) 1fr auto",
           gap: 14,
-          background:
-            "linear-gradient(180deg, oklch(1 0 0 / 0.56), oklch(0.96 0.060 108 / 0.42))",
-          backdropFilter: "blur(16px) saturate(1.1)",
-          WebkitBackdropFilter: "blur(16px) saturate(1.1)",
+          background: "oklch(1 0 0 / 0.96)",
+          backdropFilter: "none",
+          WebkitBackdropFilter: "none",
           borderBottom: "1px solid var(--color-hairline)",
-          boxShadow:
-            "inset 0 1px 0 oklch(1 0 0 / 0.45), 0 12px 30px -26px oklch(0.38 0.08 120 / 0.42)",
+          boxShadow: "0 1px 0 oklch(1 0 0 / 0.70)",
           position: "relative",
           zIndex: 20,
         }}
@@ -224,15 +222,15 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               className="relative grid h-[30px] w-[30px] place-items-center rounded-md transition-colors focus-ring"
               style={{
                 color: notificationDrawerOpen
-                  ? "var(--color-accent-2)"
+                  ? "var(--color-text)"
                   : "var(--color-text-3)",
                 background: notificationDrawerOpen
-                  ? "var(--color-accent-dim)"
+                  ? "oklch(0.935 0 0)"
                   : "transparent",
               }}
               onMouseEnter={(e) => {
                 if (!notificationDrawerOpen)
-                  e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
+                  e.currentTarget.style.background = "oklch(0.955 0 0)";
               }}
               onMouseLeave={(e) => {
                 if (!notificationDrawerOpen) e.currentTarget.style.background = "transparent";
@@ -269,8 +267,8 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               className="inline-flex items-center gap-2 rounded-md px-2.5 py-[5px] text-[11.5px] transition-colors focus-ring"
               style={{
                 background: usageDrawerOpen
-                  ? "var(--color-accent-dim)"
-                  : "oklch(1 0 0 / 0.36)",
+                  ? "oklch(0.935 0 0)"
+                  : "oklch(1 0 0)",
                 border: "1px solid var(--color-hairline-soft)",
                 color: "var(--color-text-2)",
               }}
@@ -328,12 +326,12 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               onClick={() => setTaskHudOpen(!taskHudOpen)}
               className="relative grid h-[30px] w-[30px] place-items-center rounded-md transition-colors focus-ring"
               style={{
-                color: taskHudOpen ? "var(--color-accent-2)" : "var(--color-text-3)",
-                background: taskHudOpen ? "var(--color-accent-dim)" : "transparent",
+                color: taskHudOpen ? "var(--color-text)" : "var(--color-text-3)",
+                background: taskHudOpen ? "oklch(0.935 0 0)" : "transparent",
               }}
               onMouseEnter={(e) => {
                 if (!taskHudOpen)
-                  e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
+                  e.currentTarget.style.background = "oklch(0.955 0 0)";
               }}
               onMouseLeave={(e) => {
                 if (!taskHudOpen) e.currentTarget.style.background = "transparent";
@@ -348,7 +346,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               {runningCount > 0 && (
                 <span
                   className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold"
-                  style={{ background: "var(--color-accent)", color: "oklch(0.14 0 0)" }}
+                  style={{ background: "oklch(0.145 0 0)", color: "oklch(1 0 0)" }}
                 >
                   {runningCount}
                 </span>
@@ -363,7 +361,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
             style={{ background: "var(--color-hairline)" }}
           />
 
-          {/* Export — accent CTA */}
+          {/* Export */}
           <div className="relative" ref={exportAnchorRef}>
             <button
               type="button"
@@ -371,11 +369,9 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               disabled={!currentProjectName || exportingProject}
               className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-ring disabled:cursor-not-allowed disabled:opacity-50"
               style={{
-                background:
-                  "linear-gradient(180deg, var(--color-accent), var(--color-accent-2))",
-                color: "oklch(0.15 0 0)",
-                boxShadow:
-                  "inset 0 1px 0 oklch(1 0 0 / 0.42), 0 0 0 1px var(--color-accent-soft), 0 10px 24px -14px var(--color-accent-glow)",
+                background: "oklch(0.145 0 0)",
+                color: "oklch(1 0 0)",
+                boxShadow: "0 10px 24px -18px oklch(0 0 0 / 0.35)",
               }}
               title={t("dashboard:export_project_zip")}
               aria-label={t("dashboard:export_project_zip")}
@@ -412,7 +408,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
             className="grid h-[30px] w-[30px] place-items-center rounded-md transition-colors focus-ring"
             style={{ color: "var(--color-text-3)" }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
+              e.currentTarget.style.background = "oklch(0.955 0 0)";
               e.currentTarget.style.color = "var(--color-text)";
             }}
             onMouseLeave={(e) => {
@@ -438,7 +434,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
             className="relative grid h-[30px] w-[30px] place-items-center rounded-md transition-colors focus-ring"
             style={{ color: "var(--color-text-3)" }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
+              e.currentTarget.style.background = "oklch(0.955 0 0)";
               e.currentTarget.style.color = "var(--color-text)";
             }}
             onMouseLeave={(e) => {

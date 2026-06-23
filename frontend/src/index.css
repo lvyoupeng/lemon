@@ -116,6 +116,27 @@ body {
     --shadow-glow: 0 0 0 1px oklch(0.80 0.12 113 / 0.22), 0 18px 42px oklch(0 0 0 / 0.10);
 }
 
+.apple-workspace-theme {
+    color-scheme: light;
+    --color-bg: oklch(0.985 0 0);
+    --color-bg-grad-a: oklch(1 0 0);
+    --color-bg-grad-b: oklch(0.965 0 0);
+    --color-surface-2: oklch(0.955 0 0);
+    --color-hairline: oklch(0.845 0 0);
+    --color-hairline-strong: oklch(0.700 0 0);
+    --color-hairline-soft: oklch(0.905 0 0);
+    --color-text: oklch(0.145 0 0);
+    --color-text-2: oklch(0.320 0 0);
+    --color-text-3: oklch(0.500 0 0);
+    --color-text-4: oklch(0.640 0 0);
+    --color-accent: oklch(0.145 0 0);
+    --color-accent-2: oklch(0.145 0 0);
+    --color-accent-soft: oklch(0.145 0 0 / 0.16);
+    --color-accent-dim: oklch(0.935 0 0);
+    --color-accent-glow: oklch(0 0 0 / 0.10);
+    --shadow-glow: 0 10px 28px oklch(0 0 0 / 0.08);
+}
+
 .agent-dark-theme {
     color-scheme: dark;
     --color-bg: oklch(0.145 0.035 128);
@@ -198,13 +219,13 @@ body {
 
 /* 玻璃面板 — GlassModal / GlassPopover 的内容容器样式 */
 .arc-glass-panel {
-    background: linear-gradient(180deg, oklch(0.21 0.012 265 / 0.96), oklch(0.18 0.010 265 / 0.96));
+    background: oklch(1 0 0 / 0.98);
     border: 1px solid var(--color-hairline);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow:
-        0 24px 60px -12px oklch(0 0 0 / 0.6),
-        inset 0 1px 0 oklch(1 0 0 / 0.05);
+        0 18px 48px -36px oklch(0 0 0 / 0.28),
+        inset 0 1px 0 oklch(1 0 0 / 0.80);
 }
 
 /* 顶部 hairline 渐变线（accent 默认 / warm 用 data-tone="warm"） */
@@ -232,14 +253,14 @@ body {
 
 /* 玻璃次按钮（Cancel / 普通操作） */
 .arc-btn-secondary {
-    color: var(--color-text-3);
+    color: var(--color-text-2);
     border: 1px solid var(--color-hairline);
-    background: oklch(0.22 0.011 265 / 0.5);
+    background: oklch(1 0 0);
     transition: color 150ms, background 150ms, border-color 150ms;
 }
 .arc-btn-secondary:hover:not(:disabled) {
     color: var(--color-text);
-    background: oklch(0.26 0.013 265 / 0.7);
+    background: oklch(0.965 0 0);
     border-color: var(--color-hairline-strong);
 }
 .arc-btn-secondary:disabled {
@@ -249,12 +270,9 @@ body {
 
 /* 主按钮 CTA — accent 默认，warm/danger 用 data-tone */
 .arc-btn-primary {
-    color: oklch(0.14 0 0);
-    background: linear-gradient(135deg, var(--color-accent-2), var(--color-accent));
-    box-shadow:
-        inset 0 1px 0 oklch(1 0 0 / 0.35),
-        0 6px 18px -6px var(--color-accent-glow),
-        0 0 0 1px var(--color-accent-soft);
+    color: oklch(1 0 0);
+    background: oklch(0.145 0 0);
+    box-shadow: 0 10px 24px -18px oklch(0 0 0 / 0.35);
     transition: transform 150ms, opacity 150ms;
 }
 .arc-btn-primary[data-tone="warm"] {
@@ -272,7 +290,46 @@ body {
         0 0 0 1px var(--color-danger-ring);
 }
 .arc-btn-primary:hover:not(:disabled) {
-    transform: translateY(-1px);
+    transform: none;
+    background: oklch(0.245 0 0);
+}
+
+.apple-workspace-theme .markdown-body,
+.apple-workspace-theme .markdown-body * {
+    color: var(--color-text);
+}
+
+.apple-workspace-theme .markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    background: oklch(1 0 0);
+    color: var(--color-text);
+}
+
+.apple-workspace-theme .markdown-body th,
+.apple-workspace-theme .markdown-body td {
+    border: 1px solid var(--color-hairline);
+    padding: 0.5rem 0.65rem;
+    background: oklch(1 0 0);
+    color: var(--color-text);
+}
+
+.apple-workspace-theme .markdown-body th {
+    background: oklch(0.94 0 0);
+    font-weight: 600;
+}
+
+.apple-workspace-theme .markdown-body code {
+    border-radius: 6px;
+    background: oklch(0.94 0 0);
+    color: var(--color-text);
+}
+
+.apple-workspace-theme .markdown-body pre {
+    border: 1px solid var(--color-hairline);
+    border-radius: 10px;
+    background: oklch(0.96 0 0);
+    color: var(--color-text);
 }
 .arc-btn-primary:disabled {
     opacity: 0.4;

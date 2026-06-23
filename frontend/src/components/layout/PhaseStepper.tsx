@@ -6,8 +6,7 @@ interface PhaseStepperProps {
 }
 
 /**
- * 顶栏阶段步进器：胶囊样式（圆形号 + 标签 + 短分隔线）。
- * 当前阶段高亮 accent 紫色，已完成阶段显示弱化的连接线。
+ * 顶栏阶段步进器：Apple 式浅色胶囊，避免顶部文字被深色背景压住。
  */
 export function PhaseStepper({ currentPhase }: PhaseStepperProps) {
   const { t } = useTranslation("dashboard");
@@ -18,9 +17,9 @@ export function PhaseStepper({ currentPhase }: PhaseStepperProps) {
       <div
         className="inline-flex items-center gap-px rounded-full p-[3px]"
         style={{
-          background: "oklch(0.17 0.010 265 / 0.6)",
+          background: "oklch(1 0 0)",
           border: "1px solid var(--color-hairline)",
-          boxShadow: "inset 0 1px 2px oklch(0 0 0 / 0.25)",
+          boxShadow: "0 8px 20px -18px oklch(0 0 0 / 0.22)",
         }}
       >
         {PHASE_ORDER.map((phase, idx) => {
@@ -36,9 +35,8 @@ export function PhaseStepper({ currentPhase }: PhaseStepperProps) {
                   isActive
                     ? {
                         color: "var(--color-text)",
-                        background: "linear-gradient(180deg, oklch(0.98 0.004 95), oklch(0.90 0.006 95))",
-                        boxShadow:
-                          "0 0 0 1px var(--color-hairline-strong), 0 1px 2px oklch(0 0 0 / 0.3)",
+                        background: "oklch(0.935 0 0)",
+                        boxShadow: "0 0 0 1px var(--color-hairline-strong)",
                       }
                     : { color: "var(--color-text-3)", background: "transparent" }
                 }
@@ -48,12 +46,12 @@ export function PhaseStepper({ currentPhase }: PhaseStepperProps) {
                   style={
                     isActive
                       ? {
-                          background: "var(--color-accent)",
-                          color: "oklch(0.12 0 0)",
-                          boxShadow: "0 0 8px -1px var(--color-accent-glow)",
+                          background: "oklch(0.145 0 0)",
+                          color: "oklch(1 0 0)",
+                          boxShadow: "none",
                         }
                       : {
-                          background: "oklch(0.32 0.012 265)",
+                          background: "oklch(0.88 0 0)",
                           color: "var(--color-text-3)",
                         }
                   }
@@ -69,7 +67,7 @@ export function PhaseStepper({ currentPhase }: PhaseStepperProps) {
                   style={{
                     background:
                       isPastOrActive || nextIsActive
-                        ? "var(--color-accent-soft)"
+                        ? "oklch(0.70 0 0)"
                         : "var(--color-hairline-soft)",
                   }}
                 />
