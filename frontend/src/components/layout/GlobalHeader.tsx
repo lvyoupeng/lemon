@@ -178,11 +178,12 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
           gridTemplateColumns: "minmax(0, 256px) 1fr auto",
           gap: 14,
           background:
-            "linear-gradient(180deg, oklch(0.21 0.011 265 / 0.85), oklch(0.19 0.010 265 / 0.75))",
+            "linear-gradient(180deg, oklch(1 0 0 / 0.56), oklch(0.96 0.060 108 / 0.42))",
           backdropFilter: "blur(16px) saturate(1.1)",
           WebkitBackdropFilter: "blur(16px) saturate(1.1)",
           borderBottom: "1px solid var(--color-hairline)",
-          boxShadow: "0 1px 0 0 oklch(1 0 0 / 0.02) inset",
+          boxShadow:
+            "inset 0 1px 0 oklch(1 0 0 / 0.45), 0 12px 30px -26px oklch(0.38 0.08 120 / 0.42)",
           position: "relative",
           zIndex: 20,
         }}
@@ -231,7 +232,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               }}
               onMouseEnter={(e) => {
                 if (!notificationDrawerOpen)
-                  e.currentTarget.style.background = "oklch(0.28 0.012 265 / 0.6)";
+                  e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
               }}
               onMouseLeave={(e) => {
                 if (!notificationDrawerOpen) e.currentTarget.style.background = "transparent";
@@ -269,7 +270,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               style={{
                 background: usageDrawerOpen
                   ? "var(--color-accent-dim)"
-                  : "oklch(0.22 0.011 265 / 0.5)",
+                  : "oklch(1 0 0 / 0.36)",
                 border: "1px solid var(--color-hairline-soft)",
                 color: "var(--color-text-2)",
               }}
@@ -332,7 +333,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               }}
               onMouseEnter={(e) => {
                 if (!taskHudOpen)
-                  e.currentTarget.style.background = "oklch(0.28 0.012 265 / 0.6)";
+                  e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
               }}
               onMouseLeave={(e) => {
                 if (!taskHudOpen) e.currentTarget.style.background = "transparent";
@@ -371,10 +372,10 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-ring disabled:cursor-not-allowed disabled:opacity-50"
               style={{
                 background:
-                  "linear-gradient(180deg, oklch(0.82 0.09 295), oklch(0.72 0.09 295))",
+                  "linear-gradient(180deg, var(--color-accent), var(--color-accent-2))",
                 color: "oklch(0.15 0 0)",
                 boxShadow:
-                  "inset 0 1px 0 oklch(1 0 0 / 0.3), 0 0 0 1px oklch(0.55 0.10 295 / 0.4), 0 4px 14px -6px var(--color-accent-glow)",
+                  "inset 0 1px 0 oklch(1 0 0 / 0.42), 0 0 0 1px var(--color-accent-soft), 0 10px 24px -14px var(--color-accent-glow)",
               }}
               title={t("dashboard:export_project_zip")}
               aria-label={t("dashboard:export_project_zip")}
@@ -411,7 +412,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
             className="grid h-[30px] w-[30px] place-items-center rounded-md transition-colors focus-ring"
             style={{ color: "var(--color-text-3)" }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "oklch(0.28 0.012 265 / 0.6)";
+              e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
               e.currentTarget.style.color = "var(--color-text)";
             }}
             onMouseLeave={(e) => {
@@ -437,7 +438,7 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
             className="relative grid h-[30px] w-[30px] place-items-center rounded-md transition-colors focus-ring"
             style={{ color: "var(--color-text-3)" }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "oklch(0.28 0.012 265 / 0.6)";
+              e.currentTarget.style.background = "oklch(1 0 0 / 0.42)";
               e.currentTarget.style.color = "var(--color-text)";
             }}
             onMouseLeave={(e) => {

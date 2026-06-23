@@ -97,16 +97,16 @@ function AppWorkspaceShell({ children }: { children: ReactNode }) {
   return (
     <div
       data-testid="app-workspace-background"
-      className="relative min-h-screen overflow-hidden bg-bg text-text"
+      className="lemon-workspace-theme relative min-h-screen overflow-hidden bg-bg text-text"
     >
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-70"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-95"
         style={WORKSPACE_BACKGROUND_STYLE}
       />
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_15%_8%,oklch(0.91_0.18_112_/_0.16),transparent_28%),radial-gradient(circle_at_88%_92%,oklch(0.88_0.15_110_/_0.12),transparent_26%),linear-gradient(180deg,oklch(0.075_0.022_132_/_0.40),oklch(0.055_0.018_132_/_0.76))]"
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_10%_5%,oklch(1_0_0_/_0.38),transparent_30%),radial-gradient(circle_at_82%_10%,oklch(0.96_0.14_108_/_0.30),transparent_28%),linear-gradient(180deg,oklch(1_0_0_/_0.28),oklch(0.96_0.055_108_/_0.42))]"
       />
       <div className="relative z-10 min-h-screen">{children}</div>
     </div>

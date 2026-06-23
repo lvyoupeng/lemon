@@ -105,6 +105,8 @@ describe("LoginPage returnTo consumption", () => {
 
     expect(ambient?.getAttribute("style")).toContain("oklch(0.9 0.19 113");
     expect(ambient?.getAttribute("style")).not.toContain("oklch(0.76 0.09 295");
-    expect(screen.getByTestId("login-page")).toHaveClass("bg-bg");
+    expect(screen.getByTestId("login-page")).toHaveClass("lemon-workspace-theme", "bg-bg");
+    expect(screen.getByTestId("login-auth-card").getAttribute("style")).toContain("oklch(1 0 0");
+    expect(screen.getByTestId("login-auth-card").getAttribute("style")).not.toContain("oklch(0.20 0.040");
   });
 });

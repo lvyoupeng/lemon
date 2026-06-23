@@ -77,6 +77,21 @@ describe("ProjectsPage", () => {
             episodes_summary: { total: 1, scripted: 1, in_production: 1, completed: 0 },
           },
         },
+        {
+          name: "library-demo",
+          title: "Library Demo",
+          style: "Anime",
+          style_template_id: null,
+          thumbnail: null,
+          status: {
+            current_phase: "setup",
+            phase_progress: 0.2,
+            characters: { total: 1, completed: 0 },
+            scenes: { total: 1, completed: 0 },
+            props: { total: 1, completed: 0 },
+            episodes_summary: { total: 1, scripted: 0, in_production: 0, completed: 0 },
+          },
+        },
       ],
     });
 
@@ -88,6 +103,9 @@ describe("ProjectsPage", () => {
     expect(screen.getAllByText("商业动画 京都").length).toBeGreaterThan(0);
     expect(screen.getAllByText("制作中").length).toBeGreaterThan(0);
     expect(screen.getByText("50%")).toBeInTheDocument();
+    expect(screen.getByTestId("projects-lobby").getAttribute("style")).not.toContain("295");
+    expect(screen.getByTestId("now-editing-glass-card").getAttribute("style")).toContain("oklch(1 0 0");
+    expect(screen.getAllByTestId("project-glass-card").length).toBeGreaterThan(0);
   });
 
   it("shows 自定义风格 label when project has style_image but no template_id", async () => {

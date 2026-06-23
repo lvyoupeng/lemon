@@ -68,6 +68,7 @@ describe("AppRoutes", () => {
     renderAt("/app");
     expect(await screen.findByTestId("projects-page")).toBeInTheDocument();
     expect(screen.getByTestId("app-workspace-background")).toBeInTheDocument();
+    expect(screen.getByTestId("app-workspace-background")).toHaveClass("lemon-workspace-theme");
     expect(screen.getByTestId("app-workspace-background").innerHTML).toContain("lemon-workspace-bg.png");
   });
 

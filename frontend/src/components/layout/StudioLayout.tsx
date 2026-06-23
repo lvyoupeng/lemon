@@ -152,18 +152,20 @@ export function StudioLayout({ children }: StudioLayoutProps) {
       <GlobalHeader onNavigateBack={() => setLocation("~/app/projects")} />
       <div className="flex flex-1 overflow-hidden">
         <AssetSidebar />
-        <main className="flex-1 overflow-hidden">
+        <main className="flex-1 overflow-hidden bg-white/10 backdrop-blur-[2px]">
           {children}
         </main>
         <div
-          className={`relative shrink-0 overflow-hidden ${
+          data-testid="agent-dark-workspace"
+          className={`agent-dark-theme relative shrink-0 overflow-hidden ${
             isResizing
               ? "transition-[min-width,border-color]"
               : "transition-[width,min-width,border-color] duration-300 ease-in-out"
           }`}
           style={{
             width: assistantPanelOpen ? displayedPanelWidth : 0,
-            background: "oklch(0.19 0.011 250 / 0.5)",
+            background:
+              "linear-gradient(180deg, oklch(0.16 0.026 128 / 0.96), oklch(0.10 0.020 132 / 0.98))",
             borderLeft: assistantPanelOpen
               ? "1px solid var(--color-hairline)"
               : "1px solid transparent",
@@ -206,7 +208,7 @@ export function StudioLayout({ children }: StudioLayoutProps) {
         }`}
         style={{
           background:
-            "linear-gradient(135deg, var(--color-accent), oklch(0.60 0.10 280))",
+            "linear-gradient(135deg, var(--color-accent), var(--color-accent-2))",
           color: "oklch(0.12 0 0)",
           boxShadow:
             "0 0 0 1px oklch(1 0 0 / 0.1), 0 6px 20px -6px var(--color-accent-glow)",

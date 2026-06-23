@@ -14,6 +14,7 @@ import {
   ACCENT_BUTTON_STYLE,
   CARD_STYLE,
   INPUT_CLS,
+  LEMON_GLASS_STRONG_STYLE,
   ambientGlowStyle,
   posterGridStyle,
 } from "@/components/ui/darkroom-tokens";
@@ -76,7 +77,7 @@ export function LoginPage() {
   return (
     <div
       data-testid="login-page"
-      className="relative min-h-screen overflow-hidden bg-bg px-4 py-6 text-text sm:px-8 lg:px-12"
+      className="lemon-workspace-theme relative min-h-screen overflow-hidden bg-bg px-4 py-6 text-text sm:px-8 lg:px-12"
     >
       <div
         aria-hidden
@@ -84,7 +85,7 @@ export function LoginPage() {
         className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-90"
         style={LOGIN_BACKGROUND_STYLE}
       />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,oklch(0.12_0.038_126_/_0.60),oklch(0.99_0.018_108_/_0.22)_52%,oklch(0.99_0.030_112_/_0.64))]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,oklch(0.98_0.055_108_/_0.48),oklch(1_0_0_/_0.18)_52%,oklch(0.99_0.030_112_/_0.54))]" />
       <div
         aria-hidden
         data-testid="login-ambient-glow"
@@ -96,7 +97,8 @@ export function LoginPage() {
       <div className="relative z-10 mx-auto grid min-h-[calc(100vh-3rem)] w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <section
           data-testid="login-brand-panel"
-          className="relative overflow-hidden rounded-[28px] border border-hairline-soft bg-[linear-gradient(135deg,oklch(0.96_0.07_110_/_0.13),oklch(0.20_0.050_126_/_0.82)_45%,oklch(0.12_0.032_130_/_0.92))] p-7 shadow-[0_28px_80px_-48px_oklch(0_0_0_/_0.9)] sm:p-10 lg:min-h-[620px]"
+          className="relative overflow-hidden rounded-[28px] border border-hairline-soft p-7 sm:p-10 lg:min-h-[620px]"
+          style={LEMON_GLASS_STRONG_STYLE}
         >
           <div aria-hidden className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-accent/22 blur-3xl" />
           <div aria-hidden className="absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-accent-soft blur-3xl" />
@@ -139,7 +141,7 @@ export function LoginPage() {
         <section className="flex justify-center lg:justify-end">
           <div
             data-testid="login-auth-card"
-            className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-hairline p-8 shadow-[0_28px_80px_-42px_oklch(0_0_0_/_0.88)] sm:p-10"
+            className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-hairline p-8 sm:p-10"
             style={CARD_STYLE}
           >
             <div aria-hidden className="absolute inset-x-8 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--color-accent-soft),transparent)]" />

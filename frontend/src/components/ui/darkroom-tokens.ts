@@ -9,14 +9,39 @@ export const ACCENT_BUTTON_STYLE: CSSProperties = {
 
 export const CARD_STYLE: CSSProperties = {
   background:
-    "linear-gradient(180deg, oklch(0.20 0.040 126 / 0.72), oklch(0.14 0.032 130 / 0.72))",
+    "linear-gradient(180deg, oklch(1 0 0 / 0.58), oklch(0.96 0.055 108 / 0.44))",
+  borderColor: "var(--color-hairline)",
+  backdropFilter: "blur(22px) saturate(1.35)",
+  WebkitBackdropFilter: "blur(22px) saturate(1.35)",
+  boxShadow:
+    "inset 0 1px 0 oklch(1 0 0 / 0.55), 0 24px 70px -44px oklch(0.42 0.07 120 / 0.45)",
+};
+
+export const LEMON_GLASS_STYLE: CSSProperties = {
+  background:
+    "linear-gradient(180deg, oklch(1 0 0 / 0.46), oklch(0.96 0.060 108 / 0.34))",
+  borderColor: "var(--color-hairline)",
+  backdropFilter: "blur(20px) saturate(1.28)",
+  WebkitBackdropFilter: "blur(20px) saturate(1.28)",
+  boxShadow:
+    "inset 0 1px 0 oklch(1 0 0 / 0.42), 0 22px 60px -42px oklch(0.40 0.08 120 / 0.42)",
+};
+
+export const LEMON_GLASS_STRONG_STYLE: CSSProperties = {
+  background:
+    "linear-gradient(180deg, oklch(1 0 0 / 0.68), oklch(0.96 0.062 108 / 0.52))",
+  borderColor: "var(--color-hairline-strong)",
+  backdropFilter: "blur(26px) saturate(1.42)",
+  WebkitBackdropFilter: "blur(26px) saturate(1.42)",
+  boxShadow:
+    "inset 0 1px 0 oklch(1 0 0 / 0.62), 0 26px 80px -48px oklch(0.38 0.08 120 / 0.48)",
 };
 
 export const INPUT_CLS =
-  "w-full rounded-[8px] border border-hairline bg-bg-grad-a/45 px-3 py-2.5 text-[13px] text-text placeholder:text-text-4 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.04)] transition-colors hover:border-hairline-strong focus:border-accent/60 focus:bg-bg-grad-a/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50";
+  "w-full rounded-[8px] border border-hairline bg-white/45 px-3 py-2.5 text-[13px] text-text placeholder:text-text-4 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.38)] backdrop-blur transition-colors hover:border-hairline-strong focus:border-accent/60 focus:bg-white/62 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50";
 
 const GHOST_BTN_BASE_CLS =
-  "inline-flex items-center rounded-[8px] border border-hairline bg-bg-grad-a/55 text-text-2 transition-colors hover:border-hairline-strong hover:bg-bg-grad-a hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-[8px] border border-hairline bg-white/38 text-text-2 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.32)] backdrop-blur transition-colors hover:border-hairline-strong hover:bg-white/58 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50";
 
 export const GHOST_BTN_CLS = `${GHOST_BTN_BASE_CLS} gap-1.5 px-3 py-1.5 text-[12px]`;
 
@@ -24,9 +49,10 @@ export const GHOST_BTN_LG_CLS = `${GHOST_BTN_BASE_CLS} gap-2 px-3.5 py-2 text-[1
 
 export const DROPDOWN_PANEL_STYLE: CSSProperties = {
   background:
-    "linear-gradient(180deg, oklch(0.20 0.040 126 / 0.94), oklch(0.14 0.032 130 / 0.94))",
-  backdropFilter: "blur(12px)",
-  WebkitBackdropFilter: "blur(12px)",
+    "linear-gradient(180deg, oklch(1 0 0 / 0.84), oklch(0.95 0.055 108 / 0.76))",
+  backdropFilter: "blur(18px) saturate(1.3)",
+  WebkitBackdropFilter: "blur(18px) saturate(1.3)",
+  boxShadow: "0 18px 45px -30px oklch(0.34 0.06 120 / 0.5)",
 };
 
 const ACCENT_BTN_BASE_CLS =
