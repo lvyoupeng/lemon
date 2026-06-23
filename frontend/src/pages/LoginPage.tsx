@@ -100,13 +100,13 @@ export function LoginPage() {
           className="relative overflow-hidden rounded-[28px] border border-hairline-soft p-7 sm:p-10 lg:min-h-[620px]"
           style={LEMON_GLASS_STRONG_STYLE}
         >
-          <div aria-hidden className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-accent/22 blur-3xl" />
-          <div aria-hidden className="absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-accent-soft blur-3xl" />
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,oklch(0.96_0.13_108_/_0.22),transparent_30%),linear-gradient(120deg,transparent,oklch(1_0_0_/_0.08),transparent)]" />
+          <div aria-hidden className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-white/45 blur-3xl" />
+          <div aria-hidden className="absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-white/35 blur-3xl" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(120deg,oklch(1_0_0_/_0.78),oklch(0.985_0.004_95_/_0.70))]" />
 
           <div className="relative flex min-h-[500px] flex-col justify-between lg:min-h-[540px]">
             <div>
-              <div className="inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/8 px-4 py-2 text-[13px] font-bold text-text shadow-[inset_0_1px_0_oklch(1_0_0_/_0.10)] backdrop-blur">
+              <div className="inline-flex items-center gap-3 rounded-full border border-hairline-soft bg-white/80 px-4 py-2 text-[13px] font-bold text-text shadow-[inset_0_1px_0_oklch(1_0_0_/_0.60)] backdrop-blur">
                 <img src={BRAND.logoSrc} alt={BRAND.name} className="h-8 w-8" />
                 <span>{BRAND.name}</span>
               </div>
@@ -126,7 +126,7 @@ export function LoginPage() {
               {["Script", "Frames", "Assets", "Video"].map((label) => (
                 <div
                   key={label}
-                  className="rounded-[16px] border border-white/10 bg-white/8 px-4 py-4 text-left shadow-[inset_0_1px_0_oklch(1_0_0_/_0.08)] backdrop-blur"
+                  className="rounded-[16px] border border-hairline-soft bg-white/78 px-4 py-4 text-left shadow-[inset_0_1px_0_oklch(1_0_0_/_0.58)] backdrop-blur"
                 >
                   <div className="h-1.5 w-8 rounded-full bg-accent" />
                   <div className="mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-text-3">

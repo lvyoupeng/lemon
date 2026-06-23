@@ -33,7 +33,7 @@ interface WelcomeCanvasProps {
 }
 
 const CARD_BG =
-  "linear-gradient(180deg, oklch(0.22 0.012 265 / 0.55), oklch(0.19 0.010 265 / 0.40))";
+  "linear-gradient(180deg, oklch(1 0 0 / 0.82), oklch(0.965 0.004 95))";
 const CARD_SHADOW =
   "inset 0 1px 0 oklch(1 0 0 / 0.04), 0 8px 24px -10px oklch(0 0 0 / 0.5)";
 
@@ -228,7 +228,7 @@ export function WelcomeCanvas({
                 ? "1px dashed var(--color-accent-soft)"
                 : "1px dashed var(--color-hairline)",
               background: isDragging
-                ? "linear-gradient(180deg, oklch(0.76 0.09 295 / 0.12), oklch(0.76 0.09 295 / 0.04))"
+                ? "linear-gradient(180deg, oklch(0.86 0.18 113 / 0.10), oklch(0.86 0.18 113 / 0.04))"
                 : CARD_BG,
               boxShadow: isDragging
                 ? "0 0 0 4px var(--color-accent-dim), inset 0 1px 0 oklch(1 0 0 / 0.04)"
@@ -250,7 +250,7 @@ export function WelcomeCanvas({
               style={{
                 background: isDragging
                   ? "var(--color-accent-dim)"
-                  : "oklch(0.20 0.011 265 / 0.6)",
+                  : "oklch(1 0 0 / 0.82)",
                 border: isDragging
                   ? "1px solid var(--color-accent-soft)"
                   : "1px solid var(--color-hairline-soft)",
@@ -321,7 +321,7 @@ export function WelcomeCanvas({
                   style={{
                     border: "1px solid var(--color-hairline-soft)",
                     background:
-                      "linear-gradient(180deg, oklch(0.21 0.011 265 / 0.5), oklch(0.18 0.010 265 / 0.35))",
+                      "linear-gradient(180deg, oklch(1 0 0 / 0.82), oklch(0.965 0.004 95))",
                     boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.03)",
                   }}
                 >
@@ -396,7 +396,7 @@ export function WelcomeCanvas({
                   key={f}
                   className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px]"
                   style={{
-                    background: "oklch(0.18 0.010 265 / 0.45)",
+                    background: "oklch(0.965 0.004 95)",
                     border: "1px solid var(--color-hairline-soft)",
                     color: "var(--color-text-2)",
                   }}
@@ -516,7 +516,7 @@ export function WelcomeCanvas({
           style={{
             border: "1px solid var(--color-accent-soft)",
             background:
-              "linear-gradient(180deg, oklch(0.76 0.09 295 / 0.10), oklch(0.76 0.09 295 / 0.04))",
+              "linear-gradient(180deg, oklch(0.86 0.18 113 / 0.08), oklch(0.86 0.18 113 / 0.04))",
             boxShadow:
               "0 0 0 1px var(--color-accent-dim), inset 0 1px 0 oklch(1 0 0 / 0.05)",
           }}
@@ -548,7 +548,7 @@ export function WelcomeCanvas({
           </p>
           <div
             className="relative mx-auto mt-5 h-1 w-56 overflow-hidden rounded-full"
-            style={{ background: "oklch(0.16 0.010 265 / 0.7)" }}
+            style={{ background: "oklch(0.965 0.004 95)" }}
           >
             <div
               className="absolute inset-y-0 w-1/3 rounded-full animate-progress-pulse"

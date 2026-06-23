@@ -73,8 +73,8 @@ interface PhaseTone {
 
 const PHASE_TONE: Record<Phase, PhaseTone> = {
   setup: {
-    dot: "oklch(0.64 0.020 265)",
-    text: "oklch(0.78 0.010 265)",
+    dot: "oklch(0.62 0.006 95)",
+    text: "oklch(0.38 0.006 95)",
     glow: "transparent",
   },
   worldbuilding: {
@@ -188,7 +188,7 @@ function Poster({ project, styleLabel, large = false }: PosterProps) {
         width: "100%",
         aspectRatio: aspect,
         borderRadius: radius,
-        background: `radial-gradient(120% 80% at 30% 30%, oklch(0.55 0.15 ${hue1}) 0%, oklch(0.28 0.08 ${(hue1 + 10) % 360}) 45%, oklch(0.14 0.02 265) 100%)`,
+        background: `radial-gradient(120% 80% at 30% 30%, oklch(0.72 0.12 ${hue1}) 0%, oklch(0.50 0.08 ${(hue1 + 10) % 360}) 45%, oklch(0.94 0.006 95) 100%)`,
         boxShadow: "inset 0 0 0 1px oklch(1 0 0 / 0.06)",
       }}
     >
@@ -281,7 +281,7 @@ function episodeDotColor(
     return { bg: "var(--color-accent)", glow: "0 0 6px var(--color-accent-glow)" };
   }
   if (i < scriptedEnd) return { bg: "oklch(0.55 0.010 265)" };
-  return { bg: "oklch(0.22 0.011 265)" };
+  return { bg: "oklch(0.86 0.006 95)" };
 }
 
 function EpisodeStrip({ summary }: { summary: ProjectStatus["episodes_summary"] }) {
@@ -701,7 +701,7 @@ function PlaceholderTile({ onClick, title, kicker, icon, ariaLabel }: Placeholde
           style={{
             aspectRatio: "2 / 1",
             background:
-              "radial-gradient(120% 80% at 30% 30%, oklch(0.94 0.14 108 / 0.42) 0%, transparent 60%), oklch(1 0 0 / 0.30)",
+              "radial-gradient(120% 80% at 30% 30%, oklch(0.94 0.12 108 / 0.18) 0%, transparent 60%), oklch(1 0 0 / 0.72)",
           }}
         >
           <div className="flex flex-col items-center gap-2.5 transition-transform motion-safe:group-hover:-translate-y-0.5">
@@ -809,7 +809,7 @@ function TopBar({
       className="sticky top-0 z-30"
       style={{
         background:
-          "linear-gradient(180deg, oklch(1 0 0 / 0.58), oklch(0.96 0.060 108 / 0.42))",
+          "linear-gradient(180deg, oklch(1 0 0 / 0.92), oklch(0.985 0.004 95 / 0.88))",
         backdropFilter: "blur(28px) saturate(1.5)",
         WebkitBackdropFilter: "blur(28px) saturate(1.5)",
         borderBottom: "1px solid var(--color-hairline)",
@@ -1382,7 +1382,7 @@ export function ProjectsPage() {
           // FilterPills 的 sticky top 读这个变量；TopBar = logo h-8 (32) + py-3 (24) + 1px border
           "--lobby-topbar-h": "57px",
           background:
-            "radial-gradient(1100px 540px at 8% -10%, oklch(0.98 0.14 108 / 0.34), transparent 55%), radial-gradient(900px 500px at 100% 110%, oklch(0.88 0.12 112 / 0.24), transparent 55%), linear-gradient(180deg, oklch(1 0 0 / 0.20), oklch(0.94 0.060 108 / 0.28))",
+            "radial-gradient(900px 440px at 10% -12%, oklch(1 0 0 / 0.72), transparent 58%), linear-gradient(180deg, oklch(0.995 0.003 95 / 0.94), oklch(0.965 0.010 96 / 0.90))",
         } as CSSProperties
       }
     >

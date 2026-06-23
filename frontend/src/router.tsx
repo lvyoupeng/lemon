@@ -101,12 +101,13 @@ function AppWorkspaceShell({ children }: { children: ReactNode }) {
     >
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-95"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-[0.14]"
         style={WORKSPACE_BACKGROUND_STYLE}
       />
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_10%_5%,oklch(1_0_0_/_0.38),transparent_30%),radial-gradient(circle_at_82%_10%,oklch(0.96_0.14_108_/_0.30),transparent_28%),linear-gradient(180deg,oklch(1_0_0_/_0.28),oklch(0.96_0.055_108_/_0.42))]"
+        data-testid="workspace-whitewash"
+        className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(180deg,oklch(0.995_0.003_95_/_0.88),oklch(0.965_0.010_96_/_0.94))]"
       />
       <div className="relative z-10 min-h-screen">{children}</div>
     </div>

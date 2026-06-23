@@ -36,7 +36,7 @@ export function PhaseStepper({ currentPhase }: PhaseStepperProps) {
                   isActive
                     ? {
                         color: "var(--color-text)",
-                        background: "linear-gradient(180deg, oklch(0.30 0.012 265), oklch(0.26 0.012 265))",
+                        background: "linear-gradient(180deg, oklch(0.98 0.004 95), oklch(0.90 0.006 95))",
                         boxShadow:
                           "0 0 0 1px var(--color-hairline-strong), 0 1px 2px oklch(0 0 0 / 0.3)",
                       }

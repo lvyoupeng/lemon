@@ -39,17 +39,16 @@ export function ChatMessage({ message }: ChatMessageProps) {
     ? {
         marginLeft: "auto",
         maxWidth: "85%",
-        background:
-          "linear-gradient(180deg, var(--color-accent-dim), oklch(0.76 0.09 295 / 0.06))",
+        background: "oklch(0.96 0.035 112)",
         border: "1px solid var(--color-accent-soft)",
       }
     : isSystem
       ? {
-          background: "oklch(0.22 0.011 265 / 0.5)",
+          background: "oklch(0.965 0.004 95)",
           border: "1px solid var(--color-hairline-soft)",
         }
       : {
-          background: "oklch(0.21 0.012 265 / 0.5)",
+          background: "oklch(1 0 0)",
           border: "1px solid var(--color-hairline-soft)",
         };
 

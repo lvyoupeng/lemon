@@ -696,7 +696,7 @@ export function OverviewCanvas({ projectName, projectData }: OverviewCanvasProps
                         style={{
                           border: "1px solid var(--color-hairline-soft)",
                           background:
-                            "linear-gradient(180deg, oklch(0.21 0.011 265 / 0.5), oklch(0.18 0.010 265 / 0.35))",
+                            "linear-gradient(180deg, oklch(1 0 0 / 0.82), oklch(0.965 0.004 95))",
                           boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.03)",
                         }}
                       >

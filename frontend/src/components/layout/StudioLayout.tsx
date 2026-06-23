@@ -156,16 +156,15 @@ export function StudioLayout({ children }: StudioLayoutProps) {
           {children}
         </main>
         <div
-          data-testid="agent-dark-workspace"
-          className={`agent-dark-theme relative shrink-0 overflow-hidden ${
+          data-testid="agent-light-workspace"
+          className={`relative shrink-0 overflow-hidden ${
             isResizing
               ? "transition-[min-width,border-color]"
               : "transition-[width,min-width,border-color] duration-300 ease-in-out"
           }`}
           style={{
             width: assistantPanelOpen ? displayedPanelWidth : 0,
-            background:
-              "linear-gradient(180deg, oklch(0.16 0.026 128 / 0.96), oklch(0.10 0.020 132 / 0.98))",
+            background: "oklch(1 0 0 / 0.92)",
             borderLeft: assistantPanelOpen
               ? "1px solid var(--color-hairline)"
               : "1px solid transparent",

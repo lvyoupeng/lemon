@@ -97,23 +97,23 @@ body {
 
 .lemon-workspace-theme {
     color-scheme: light;
-    --color-bg: oklch(0.965 0.052 108);
-    --color-bg-grad-a: oklch(0.985 0.040 106);
-    --color-bg-grad-b: oklch(0.925 0.070 112);
-    --color-surface-2: oklch(0.94 0.055 112);
-    --color-hairline: oklch(0.58 0.095 112 / 0.32);
-    --color-hairline-strong: oklch(0.50 0.105 112 / 0.48);
-    --color-hairline-soft: oklch(0.64 0.090 112 / 0.18);
-    --color-text: oklch(0.205 0.052 126);
-    --color-text-2: oklch(0.315 0.044 126);
-    --color-text-3: oklch(0.455 0.034 126);
-    --color-text-4: oklch(0.585 0.026 126);
-    --color-accent: oklch(0.91 0.20 113);
-    --color-accent-2: oklch(0.42 0.115 122);
-    --color-accent-soft: oklch(0.88 0.18 113 / 0.34);
-    --color-accent-dim: oklch(0.93 0.13 110 / 0.36);
-    --color-accent-glow: oklch(0.86 0.18 113 / 0.36);
-    --shadow-glow: 0 0 0 1px oklch(0.76 0.15 112 / 0.24), 0 18px 42px oklch(0.44 0.08 112 / 0.16);
+    --color-bg: oklch(0.985 0.006 95);
+    --color-bg-grad-a: oklch(0.995 0.003 95);
+    --color-bg-grad-b: oklch(0.965 0.010 96);
+    --color-surface-2: oklch(0.955 0.006 95);
+    --color-hairline: oklch(0.835 0.010 95);
+    --color-hairline-strong: oklch(0.720 0.014 95);
+    --color-hairline-soft: oklch(0.885 0.008 95);
+    --color-text: oklch(0.165 0.008 95);
+    --color-text-2: oklch(0.335 0.010 95);
+    --color-text-3: oklch(0.520 0.010 95);
+    --color-text-4: oklch(0.650 0.008 95);
+    --color-accent: oklch(0.86 0.18 113);
+    --color-accent-2: oklch(0.72 0.16 113);
+    --color-accent-soft: oklch(0.86 0.18 113 / 0.34);
+    --color-accent-dim: oklch(0.90 0.16 113 / 0.24);
+    --color-accent-glow: oklch(0.80 0.16 113 / 0.22);
+    --shadow-glow: 0 0 0 1px oklch(0.80 0.12 113 / 0.22), 0 18px 42px oklch(0 0 0 / 0.10);
 }
 
 .agent-dark-theme {
