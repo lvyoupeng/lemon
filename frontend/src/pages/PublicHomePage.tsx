@@ -127,51 +127,29 @@ type ProductModule = {
   color: string;
 };
 
-function ArcModuleCard({
+function ProductionModuleCard({
   index,
   module,
-  progress,
-  isMobile,
 }: {
   index: number;
   module: ProductModule;
-  progress: number;
-  isMobile: boolean;
 }) {
-  const cardSpacingDeg = isMobile ? 13 : 9;
-  const centerIndex = 4;
-  const arcRadius = isMobile ? 660 : 1040;
-  const cardWidth = isMobile ? 158 : 218;
-  const cardHeight = isMobile ? 174 : 230;
-  const rotationOffset = lerp(0, 74, clamp((progress - 0.7) / 0.3));
-  const baseDeg = (index - centerIndex) * cardSpacingDeg;
-  const deg = baseDeg - rotationOffset + centerIndex * cardSpacingDeg;
-  const rad = (deg * Math.PI) / 180;
-  const x = Math.sin(rad) * arcRadius;
-  const y = arcRadius - Math.cos(rad) * arcRadius;
-  const bottomAnchor = isMobile ? 122 : 180;
-
   return (
     <article
-      className="absolute grid content-between rounded-[22px] border border-[#16210c]/20 p-4 shadow-[0_22px_52px_-28px_rgba(21,23,11,0.5)] md:rounded-[26px] md:p-5"
-      style={{
-        width: cardWidth,
-        height: cardHeight,
-        left: `calc(50% + ${x}px - ${cardWidth / 2}px)`,
-        bottom: -y + bottomAnchor,
-        transform: `rotate(${deg}deg)`,
-        transformOrigin: `${cardWidth / 2}px ${arcRadius}px`,
-        background: module.color,
-      }}
+      className="group grid min-h-[132px] content-between rounded-[18px] border border-white/18 bg-[#101707]/68 p-4 text-left shadow-[0_22px_48px_-30px_rgba(0,0,0,0.82)] backdrop-blur-md transition hover:-translate-y-1 hover:bg-[#162008]/76 md:min-h-[158px] md:p-5"
+      style={{ transitionDelay: `${index * 34}ms` }}
     >
-      <span className="grid h-7 w-7 place-items-center rounded-full border border-[#263016]/25 font-mono text-[10px] text-[#263016]/70">
+      <span
+        className="grid h-8 w-8 place-items-center rounded-full border border-white/18 font-mono text-[10px] font-bold text-[#15170b] shadow-[0_0_24px_rgba(217,255,69,0.22)]"
+        style={{ background: module.color }}
+      >
         {String(index + 1).padStart(2, "0")}
       </span>
       <div>
-        <h3 className="text-[22px] font-black leading-none tracking-[-0.06em] text-[#202311] md:text-[30px]">
+        <h3 className="text-[19px] font-black leading-none tracking-[-0.045em] text-[#f8f6ea] md:text-[24px]">
           {module.title}
         </h3>
-        <p className="mt-3 text-[12px] leading-5 text-[#263016]/68 md:text-[15px] md:leading-6">{module.desc}</p>
+        <p className="mt-3 text-[12px] leading-5 text-[#f8f6ea]/68 md:text-[14px] md:leading-6">{module.desc}</p>
       </div>
     </article>
   );
@@ -335,11 +313,13 @@ export function PublicHomePage() {
     [t],
   );
 
-  const sceneOneOpacity = reducedMotion ? 1 : clamp(1 - scrollProgress / 0.34);
-  const sceneTwoOpacity = reducedMotion ? 1 : clamp((scrollProgress - 0.42) / 0.24);
+  const sceneOneOpacity = reducedMotion ? 1 : clamp(1 - (scrollProgress - 0.44) / 0.2);
+  const sceneTwoOpacity = reducedMotion ? 1 : clamp((scrollProgress - 0.2) / 0.42);
+  const workflowContentOpacity = reducedMotion ? 1 : clamp((scrollProgress - 0.6) / 0.12);
   const parallaxX = mouse.x * 10;
   const parallaxY = mouse.y * 7;
-  const heroPush = clamp(scrollProgress / 0.42);
+  const heroPush = clamp(scrollProgress / 0.62);
+  const portalDepth = reducedMotion ? 1 : clamp((scrollProgress - 0.16) / 0.5);
 
   return (
     <main
@@ -358,7 +338,7 @@ export function PublicHomePage() {
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage: "url('/lemon-grove-gate-hero.png')",
-              transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.25}px, 0) scale(${lerp(1.02, 1.62, heroPush)})`,
+              transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.25}px, 0) scale(${lerp(1.02, 2.28, heroPush)})`,
               transformOrigin: "68% 50%",
               opacity: sceneOneOpacity,
             }}
@@ -367,8 +347,8 @@ export function PublicHomePage() {
             aria-hidden
             className="absolute inset-0 z-[12] bg-[radial-gradient(circle_at_68%_50%,rgba(255,248,178,0.82),rgba(217,255,69,0.24)_10%,rgba(21,28,10,0.10)_24%,transparent_48%)]"
             style={{
-              opacity: reducedMotion ? 0.18 : clamp((scrollProgress - 0.08) / 0.28),
-              transform: `scale(${lerp(0.48, 2.25, heroPush)})`,
+              opacity: reducedMotion ? 0.18 : clamp((scrollProgress - 0.08) / 0.28) * clamp(1 - (scrollProgress - 0.62) / 0.14),
+              transform: `scale(${lerp(0.48, 2.7, heroPush)})`,
               transformOrigin: "68% 50%",
             }}
           />
@@ -507,7 +487,7 @@ export function PublicHomePage() {
 
           <section
             id="workflow"
-            className="absolute inset-0 z-40 flex flex-col items-center overflow-hidden px-5 pt-[12vh] text-center"
+            className="absolute inset-0 z-40 flex flex-col justify-end overflow-hidden px-5 pb-[5vh] pt-[10vh] text-center sm:px-8 lg:px-10"
             style={{ opacity: sceneTwoOpacity, pointerEvents: sceneTwoOpacity > 0.2 ? "auto" : "none" }}
           >
             <div
@@ -517,46 +497,54 @@ export function PublicHomePage() {
               style={{
                 backgroundImage: "url('/lemon-grove-workflow-bg.png')",
                 opacity: sceneTwoOpacity,
-                transform: `scale(${lerp(1.08, 1, sceneTwoOpacity)})`,
-                transformOrigin: "50% 48%",
+                filter: "saturate(1.22) contrast(1.08) brightness(0.92)",
+                transform: `translate3d(${lerp(42, 0, portalDepth)}px, ${lerp(8, 0, portalDepth)}px, 0) scale(${lerp(1.46, 1.02, portalDepth)})`,
+                transformOrigin: "68% 50%",
               }}
             />
             <div
               aria-hidden
               data-testid="public-home-workflow-veil"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,248,178,0.10),transparent_28%),linear-gradient(180deg,rgba(248,246,234,0.28)_0%,rgba(248,246,234,0.58)_54%,rgba(248,246,234,0.78)_100%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_30%,rgba(255,248,178,0.08),transparent_30%),linear-gradient(180deg,rgba(4,10,3,0.06)_0%,rgba(4,10,3,0.12)_48%,rgba(4,10,3,0.58)_100%)]"
             />
             <div
-              className="relative z-10 max-w-3xl"
-              style={{ transform: `translateY(${lerp(28, 0, sceneTwoOpacity)}px)` }}
+              data-testid="public-home-workflow-heading"
+              className="relative z-10 mx-auto mb-auto mt-[4vh] max-w-3xl"
+              style={{
+                opacity: workflowContentOpacity,
+                transform: `translateY(${lerp(22, 0, workflowContentOpacity)}px)`,
+              }}
             >
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#607018]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#d9ff45]/78">
                 {t("public_home.modules.eyebrow")}
               </p>
-              <h2 className="mt-4 text-[clamp(2.4rem,7vw,5rem)] font-black leading-[0.95] tracking-[-0.075em] text-[#111307]">
+              <h2 className="mt-3 text-[clamp(2rem,5vw,3.9rem)] font-black leading-[0.95] tracking-[-0.065em] text-[#f8f6ea] drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
                 {t("public_home.modules.title")}
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-[16px] leading-7 text-[#4a4c35] sm:text-[19px] sm:leading-8">
-                {t("public_home.modules.subtitle")}
-              </p>
             </div>
 
             <div
-              className="relative z-10 mt-8 h-[270px] w-full md:h-[370px]"
+              data-testid="public-home-module-rail"
+              className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
               aria-label={t("public_home.modules.title")}
+              style={{
+                opacity: workflowContentOpacity,
+                transform: `translateY(${lerp(38, 0, workflowContentOpacity)}px)`,
+              }}
             >
               {productModules.map((module, index) => (
-                <ArcModuleCard
+                <ProductionModuleCard
                   key={module.key}
                   index={index}
                   module={module}
-                  progress={reducedMotion ? 1 : scrollProgress}
-                  isMobile={isMobile}
                 />
               ))}
             </div>
 
-            <div className="relative z-10 mt-3 flex flex-col gap-3 sm:flex-row">
+            <div
+              className="relative z-10 mx-auto mt-5 flex flex-col gap-3 sm:flex-row"
+              style={{ opacity: workflowContentOpacity }}
+            >
               <Link
                 href={loginReturnToProjects}
                 data-testid="public-home-workflow-start"

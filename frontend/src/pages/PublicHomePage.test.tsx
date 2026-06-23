@@ -117,9 +117,13 @@ describe("PublicHomePage", () => {
     });
     expect(screen.getByTestId("public-home-workflow-scene")).toHaveStyle({
       backgroundImage: expect.stringContaining("lemon-grove-workflow-bg.png"),
+      transformOrigin: "68% 50%",
     });
+    expect(screen.getByTestId("public-home-workflow-scene").getAttribute("style")).toContain("saturate(1.22)");
     expect(screen.getByTestId("public-home-workflow-veil")).toHaveClass("pointer-events-none");
     expect(screen.getByTestId("public-home-gate-focus")).toHaveClass("left-[68%]", "top-[50%]");
+    expect(screen.getByTestId("public-home-module-rail")).toHaveClass("grid", "lg:grid-cols-5");
+    expect(screen.queryByText(/每张卡都是短剧创作者能检查的真实制作材料/)).not.toBeInTheDocument();
 
     const modules = [
       "故事导入",
