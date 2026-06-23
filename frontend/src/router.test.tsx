@@ -67,6 +67,8 @@ describe("AppRoutes", () => {
   it("redirects /app to /app/projects", async () => {
     renderAt("/app");
     expect(await screen.findByTestId("projects-page")).toBeInTheDocument();
+    expect(screen.getByTestId("app-workspace-background")).toBeInTheDocument();
+    expect(screen.getByTestId("app-workspace-background").innerHTML).toContain("lemon-workspace-bg.png");
   });
 
   it("renders 404 for unknown routes", () => {

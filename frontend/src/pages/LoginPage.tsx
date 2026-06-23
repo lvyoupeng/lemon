@@ -20,6 +20,9 @@ import {
 
 const POSTER_GRID_STYLE = posterGridStyle({ size: 44, maskShape: "60% 60% at 50% 35%", opacity: 0.05 });
 const AMBIENT_GLOW_STYLE = ambientGlowStyle();
+const LOGIN_BACKGROUND_STYLE = {
+  backgroundImage: "url('/lemon-login-bg.png')",
+};
 
 export function LoginPage() {
   const { t, i18n } = useTranslation(["common", "auth"]);
@@ -75,7 +78,19 @@ export function LoginPage() {
       data-testid="login-page"
       className="relative min-h-screen overflow-hidden bg-bg px-4 py-6 text-text sm:px-8 lg:px-12"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={AMBIENT_GLOW_STYLE} />
+      <div
+        aria-hidden
+        data-testid="login-background-image"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-90"
+        style={LOGIN_BACKGROUND_STYLE}
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,oklch(0.12_0.038_126_/_0.60),oklch(0.99_0.018_108_/_0.22)_52%,oklch(0.99_0.030_112_/_0.64))]" />
+      <div
+        aria-hidden
+        data-testid="login-ambient-glow"
+        className="pointer-events-none absolute inset-0"
+        style={AMBIENT_GLOW_STYLE}
+      />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={POSTER_GRID_STYLE} />
 
       <div className="relative z-10 mx-auto grid min-h-[calc(100vh-3rem)] w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">

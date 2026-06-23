@@ -81,6 +81,7 @@ describe("LoginPage returnTo consumption", () => {
 
     expect(screen.queryByTestId("studio-ritual-overlay")).not.toBeInTheDocument();
     expect(screen.queryByText("STUDIO GATE")).not.toBeInTheDocument();
+    expect(screen.getByTestId("login-background-image").getAttribute("style")).toContain("lemon-login-bg.png");
     expect(screen.getByTestId("login-brand-panel")).toBeInTheDocument();
     expect(screen.getByTestId("login-auth-card")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Lemon" })).toBeInTheDocument();
@@ -99,8 +100,8 @@ describe("LoginPage returnTo consumption", () => {
   });
 
   it("uses Lemon theme styling instead of the old purple accent on the login surface", () => {
-    const { container } = renderLoginAt("/login");
-    const ambient = container.querySelector<HTMLElement>('[aria-hidden="true"]');
+    renderLoginAt("/login");
+    const ambient = screen.getByTestId("login-ambient-glow");
 
     expect(ambient?.getAttribute("style")).toContain("oklch(0.9 0.19 113");
     expect(ambient?.getAttribute("style")).not.toContain("oklch(0.76 0.09 295");

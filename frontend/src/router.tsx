@@ -1,6 +1,6 @@
 // router.tsx — Route definitions for the studio layout
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Route, Switch, Redirect, useParams } from "wouter";
 import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
@@ -19,6 +19,10 @@ import { useProjectsStore } from "@/stores/projects-store";
 import { useAssistantStore } from "@/stores/assistant-store";
 import { useAuthStore } from "@/stores/auth-store";
 import { useConfigStatusStore } from "@/stores/config-status-store";
+
+const WORKSPACE_BACKGROUND_STYLE = {
+  backgroundImage: "url('/lemon-workspace-bg.png')",
+};
 
 // ---------------------------------------------------------------------------
 // ConfigStatusLoader — 登录后集中拉取一次配置完整性状态
@@ -59,7 +63,7 @@ function ConfigStatusLoader() {
 // AuthGuard — redirects to /login when not authenticated
 // ---------------------------------------------------------------------------
 
-function AuthGuard({ children }: { children: React.ReactNode }) {
+function AuthGuard({ children }: { children: ReactNode }) {
   const { isAuthenticated, isLoading } = useAuthStore();
   const { t } = useTranslation("common");
 
@@ -87,6 +91,34 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
   }
 
   return <>{children}</>;
+}
+
+function AppWorkspaceShell({ children }: { children: ReactNode }) {
+  return (
+    <div
+      data-testid="app-workspace-background"
+      className="relative min-h-screen overflow-hidden bg-bg text-text"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-70"
+        style={WORKSPACE_BACKGROUND_STYLE}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_15%_8%,oklch(0.91_0.18_112_/_0.16),transparent_28%),radial-gradient(circle_at_88%_92%,oklch(0.88_0.15_110_/_0.12),transparent_26%),linear-gradient(180deg,oklch(0.075_0.022_132_/_0.40),oklch(0.055_0.018_132_/_0.76))]"
+      />
+      <div className="relative z-10 min-h-screen">{children}</div>
+    </div>
+  );
+}
+
+function ProtectedAppRoute({ children }: { children: ReactNode }) {
+  return (
+    <AuthGuard>
+      <AppWorkspaceShell>{children}</AppWorkspaceShell>
+    </AuthGuard>
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -163,37 +195,37 @@ export function AppRoutes() {
 
         {/* Projects list */}
         <Route path="/app/projects">
-          <AuthGuard>
+          <ProtectedAppRoute>
             <ProjectsPage />
-          </AuthGuard>
+          </ProtectedAppRoute>
         </Route>
 
         {/* System settings */}
         <Route path="/app/settings">
-          <AuthGuard>
+          <ProtectedAppRoute>
             <SystemConfigPage />
-          </AuthGuard>
+          </ProtectedAppRoute>
         </Route>
 
         {/* Asset library */}
         <Route path="/app/assets">
-          <AuthGuard>
+          <ProtectedAppRoute>
             <AssetLibraryPage />
-          </AuthGuard>
+          </ProtectedAppRoute>
         </Route>
 
         {/* Project settings — full-screen, must be before the nested workspace route */}
         <Route path="/app/projects/:projectName/settings">
-          <AuthGuard>
+          <ProtectedAppRoute>
             <ProjectSettingsPage />
-          </AuthGuard>
+          </ProtectedAppRoute>
         </Route>
 
         {/* Studio workspace (three-column layout) */}
         <Route path="/app/projects/:projectName" nest>
-          <AuthGuard>
+          <ProtectedAppRoute>
             <StudioWorkspace />
-          </AuthGuard>
+          </ProtectedAppRoute>
         </Route>
 
         {/* 404 */}
