@@ -1,5 +1,5 @@
 // Motion structure adapted from Open Design Dreamcore Landing (CC-BY-4.0); visual content and palette are Lemon-specific.
-import { ArrowRight, LogIn, MonitorPlay, Play } from "lucide-react";
+import { ArrowRight, LogIn, MonitorPlay } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
@@ -14,6 +14,10 @@ function clamp(value: number, min = 0, max = 1): number {
 
 function lerp(start: number, end: number, progress: number): number {
   return start + (end - start) * progress;
+}
+
+function easeInOutCubic(progress: number): number {
+  return progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 }
 
 function useReducedMotion(): boolean {
@@ -177,7 +181,7 @@ export function PublicHomePage() {
   const { t } = useTranslation("marketing");
   const stageRef = useRef<HTMLElement>(null);
   const portalAnimatingRef = useRef(false);
-  const portalTimerRef = useRef<number | null>(null);
+  const portalFrameRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
   const viewportWidth = useViewportWidth();
@@ -199,28 +203,58 @@ export function PublicHomePage() {
     return Math.round(stage.offsetTop + max * portalTargetProgress);
   }, []);
 
-  const enterPortal = useCallback(() => {
+  const animatePortalTo = useCallback((targetTop: number) => {
     if (portalAnimatingRef.current) return;
-    const targetTop = getPortalTargetTop();
+    const startTop = window.scrollY;
+    const distance = targetTop - startTop;
+    const duration = reducedMotion ? 0 : 1180;
+    let startedAt: number | null = null;
     portalAnimatingRef.current = true;
-    window.scrollTo({
-      top: targetTop,
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
-    if (portalTimerRef.current) window.clearTimeout(portalTimerRef.current);
-    portalTimerRef.current = window.setTimeout(() => {
+
+    const finish = () => {
       window.scrollTo({
         top: targetTop,
         behavior: "auto",
       });
       portalAnimatingRef.current = false;
-      portalTimerRef.current = null;
-    }, reducedMotion ? 0 : 1400);
-  }, [getPortalTargetTop, reducedMotion]);
+      portalFrameRef.current = null;
+    };
+
+    if (duration === 0 || Math.abs(distance) < 1) {
+      finish();
+      return;
+    }
+
+    const step = (now: number) => {
+      if (startedAt == null) startedAt = now;
+      const progress = clamp((now - startedAt) / duration);
+      const eased = easeInOutCubic(progress);
+      window.scrollTo({
+        top: Math.round(startTop + distance * eased),
+        behavior: "auto",
+      });
+      if (progress < 1) {
+        portalFrameRef.current = window.requestAnimationFrame(step);
+        return;
+      }
+      finish();
+    };
+
+    portalFrameRef.current = window.requestAnimationFrame(step);
+  }, [reducedMotion]);
+
+  const enterPortal = useCallback(() => {
+    animatePortalTo(getPortalTargetTop());
+  }, [animatePortalTo, getPortalTargetTop]);
+
+  const exitPortal = useCallback(() => {
+    const stage = stageRef.current;
+    animatePortalTo(stage?.offsetTop ?? 0);
+  }, [animatePortalTo]);
 
   useEffect(() => {
     return () => {
-      if (portalTimerRef.current) window.clearTimeout(portalTimerRef.current);
+      if (portalFrameRef.current) window.cancelAnimationFrame(portalFrameRef.current);
     };
   }, []);
 
@@ -235,10 +269,24 @@ export function PublicHomePage() {
       return progress >= -0.02 && progress < 0.18;
     };
 
+    const shouldExitPortal = () => {
+      const stage = stageRef.current;
+      if (!stage || portalAnimatingRef.current) return false;
+      const max = Math.max(stage.offsetHeight - window.innerHeight, 1);
+      const progress = (window.scrollY - stage.offsetTop) / max;
+      return progress > 0.56 && progress <= 0.86;
+    };
+
     const handleWheel = (event: WheelEvent) => {
-      if (event.deltaY <= 12 || !shouldEnterPortal()) return;
-      event.preventDefault();
-      enterPortal();
+      if (event.deltaY > 12 && shouldEnterPortal()) {
+        event.preventDefault();
+        enterPortal();
+        return;
+      }
+      if (event.deltaY < -12 && shouldExitPortal()) {
+        event.preventDefault();
+        exitPortal();
+      }
     };
 
     const handleTouchStart = (event: TouchEvent) => {
@@ -248,10 +296,18 @@ export function PublicHomePage() {
     const handleTouchMove = (event: TouchEvent) => {
       const startY = touchStartYRef.current;
       const currentY = event.touches[0]?.clientY;
-      if (startY == null || currentY == null || startY - currentY <= 28 || !shouldEnterPortal()) return;
-      event.preventDefault();
-      touchStartYRef.current = null;
-      enterPortal();
+      if (startY == null || currentY == null) return;
+      if (startY - currentY > 28 && shouldEnterPortal()) {
+        event.preventDefault();
+        touchStartYRef.current = null;
+        enterPortal();
+        return;
+      }
+      if (currentY - startY > 28 && shouldExitPortal()) {
+        event.preventDefault();
+        touchStartYRef.current = null;
+        exitPortal();
+      }
     };
 
     window.addEventListener("wheel", handleWheel, { passive: false });
@@ -262,7 +318,7 @@ export function PublicHomePage() {
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchmove", handleTouchMove);
     };
-  }, [enterPortal, reducedMotion]);
+  }, [enterPortal, exitPortal, reducedMotion]);
 
   const productModules: ProductModule[] = useMemo(
     () => [
@@ -289,7 +345,7 @@ export function PublicHomePage() {
     <main
       data-testid="public-home-page"
       data-motion="dreamcore-inspired"
-      className="min-h-screen overflow-x-clip bg-[#f8f6ea] text-[#14150c]"
+      className="min-h-screen overflow-x-clip bg-[#071006] text-[#14150c]"
       style={{ colorScheme: "light" }}
     >
       <section ref={stageRef} data-testid="public-home-scroll-stage" className="relative h-[480vh]">
@@ -302,19 +358,30 @@ export function PublicHomePage() {
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage: "url('/lemon-grove-gate-hero.png')",
-              transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.25}px, 0) scale(${lerp(1.02, 1.28, heroPush)})`,
+              transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.25}px, 0) scale(${lerp(1.02, 1.62, heroPush)})`,
+              transformOrigin: "51% 43%",
               opacity: sceneOneOpacity,
             }}
           />
           <div
             aria-hidden
-            className="absolute inset-0 z-[12] bg-[radial-gradient(circle_at_51%_43%,rgba(255,246,180,0.42),rgba(217,255,69,0.14)_16%,rgba(248,246,234,0.24)_30%,transparent_54%)]"
+            className="absolute inset-0 z-[12] bg-[radial-gradient(circle_at_51%_43%,rgba(255,248,178,0.82),rgba(217,255,69,0.24)_10%,rgba(21,28,10,0.10)_24%,transparent_48%)]"
             style={{
-              opacity: reducedMotion ? 0.22 : clamp((scrollProgress - 0.16) / 0.34),
-              transform: `scale(${lerp(0.72, 1.45, heroPush)})`,
+              opacity: reducedMotion ? 0.18 : clamp((scrollProgress - 0.08) / 0.28),
+              transform: `scale(${lerp(0.48, 2.25, heroPush)})`,
             }}
           />
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(217,255,69,0.06),transparent_18%),linear-gradient(90deg,rgba(2,7,3,0.72)_0%,rgba(2,7,3,0.28)_28%,rgba(2,7,3,0.08)_50%,rgba(2,7,3,0.42)_100%),linear-gradient(180deg,rgba(2,7,3,0.18)_0%,rgba(2,7,3,0.02)_38%,rgba(2,7,3,0.7)_100%)]" />
+          <div
+            aria-hidden
+            data-testid="public-home-rain-layer"
+            className="pointer-events-none absolute inset-0 z-[18] opacity-35 motion-safe:animate-[lemon-rain_780ms_linear_infinite] motion-reduce:opacity-10"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(104deg, rgba(244,255,210,0.22) 0 1px, transparent 1px 22px), repeating-linear-gradient(104deg, transparent 0 12px, rgba(217,255,69,0.16) 12px 13px, transparent 13px 34px)",
+              backgroundSize: "88px 118px, 132px 168px",
+            }}
+          />
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(217,255,69,0.06),transparent_18%),linear-gradient(90deg,rgba(2,7,3,0.72)_0%,rgba(2,7,3,0.28)_28%,rgba(2,7,3,0.08)_50%,rgba(2,7,3,0.42)_100%),linear-gradient(180deg,rgba(2,7,3,0.18)_0%,rgba(2,7,3,0.02)_38%,rgba(2,7,3,0.78)_100%)]" />
           <div
             aria-hidden
             className="absolute inset-0 opacity-25 mix-blend-soft-light"
@@ -423,26 +490,6 @@ export function PublicHomePage() {
                 </div>
               </div>
 
-              <div
-                className="hidden justify-self-end rounded-[28px] border border-white/16 bg-black/22 p-4 text-white shadow-[0_24px_70px_-35px_rgba(0,0,0,0.85)] backdrop-blur-md lg:block"
-                aria-label={t("public_home.proof_label")}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#111307]">
-                    <Play aria-hidden className="h-4 w-4 fill-current" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[36px] leading-none text-white">32</p>
-                    <p className="mt-1 text-[13px] text-white/70">shots in production</p>
-                  </div>
-                </div>
-                <div className="mt-5 rounded-2xl border border-white/12 bg-[#d9ff45]/14 p-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#d9ff45]">
-                    {t("public_home.proof_label")}
-                  </p>
-                  <p className="mt-2 text-[14px] leading-6 text-white/78">{t("public_home.trust.export")}</p>
-                </div>
-              </div>
             </div>
           </section>
 
@@ -507,11 +554,6 @@ export function PublicHomePage() {
             </div>
           </section>
 
-          <div
-            aria-hidden
-            data-testid="public-home-bottom-fade"
-            className="pointer-events-none absolute bottom-0 left-0 right-0 z-[45] h-[34vh] bg-[linear-gradient(to_top,rgba(248,246,234,0.95),rgba(248,246,234,0))]"
-          />
         </div>
       </section>
     </main>

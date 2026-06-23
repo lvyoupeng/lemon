@@ -4,6 +4,9 @@ import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { PublicHomePage } from "@/pages/PublicHomePage";
 
+const originalRequestAnimationFrame = window.requestAnimationFrame;
+const originalCancelAnimationFrame = window.cancelAnimationFrame;
+
 function renderHome() {
   const { hook } = memoryLocation({ path: "/" });
   return render(
@@ -17,6 +20,14 @@ describe("PublicHomePage", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.useRealTimers();
+    Object.defineProperty(window, "requestAnimationFrame", {
+      configurable: true,
+      value: originalRequestAnimationFrame,
+    });
+    Object.defineProperty(window, "cancelAnimationFrame", {
+      configurable: true,
+      value: originalCancelAnimationFrame,
+    });
   });
 
   it("states Lemon's short-drama production positioning and entry actions", () => {
@@ -40,10 +51,13 @@ describe("PublicHomePage", () => {
       backgroundImage: expect.stringContaining("lemon-grove-gate-hero.png"),
     });
     expect(screen.getByTestId("public-home-gate-focus")).toBeInTheDocument();
-    expect(screen.getByLabelText("首个项目预览")).toBeInTheDocument();
-    expect(screen.getByText("32")).toBeInTheDocument();
-    expect(screen.getByText(/生成可审阅、可修改、可导出的制作材料/)).toBeInTheDocument();
-    expect(screen.getByTestId("public-home-bottom-fade")).toHaveClass("pointer-events-none");
+    expect(screen.queryByLabelText("首个项目预览")).not.toBeInTheDocument();
+    expect(screen.queryByText("32")).not.toBeInTheDocument();
+    expect(screen.queryByText("shots in production")).not.toBeInTheDocument();
+    expect(screen.queryByText(/生成可审阅、可修改、可导出的制作材料/)).not.toBeInTheDocument();
+    expect(screen.queryByTestId("public-home-bottom-fade")).not.toBeInTheDocument();
+    expect(screen.getByTestId("public-home-rain-layer")).toHaveClass("pointer-events-none");
+    expect(screen.getByTestId("public-home-rain-layer")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("uses restrained handwritten typography for the first viewport copy", () => {
@@ -54,11 +68,19 @@ describe("PublicHomePage", () => {
     expect(screen.getByTestId("public-home-title")).toHaveClass("font-normal");
   });
 
-  it("smoothly advances through the gate from first wheel or hero start click", () => {
-    vi.useFakeTimers();
+  it("animates through the gate from first wheel, hero start click, and a single return wheel", () => {
     const scrollTo = vi.fn();
+    let frame = 0;
+    const requestAnimationFrame = vi.fn((callback: FrameRequestCallback) => {
+      frame += 120;
+      callback(frame);
+      return frame;
+    });
+    Object.defineProperty(window, "requestAnimationFrame", { configurable: true, value: requestAnimationFrame });
+    Object.defineProperty(window, "cancelAnimationFrame", { configurable: true, value: vi.fn() });
     Object.defineProperty(window, "scrollTo", { configurable: true, value: scrollTo });
     Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 500 });
     renderHome();
 
     const stage = screen.getByTestId("public-home-scroll-stage");
@@ -67,12 +89,17 @@ describe("PublicHomePage", () => {
     Object.defineProperty(window, "innerHeight", { configurable: true, value: 1000 });
 
     fireEvent.wheel(window, { deltaY: 120 });
-    expect(scrollTo).toHaveBeenCalledWith({ top: 2736, behavior: "smooth" });
+    expect(requestAnimationFrame).toHaveBeenCalled();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 2736, behavior: "auto" });
 
-    vi.advanceTimersByTime(1400);
     scrollTo.mockClear();
     fireEvent.click(screen.getByTestId("public-home-hero-start"));
-    expect(scrollTo).toHaveBeenCalledWith({ top: 2736, behavior: "smooth" });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 2736, behavior: "auto" });
+
+    scrollTo.mockClear();
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 2736 });
+    fireEvent.wheel(window, { deltaY: -120 });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "auto" });
   });
 
   it("uses an immersive sticky scroll stage with all Lemon production modules", () => {

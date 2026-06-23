@@ -144,6 +144,15 @@ body {
     50.01%, 100% { opacity: 0; }
 }
 
+@keyframes lemon-rain {
+    from {
+        background-position: 0 0, 0 0;
+    }
+    to {
+        background-position: -34px 118px, -52px 168px;
+    }
+}
+
 /* === Modal / Glass panel chrome — 收拢 11 处弹窗 chrome 复制（issue #470 / #487） === */
 
 /* 玻璃面板 — GlassModal / GlassPopover 的内容容器样式 */
