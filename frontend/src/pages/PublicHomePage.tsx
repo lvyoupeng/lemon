@@ -1,6 +1,6 @@
 // Motion structure adapted from Open Design Dreamcore Landing (CC-BY-4.0); visual content and palette are Lemon-specific.
 import { ArrowRight, LogIn, MonitorPlay } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { BRAND } from "@/branding";
@@ -136,12 +136,16 @@ function ProductionModuleCard({
 }) {
   return (
     <article
-      className="group grid min-h-[132px] content-between rounded-[18px] border border-white/18 bg-[#101707]/68 p-4 text-left shadow-[0_22px_48px_-30px_rgba(0,0,0,0.82)] backdrop-blur-md transition hover:-translate-y-1 hover:bg-[#162008]/76 md:min-h-[158px] md:p-5"
-      style={{ transitionDelay: `${index * 34}ms` }}
+      className="group grid min-h-[150px] w-[232px] shrink-0 snap-start content-between rounded-[18px] border bg-[#071006]/24 p-4 text-left shadow-[0_22px_54px_-34px_rgba(0,0,0,0.9)] backdrop-blur-xl transition hover:-translate-y-1 hover:bg-[#071006]/36 md:min-h-[176px] md:w-[272px] md:p-5"
+      style={{
+        borderColor: `${module.color}55`,
+        boxShadow: `0 22px 54px -34px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.12), 0 0 34px -24px ${module.color}`,
+        transitionDelay: `${index * 34}ms`,
+      }}
     >
       <span
-        className="grid h-8 w-8 place-items-center rounded-full border border-white/18 font-mono text-[10px] font-bold text-[#15170b] shadow-[0_0_24px_rgba(217,255,69,0.22)]"
-        style={{ background: module.color }}
+        className="grid h-8 w-8 place-items-center rounded-full border border-white/24 bg-white/14 font-mono text-[10px] font-bold text-[#f8f6ea] shadow-[0_0_24px_rgba(217,255,69,0.18)] backdrop-blur"
+        style={{ boxShadow: `0 0 24px -12px ${module.color}` }}
       >
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -158,6 +162,7 @@ function ProductionModuleCard({
 export function PublicHomePage() {
   const { t } = useTranslation("marketing");
   const stageRef = useRef<HTMLElement>(null);
+  const moduleRailRef = useRef<HTMLDivElement>(null);
   const portalAnimatingRef = useRef(false);
   const portalFrameRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
@@ -229,6 +234,15 @@ export function PublicHomePage() {
     const stage = stageRef.current;
     animatePortalTo(stage?.offsetTop ?? 0);
   }, [animatePortalTo]);
+
+  const handleModuleRailWheel = useCallback((event: ReactWheelEvent<HTMLDivElement>) => {
+    const rail = event.currentTarget;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (Math.abs(delta) < 1) return;
+    event.preventDefault();
+    event.stopPropagation();
+    rail.scrollLeft += delta;
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -524,9 +538,11 @@ export function PublicHomePage() {
             </div>
 
             <div
+              ref={moduleRailRef}
               data-testid="public-home-module-rail"
-              className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
+              className="relative z-10 mx-auto flex w-full max-w-7xl snap-x gap-3 overflow-x-auto overscroll-x-contain px-[max(1rem,calc((100vw-80rem)/2))] pb-3 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               aria-label={t("public_home.modules.title")}
+              onWheel={handleModuleRailWheel}
               style={{
                 opacity: workflowContentOpacity,
                 transform: `translateY(${lerp(38, 0, workflowContentOpacity)}px)`,

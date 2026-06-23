@@ -122,7 +122,7 @@ describe("PublicHomePage", () => {
     expect(screen.getByTestId("public-home-workflow-scene").getAttribute("style")).toContain("saturate(1.22)");
     expect(screen.getByTestId("public-home-workflow-veil")).toHaveClass("pointer-events-none");
     expect(screen.getByTestId("public-home-gate-focus")).toHaveClass("left-[68%]", "top-[50%]");
-    expect(screen.getByTestId("public-home-module-rail")).toHaveClass("grid", "lg:grid-cols-5");
+    expect(screen.getByTestId("public-home-module-rail")).toHaveClass("flex", "overflow-x-auto", "snap-x");
     expect(screen.queryByText(/每张卡都是短剧创作者能检查的真实制作材料/)).not.toBeInTheDocument();
 
     const modules = [
@@ -139,5 +139,16 @@ describe("PublicHomePage", () => {
     for (const module of modules) {
       expect(screen.getAllByText(module).length).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it("lets the production module rail move horizontally with mouse wheel", () => {
+    renderHome();
+
+    const rail = screen.getByTestId("public-home-module-rail");
+    rail.scrollLeft = 0;
+
+    fireEvent.wheel(rail, { deltaY: 180 });
+
+    expect(rail.scrollLeft).toBe(180);
   });
 });
