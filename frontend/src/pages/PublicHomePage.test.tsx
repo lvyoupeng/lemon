@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { PublicHomePage } from "@/pages/PublicHomePage";
@@ -14,17 +14,20 @@ function renderHome() {
 }
 
 describe("PublicHomePage", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
   it("states Lemon's short-drama production positioning and entry actions", () => {
     renderHome();
 
     expect(screen.getByRole("main")).toHaveAttribute("data-testid", "public-home-page");
     expect(screen.getByRole("heading", { level: 1, name: /把故事变成可拍的 AI 短剧生产包/ })).toBeInTheDocument();
     expect(screen.getByText(/把故事和小说变成剧本、分镜、角色场景资产和视频生成任务/)).toBeInTheDocument();
-    const startLinks = screen.getAllByRole("link", { name: "开始创作" });
-    expect(startLinks.length).toBeGreaterThanOrEqual(2);
-    for (const link of startLinks) {
-      expect(link).toHaveAttribute("href", "/login?from=/app/projects");
-    }
+    expect(screen.getByTestId("public-home-nav-start")).toHaveAttribute("type", "button");
+    expect(screen.getByTestId("public-home-hero-start")).toHaveAttribute("type", "button");
+    expect(screen.getByTestId("public-home-workflow-start")).toHaveAttribute("href", "/login?from=/app/projects");
     for (const link of screen.getAllByRole("link", { name: "进入工作台" })) {
       expect(link).toHaveAttribute("href", "/app/projects");
     }
@@ -40,6 +43,36 @@ describe("PublicHomePage", () => {
     expect(screen.getByLabelText("首个项目预览")).toBeInTheDocument();
     expect(screen.getByText("32")).toBeInTheDocument();
     expect(screen.getByText(/生成可审阅、可修改、可导出的制作材料/)).toBeInTheDocument();
+    expect(screen.getByTestId("public-home-bottom-fade")).toHaveClass("pointer-events-none");
+  });
+
+  it("uses restrained handwritten typography for the first viewport copy", () => {
+    renderHome();
+
+    expect(screen.getByTestId("public-home-hero-copy")).toHaveClass("max-w-md");
+    expect(screen.getByTestId("public-home-title").getAttribute("style")).toContain("Kaiti SC");
+    expect(screen.getByTestId("public-home-title")).toHaveClass("font-normal");
+  });
+
+  it("smoothly advances through the gate from first wheel or hero start click", () => {
+    vi.useFakeTimers();
+    const scrollTo = vi.fn();
+    Object.defineProperty(window, "scrollTo", { configurable: true, value: scrollTo });
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    renderHome();
+
+    const stage = screen.getByTestId("public-home-scroll-stage");
+    Object.defineProperty(stage, "offsetTop", { configurable: true, value: 0 });
+    Object.defineProperty(stage, "offsetHeight", { configurable: true, value: 4800 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 1000 });
+
+    fireEvent.wheel(window, { deltaY: 120 });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 2736, behavior: "smooth" });
+
+    vi.advanceTimersByTime(1400);
+    scrollTo.mockClear();
+    fireEvent.click(screen.getByTestId("public-home-hero-start"));
+    expect(scrollTo).toHaveBeenCalledWith({ top: 2736, behavior: "smooth" });
   });
 
   it("uses an immersive sticky scroll stage with all Lemon production modules", () => {

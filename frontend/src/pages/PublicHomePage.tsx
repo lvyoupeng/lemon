@@ -1,11 +1,12 @@
 // Motion structure adapted from Open Design Dreamcore Landing (CC-BY-4.0); visual content and palette are Lemon-specific.
 import { ArrowRight, LogIn, MonitorPlay, Play } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { BRAND } from "@/branding";
 
 const loginReturnToProjects = "/login?from=/app/projects";
+const portalTargetProgress = 0.72;
 
 function clamp(value: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, value));
@@ -175,6 +176,9 @@ function ArcModuleCard({
 export function PublicHomePage() {
   const { t } = useTranslation("marketing");
   const stageRef = useRef<HTMLElement>(null);
+  const portalAnimatingRef = useRef(false);
+  const portalTimerRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
   const viewportWidth = useViewportWidth();
   const isMobile = viewportWidth < 768;
@@ -187,6 +191,78 @@ export function PublicHomePage() {
     const heroTimer = window.setTimeout(() => setHeroReady(true), 180);
     return () => window.clearTimeout(heroTimer);
   }, [reducedMotion]);
+
+  const getPortalTargetTop = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return 0;
+    const max = Math.max(stage.offsetHeight - window.innerHeight, 1);
+    return Math.round(stage.offsetTop + max * portalTargetProgress);
+  }, []);
+
+  const enterPortal = useCallback(() => {
+    if (portalAnimatingRef.current) return;
+    const targetTop = getPortalTargetTop();
+    portalAnimatingRef.current = true;
+    window.scrollTo({
+      top: targetTop,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+    if (portalTimerRef.current) window.clearTimeout(portalTimerRef.current);
+    portalTimerRef.current = window.setTimeout(() => {
+      window.scrollTo({
+        top: targetTop,
+        behavior: "auto",
+      });
+      portalAnimatingRef.current = false;
+      portalTimerRef.current = null;
+    }, reducedMotion ? 0 : 1400);
+  }, [getPortalTargetTop, reducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (portalTimerRef.current) window.clearTimeout(portalTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const shouldEnterPortal = () => {
+      const stage = stageRef.current;
+      if (!stage || portalAnimatingRef.current) return false;
+      const max = Math.max(stage.offsetHeight - window.innerHeight, 1);
+      const progress = (window.scrollY - stage.offsetTop) / max;
+      return progress >= -0.02 && progress < 0.18;
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (event.deltaY <= 12 || !shouldEnterPortal()) return;
+      event.preventDefault();
+      enterPortal();
+    };
+
+    const handleTouchStart = (event: TouchEvent) => {
+      touchStartYRef.current = event.touches[0]?.clientY ?? null;
+    };
+
+    const handleTouchMove = (event: TouchEvent) => {
+      const startY = touchStartYRef.current;
+      const currentY = event.touches[0]?.clientY;
+      if (startY == null || currentY == null || startY - currentY <= 28 || !shouldEnterPortal()) return;
+      event.preventDefault();
+      touchStartYRef.current = null;
+      enterPortal();
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+    };
+  }, [enterPortal, reducedMotion]);
 
   const productModules: ProductModule[] = useMemo(
     () => [
@@ -203,8 +279,8 @@ export function PublicHomePage() {
     [t],
   );
 
-  const sceneOneOpacity = reducedMotion ? 1 : clamp(1 - scrollProgress / 0.24);
-  const sceneTwoOpacity = reducedMotion ? 1 : clamp((scrollProgress - 0.62) / 0.18);
+  const sceneOneOpacity = reducedMotion ? 1 : clamp(1 - scrollProgress / 0.34);
+  const sceneTwoOpacity = reducedMotion ? 1 : clamp((scrollProgress - 0.42) / 0.24);
   const parallaxX = mouse.x * 10;
   const parallaxY = mouse.y * 7;
   const heroPush = clamp(scrollProgress / 0.42);
@@ -228,6 +304,14 @@ export function PublicHomePage() {
               backgroundImage: "url('/lemon-grove-gate-hero.png')",
               transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.25}px, 0) scale(${lerp(1.02, 1.28, heroPush)})`,
               opacity: sceneOneOpacity,
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 z-[12] bg-[radial-gradient(circle_at_51%_43%,rgba(255,246,180,0.42),rgba(217,255,69,0.14)_16%,rgba(248,246,234,0.24)_30%,transparent_54%)]"
+            style={{
+              opacity: reducedMotion ? 0.22 : clamp((scrollProgress - 0.16) / 0.34),
+              transform: `scale(${lerp(0.72, 1.45, heroPush)})`,
             }}
           />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(217,255,69,0.06),transparent_18%),linear-gradient(90deg,rgba(2,7,3,0.72)_0%,rgba(2,7,3,0.28)_28%,rgba(2,7,3,0.08)_50%,rgba(2,7,3,0.42)_100%),linear-gradient(180deg,rgba(2,7,3,0.18)_0%,rgba(2,7,3,0.02)_38%,rgba(2,7,3,0.7)_100%)]" />
@@ -275,13 +359,15 @@ export function PublicHomePage() {
               >
                 {t("public_home.nav.login")}
               </Link>
-              <Link
-                href={loginReturnToProjects}
+              <button
+                type="button"
+                data-testid="public-home-nav-start"
+                onClick={enterPortal}
                 className="inline-flex items-center gap-2 rounded-full bg-[#15170b]/86 px-4 py-2 text-[13px] font-bold text-[#f8f6ea] shadow-[0_14px_28px_-18px_#15170b] backdrop-blur transition hover:-translate-y-0.5 hover:bg-[#24300e] focus-ring"
               >
                 {t("public_home.nav.start")}
                 <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
+              </button>
             </div>
           </header>
 
@@ -302,28 +388,34 @@ export function PublicHomePage() {
                 transition: reducedMotion ? "none" : "opacity 900ms ease, transform 900ms ease",
               }}
             >
-              <div className="max-w-2xl text-white">
-                <p className="mb-5 inline-flex rounded-full border border-white/18 bg-black/18 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.18em] text-[#d9ff45] shadow-sm backdrop-blur">
+              <div data-testid="public-home-hero-copy" className="max-w-md text-white">
+                <p className="mb-4 inline-flex rounded-full border border-white/14 bg-black/14 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d9ff45]/90 shadow-sm backdrop-blur">
                   {t("public_home.eyebrow")}
                 </p>
-                <h1 className="max-w-[10ch] text-[clamp(3.2rem,7vw,7rem)] font-black leading-[0.86] tracking-[-0.075em] drop-shadow-[0_10px_40px_rgba(0,0,0,0.68)]">
+                <h1
+                  data-testid="public-home-title"
+                  className="max-w-[11ch] text-[clamp(2.05rem,4.2vw,4.45rem)] font-normal leading-[1.04] tracking-[0.015em] text-white/88 drop-shadow-[0_8px_28px_rgba(0,0,0,0.62)]"
+                  style={{ fontFamily: '"STKaiti", "Kaiti SC", "KaiTi", "Songti SC", cursive' }}
+                >
                   {t("public_home.title")}
                 </h1>
-                <p className="mt-6 max-w-xl text-[17px] leading-8 text-white/82 drop-shadow-[0_3px_16px_rgba(0,0,0,0.65)] sm:text-[20px]">
+                <p className="mt-5 max-w-sm text-[14px] leading-7 text-white/70 drop-shadow-[0_3px_14px_rgba(0,0,0,0.62)] sm:text-[16px]">
                   {t("public_home.subtitle")}
                 </p>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link
-                    href={loginReturnToProjects}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d9ff45] px-6 py-3 text-[15px] font-black text-[#111307] shadow-[0_18px_34px_-18px_rgba(0,0,0,0.7)] transition hover:-translate-y-0.5 hover:bg-[#cfff2f] focus-ring"
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    data-testid="public-home-hero-start"
+                    onClick={enterPortal}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d9ff45]/92 px-5 py-2.5 text-[14px] font-bold text-[#111307] shadow-[0_18px_34px_-18px_rgba(0,0,0,0.7)] transition hover:-translate-y-0.5 hover:bg-[#cfff2f] focus-ring"
                   >
                     {t("public_home.primary_cta")}
                     <ArrowRight aria-hidden className="h-4 w-4" />
-                  </Link>
+                  </button>
                   <Link
                     href="/app/projects"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/28 bg-white/12 px-6 py-3 text-[15px] font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20 focus-ring"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/24 bg-white/10 px-5 py-2.5 text-[14px] font-semibold text-white/86 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/18 focus-ring"
                   >
                     <LogIn aria-hidden className="h-4 w-4" />
                     {t("public_home.secondary_cta")}
@@ -399,6 +491,7 @@ export function PublicHomePage() {
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={loginReturnToProjects}
+                data-testid="public-home-workflow-start"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#15170b] px-6 py-3 text-[15px] font-black text-[#f8f6ea] shadow-[0_16px_32px_-20px_#111307] transition hover:-translate-y-0.5 hover:bg-[#24300e] focus-ring"
               >
                 {t("public_home.primary_cta")}
@@ -416,7 +509,8 @@ export function PublicHomePage() {
 
           <div
             aria-hidden
-            className="absolute bottom-0 left-0 right-0 z-[45] h-[34vh] bg-[linear-gradient(to_top,rgba(248,246,234,0.95),rgba(248,246,234,0))]"
+            data-testid="public-home-bottom-fade"
+            className="pointer-events-none absolute bottom-0 left-0 right-0 z-[45] h-[34vh] bg-[linear-gradient(to_top,rgba(248,246,234,0.95),rgba(248,246,234,0))]"
           />
         </div>
       </section>
