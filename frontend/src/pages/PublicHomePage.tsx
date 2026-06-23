@@ -511,7 +511,23 @@ export function PublicHomePage() {
             style={{ opacity: sceneTwoOpacity, pointerEvents: sceneTwoOpacity > 0.2 ? "auto" : "none" }}
           >
             <div
-              className="max-w-3xl"
+              aria-hidden
+              data-testid="public-home-workflow-scene"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center"
+              style={{
+                backgroundImage: "url('/lemon-grove-workflow-bg.png')",
+                opacity: sceneTwoOpacity,
+                transform: `scale(${lerp(1.08, 1, sceneTwoOpacity)})`,
+                transformOrigin: "50% 48%",
+              }}
+            />
+            <div
+              aria-hidden
+              data-testid="public-home-workflow-veil"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,248,178,0.10),transparent_28%),linear-gradient(180deg,rgba(248,246,234,0.28)_0%,rgba(248,246,234,0.58)_54%,rgba(248,246,234,0.78)_100%)]"
+            />
+            <div
+              className="relative z-10 max-w-3xl"
               style={{ transform: `translateY(${lerp(28, 0, sceneTwoOpacity)}px)` }}
             >
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#607018]">
@@ -525,7 +541,10 @@ export function PublicHomePage() {
               </p>
             </div>
 
-            <div className="relative mt-8 h-[270px] w-full md:h-[370px]" aria-label={t("public_home.modules.title")}>
+            <div
+              className="relative z-10 mt-8 h-[270px] w-full md:h-[370px]"
+              aria-label={t("public_home.modules.title")}
+            >
               {productModules.map((module, index) => (
                 <ArcModuleCard
                   key={module.key}
@@ -537,7 +556,7 @@ export function PublicHomePage() {
               ))}
             </div>
 
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+            <div className="relative z-10 mt-3 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={loginReturnToProjects}
                 data-testid="public-home-workflow-start"

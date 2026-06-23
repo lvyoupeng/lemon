@@ -115,6 +115,10 @@ describe("PublicHomePage", () => {
       backgroundImage: expect.stringContaining("lemon-grove-gate-hero.png"),
       transformOrigin: "68% 50%",
     });
+    expect(screen.getByTestId("public-home-workflow-scene")).toHaveStyle({
+      backgroundImage: expect.stringContaining("lemon-grove-workflow-bg.png"),
+    });
+    expect(screen.getByTestId("public-home-workflow-veil")).toHaveClass("pointer-events-none");
     expect(screen.getByTestId("public-home-gate-focus")).toHaveClass("left-[68%]", "top-[50%]");
 
     const modules = [
