@@ -1,5 +1,5 @@
 // Motion structure adapted from Open Design Dreamcore Landing (CC-BY-4.0); visual content and palette are Lemon-specific.
-import { ArrowRight, Clapperboard, Film, Layers3, LogIn, MonitorPlay, Sparkles } from "lucide-react";
+import { ArrowRight, LogIn, MonitorPlay, Play } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
@@ -13,10 +13,6 @@ function clamp(value: number, min = 0, max = 1): number {
 
 function lerp(start: number, end: number, progress: number): number {
   return start + (end - start) * progress;
-}
-
-function easeInOut(progress: number): number {
-  return progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
 }
 
 function useReducedMotion(): boolean {
@@ -184,31 +180,13 @@ export function PublicHomePage() {
   const isMobile = viewportWidth < 768;
   const scrollProgress = useScrollProgress(stageRef, reducedMotion);
   const mouse = useMouseParallax(reducedMotion || isMobile);
-  const [curtainsOpen, setCurtainsOpen] = useState(reducedMotion);
-  const [uiVisible, setUiVisible] = useState(reducedMotion);
-  const [entranceDone, setEntranceDone] = useState(reducedMotion);
+  const [heroReady, setHeroReady] = useState(reducedMotion);
 
   useEffect(() => {
     if (reducedMotion) return;
-    const openTimer = window.setTimeout(() => setCurtainsOpen(true), 100);
-    const uiTimer = window.setTimeout(() => setUiVisible(true), 560);
-    const doneTimer = window.setTimeout(() => setEntranceDone(true), 2100);
-    return () => {
-      window.clearTimeout(openTimer);
-      window.clearTimeout(uiTimer);
-      window.clearTimeout(doneTimer);
-    };
+    const heroTimer = window.setTimeout(() => setHeroReady(true), 180);
+    return () => window.clearTimeout(heroTimer);
   }, [reducedMotion]);
-
-  const pipeline = useMemo(
-    () => [
-      { key: "story", icon: Layers3, label: t("public_home.pipeline.story") },
-      { key: "script", icon: Clapperboard, label: t("public_home.pipeline.script") },
-      { key: "storyboard", icon: Film, label: t("public_home.pipeline.storyboard") },
-      { key: "video", icon: Sparkles, label: t("public_home.pipeline.video") },
-    ],
-    [t],
-  );
 
   const productModules: ProductModule[] = useMemo(
     () => [
@@ -225,16 +203,11 @@ export function PublicHomePage() {
     [t],
   );
 
-  const eased = easeInOut(scrollProgress);
   const sceneOneOpacity = reducedMotion ? 1 : clamp(1 - scrollProgress / 0.24);
   const sceneTwoOpacity = reducedMotion ? 1 : clamp((scrollProgress - 0.62) / 0.18);
-  const consoleOpacity = reducedMotion ? 1 : scrollProgress < 0.68 ? 1 : clamp(1 - (scrollProgress - 0.68) / 0.18);
-  const consoleScale = reducedMotion ? 1 : lerp(1, 1.34, eased);
-  const consoleTranslateY = reducedMotion ? 0 : lerp(0, -18, eased);
-  const leftPanelX = curtainsOpen ? -62 - lerp(0, 76, eased) : 0;
-  const rightPanelX = curtainsOpen ? 62 + lerp(0, 76, eased) : 0;
   const parallaxX = mouse.x * 10;
   const parallaxY = mouse.y * 7;
+  const heroPush = clamp(scrollProgress / 0.42);
 
   return (
     <main
@@ -246,48 +219,51 @@ export function PublicHomePage() {
       <section ref={stageRef} data-testid="public-home-scroll-stage" className="relative h-[480vh]">
         <div
           data-testid="public-home-sticky-viewport"
-          className="sticky top-0 h-screen overflow-hidden bg-[#f8f6ea]"
+          className="sticky top-0 h-screen overflow-hidden bg-[#071006]"
         >
           <div
-            aria-hidden
-            className="absolute inset-0"
+            data-testid="public-home-hero-scene"
+            className="absolute inset-0 bg-cover bg-center"
             style={{
-              background:
-                "radial-gradient(circle at 50% 26%, rgba(217,255,69,0.48), transparent 34%), radial-gradient(circle at 12% 78%, rgba(24,44,20,0.16), transparent 28%), linear-gradient(180deg, #fbfaef 0%, #eef5d3 58%, #dfeabf 100%)",
-              transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.3}px, 0) scale(${lerp(1, 1.1, eased)})`,
+              backgroundImage: "url('/lemon-grove-gate-hero.png')",
+              transform: `translate3d(${parallaxX * -0.35}px, ${parallaxY * -0.25}px, 0) scale(${lerp(1.02, 1.28, heroPush)})`,
+              opacity: sceneOneOpacity,
             }}
           />
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(217,255,69,0.06),transparent_18%),linear-gradient(90deg,rgba(2,7,3,0.72)_0%,rgba(2,7,3,0.28)_28%,rgba(2,7,3,0.08)_50%,rgba(2,7,3,0.42)_100%),linear-gradient(180deg,rgba(2,7,3,0.18)_0%,rgba(2,7,3,0.02)_38%,rgba(2,7,3,0.7)_100%)]" />
           <div
             aria-hidden
-            className="absolute inset-0 opacity-55 mix-blend-multiply"
+            className="absolute inset-0 opacity-25 mix-blend-soft-light"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(21, 23, 11, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 23, 11, 0.045) 1px, transparent 1px)",
-              backgroundSize: "44px 44px",
-              transform: `translate3d(${parallaxX * -0.9}px, ${parallaxY * -0.55}px, 0)`,
+                "linear-gradient(rgba(248, 246, 234, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(248, 246, 234, 0.1) 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+              transform: `translate3d(${parallaxX * -0.5}px, ${parallaxY * -0.4}px, 0)`,
             }}
           />
 
-          <header className="absolute left-0 right-0 top-0 z-50 mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10">
+          <header className="absolute left-0 right-0 top-0 z-50 mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 text-white sm:px-8 lg:px-10">
             <Link href="/" className="inline-flex items-center gap-2 rounded-md focus-ring">
               <img src={BRAND.logoSrc} alt="" className="h-8 w-8" />
-              <span className="text-[18px] font-black tracking-[-0.03em]">{BRAND.name}</span>
+              <span className="text-[18px] font-black tracking-[-0.03em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                {BRAND.name}
+              </span>
             </Link>
 
             <nav
               aria-label="Lemon public navigation"
               className="hidden items-center gap-6 text-[13px] font-semibold md:flex"
             >
-              <a href="#product" className="rounded px-1 py-1 text-[#3d4425] transition hover:text-[#14150c] focus-ring">
+              <a href="#product" className="rounded px-1 py-1 text-white/78 transition hover:text-white focus-ring">
                 {t("public_home.nav.product")}
               </a>
-              <a href="#workflow" className="rounded px-1 py-1 text-[#3d4425] transition hover:text-[#14150c] focus-ring">
+              <a href="#workflow" className="rounded px-1 py-1 text-white/78 transition hover:text-white focus-ring">
                 {t("public_home.nav.workflow")}
               </a>
-              <a href="#showcase" className="rounded px-1 py-1 text-[#3d4425] transition hover:text-[#14150c] focus-ring">
+              <a href="#showcase" className="rounded px-1 py-1 text-white/78 transition hover:text-white focus-ring">
                 {t("public_home.nav.showcase")}
               </a>
-              <a href="#pricing" className="rounded px-1 py-1 text-[#3d4425] transition hover:text-[#14150c] focus-ring">
+              <a href="#pricing" className="rounded px-1 py-1 text-white/78 transition hover:text-white focus-ring">
                 {t("public_home.nav.pricing")}
               </a>
             </nav>
@@ -295,13 +271,13 @@ export function PublicHomePage() {
             <div className="flex items-center gap-2">
               <Link
                 href="/login"
-                className="hidden rounded-full px-4 py-2 text-[13px] font-semibold text-[#34351f] transition hover:bg-white/55 focus-ring sm:inline-flex"
+                className="hidden rounded-full px-4 py-2 text-[13px] font-semibold text-white/88 transition hover:bg-white/12 focus-ring sm:inline-flex"
               >
                 {t("public_home.nav.login")}
               </Link>
               <Link
                 href={loginReturnToProjects}
-                className="inline-flex items-center gap-2 rounded-full bg-[#15170b] px-4 py-2 text-[13px] font-bold text-[#f8f6ea] shadow-[0_14px_28px_-18px_#15170b] transition hover:-translate-y-0.5 hover:bg-[#24300e] focus-ring"
+                className="inline-flex items-center gap-2 rounded-full bg-[#15170b]/86 px-4 py-2 text-[13px] font-bold text-[#f8f6ea] shadow-[0_14px_28px_-18px_#15170b] backdrop-blur transition hover:-translate-y-0.5 hover:bg-[#24300e] focus-ring"
               >
                 {t("public_home.nav.start")}
                 <ArrowRight aria-hidden className="h-4 w-4" />
@@ -311,133 +287,68 @@ export function PublicHomePage() {
 
           <section
             id="product"
-            className="absolute inset-0 z-20 mx-auto grid max-w-7xl items-center gap-8 px-5 pt-20 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:px-10"
+            className="absolute inset-0 z-20 mx-auto flex max-w-7xl items-end px-5 pb-[7vh] pt-24 sm:px-8 lg:px-10"
             style={{
               opacity: sceneOneOpacity,
-              transform: `translateY(${lerp(20, -40, clamp(scrollProgress / 0.32))}px)`,
+              transform: `translateY(${lerp(12, -34, clamp(scrollProgress / 0.32))}px)`,
               pointerEvents: sceneOneOpacity > 0.2 ? "auto" : "none",
             }}
           >
             <div
-              className="relative z-20 max-w-3xl"
+              className="relative z-20 grid w-full items-end gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(280px,0.34fr)]"
               style={{
-                opacity: uiVisible ? 1 : 0,
-                transform: `translateY(${uiVisible ? 0 : 24}px)`,
+                opacity: heroReady ? 1 : 0,
+                transform: `translateY(${heroReady ? 0 : 28}px)`,
                 transition: reducedMotion ? "none" : "opacity 900ms ease, transform 900ms ease",
               }}
             >
-              <p className="mb-5 inline-flex rounded-full border border-[#d4d0b8] bg-white/65 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.14em] text-[#5a6123] shadow-sm">
-                {t("public_home.eyebrow")}
-              </p>
-              <h1 className="max-w-[12ch] text-[clamp(3rem,7vw,6.8rem)] font-black leading-[0.88] tracking-[-0.075em] text-[#101207]">
-                {t("public_home.title")}
-              </h1>
-              <p className="mt-7 max-w-2xl text-[18px] leading-8 text-[#4a4c35] sm:text-[20px]">
-                {t("public_home.subtitle")}
-              </p>
+              <div className="max-w-2xl text-white">
+                <p className="mb-5 inline-flex rounded-full border border-white/18 bg-black/18 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.18em] text-[#d9ff45] shadow-sm backdrop-blur">
+                  {t("public_home.eyebrow")}
+                </p>
+                <h1 className="max-w-[10ch] text-[clamp(3.2rem,7vw,7rem)] font-black leading-[0.86] tracking-[-0.075em] drop-shadow-[0_10px_40px_rgba(0,0,0,0.68)]">
+                  {t("public_home.title")}
+                </h1>
+                <p className="mt-6 max-w-xl text-[17px] leading-8 text-white/82 drop-shadow-[0_3px_16px_rgba(0,0,0,0.65)] sm:text-[20px]">
+                  {t("public_home.subtitle")}
+                </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href={loginReturnToProjects}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d9ff45] px-6 py-3 text-[15px] font-black text-[#111307] shadow-[0_16px_32px_-20px_#111307] transition hover:-translate-y-0.5 hover:bg-[#cfff2f] focus-ring"
-                >
-                  {t("public_home.primary_cta")}
-                  <ArrowRight aria-hidden className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/app/projects"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cfcbb4] bg-white/70 px-6 py-3 text-[15px] font-bold text-[#202211] transition hover:-translate-y-0.5 hover:bg-white focus-ring"
-                >
-                  <LogIn aria-hidden className="h-4 w-4" />
-                  {t("public_home.secondary_cta")}
-                </Link>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href={loginReturnToProjects}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d9ff45] px-6 py-3 text-[15px] font-black text-[#111307] shadow-[0_18px_34px_-18px_rgba(0,0,0,0.7)] transition hover:-translate-y-0.5 hover:bg-[#cfff2f] focus-ring"
+                  >
+                    {t("public_home.primary_cta")}
+                    <ArrowRight aria-hidden className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/app/projects"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/28 bg-white/12 px-6 py-3 text-[15px] font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20 focus-ring"
+                  >
+                    <LogIn aria-hidden className="h-4 w-4" />
+                    {t("public_home.secondary_cta")}
+                  </Link>
+                </div>
               </div>
 
-              <div className="mt-10 grid gap-3 text-[13px] text-[#5d6044] sm:grid-cols-2">
-                <div className="rounded-xl border border-[#ded9c0] bg-white/55 p-4">{t("public_home.trust.models")}</div>
-                <div className="rounded-xl border border-[#ded9c0] bg-white/55 p-4">{t("public_home.trust.export")}</div>
-              </div>
-            </div>
-
-            <div className="relative z-10 min-h-[520px]" aria-label={t("public_home.proof_label")}>
               <div
-                aria-hidden
-                className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d9ff45]/35 blur-3xl"
-                style={{ transform: `translate(-50%, -50%) scale(${lerp(1, 1.32, eased)})` }}
-              />
-              <div
-                className="absolute left-1/2 top-1/2 w-[min(92vw,720px)] -translate-x-1/2 -translate-y-1/2"
-                style={{
-                  opacity: consoleOpacity,
-                  transform: `translate(calc(-50% + ${parallaxX}px), calc(-50% + ${consoleTranslateY + parallaxY}px)) scale(${consoleScale})`,
-                }}
+                className="hidden justify-self-end rounded-[28px] border border-white/16 bg-black/22 p-4 text-white shadow-[0_24px_70px_-35px_rgba(0,0,0,0.85)] backdrop-blur-md lg:block"
+                aria-label={t("public_home.proof_label")}
               >
-                <div className="relative overflow-hidden rounded-[2rem] border border-[#d7d1b8] bg-[#11150c] p-3 text-[#f8f6ea] shadow-[0_34px_80px_-40px_#111307]">
-                  <div className="absolute inset-0 bg-[linear-gradient(110deg,transparent,rgba(217,255,69,0.12),transparent)] opacity-70" />
-                  <div className="relative rounded-[1.45rem] border border-white/10 bg-[linear-gradient(135deg,#1a2112,#090b07)] p-5 sm:p-6">
-                    <div className="mb-5 flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#d9ff45]">
-                          {t("public_home.proof_label")}
-                        </p>
-                        <h2 className="mt-2 text-xl font-black tracking-tight text-white">
-                          {t("public_home.preview.output_title")}
-                        </h2>
-                      </div>
-                      <span className="rounded-full border border-[#d9ff45]/35 px-3 py-1 font-mono text-[11px] text-[#d9ff45]">
-                        04 tasks
-                      </span>
-                    </div>
-
-                    <div className="grid gap-3 sm:grid-cols-[0.9fr_1.1fr]">
-                      <article className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-                        <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/45">
-                          {t("public_home.preview.input_title")}
-                        </p>
-                        <p className="mt-3 text-[15px] leading-7 text-white/82">
-                          {t("public_home.preview.input_body")}
-                        </p>
-                        <div className="mt-4 grid grid-cols-4 gap-1" aria-hidden>
-                          {Array.from({ length: 12 }).map((_, index) => (
-                            <span
-                              key={index}
-                              className="h-2 rounded-full bg-[#d9ff45]/25"
-                              style={{ opacity: 0.3 + (index % 4) * 0.15 }}
-                            />
-                          ))}
-                        </div>
-                      </article>
-
-                      <div className="grid gap-3">
-                        {pipeline.map((item, index) => {
-                          const Icon = item.icon;
-                          return (
-                            <article
-                              key={item.key}
-                              className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.075] p-3"
-                              style={{
-                                transform: `translateX(${uiVisible ? 0 : 18}px)`,
-                                transition: reducedMotion ? "none" : `transform 700ms ease ${index * 90}ms`,
-                              }}
-                            >
-                              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#d9ff45] text-[#101207]">
-                                <Icon aria-hidden className="h-4 w-4" />
-                              </span>
-                              <div>
-                                <h3 className="text-[15px] font-black text-white">{item.label}</h3>
-                                <p className="mt-0.5 text-[12px] text-white/48">
-                                  {item.key === "story" && t("public_home.preview.script")}
-                                  {item.key === "script" && t("public_home.preview.frames")}
-                                  {item.key === "storyboard" && t("public_home.preview.assets")}
-                                  {item.key === "video" && t("public_home.preview.queue")}
-                                </p>
-                              </div>
-                            </article>
-                          );
-                        })}
-                      </div>
-                    </div>
+                <div className="flex items-center gap-3">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#111307]">
+                    <Play aria-hidden className="h-4 w-4 fill-current" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[36px] leading-none text-white">32</p>
+                    <p className="mt-1 text-[13px] text-white/70">shots in production</p>
                   </div>
+                </div>
+                <div className="mt-5 rounded-2xl border border-white/12 bg-[#d9ff45]/14 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#d9ff45]">
+                    {t("public_home.proof_label")}
+                  </p>
+                  <p className="mt-2 text-[14px] leading-6 text-white/78">{t("public_home.trust.export")}</p>
                 </div>
               </div>
             </div>
@@ -445,36 +356,13 @@ export function PublicHomePage() {
 
           <div
             aria-hidden
-            className="absolute inset-y-0 left-0 z-30 w-[42vw] bg-[#10140a] shadow-[20px_0_90px_rgba(16,20,10,0.28)]"
+            data-testid="public-home-gate-focus"
+            className="absolute left-1/2 top-[42%] z-10 h-[34vh] w-[24vw] min-w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d9ff45]/18 bg-[#d9ff45]/8 blur-2xl"
             style={{
-              transform: `translateX(${leftPanelX}%) scale(${lerp(1, 1.18, eased)})`,
-              transformOrigin: "left center",
-              transition: entranceDone || reducedMotion ? "none" : "transform 1800ms cubic-bezier(0.16, 1, 0.3, 1)",
+              opacity: sceneOneOpacity,
+              transform: `translate(-50%, -50%) scale(${lerp(0.86, 1.8, heroPush)})`,
             }}
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(217,255,69,0.18),transparent_32%),repeating-linear-gradient(0deg,rgba(255,255,255,0.10)_0_1px,transparent_1px_58px)]" />
-            <div className="absolute right-6 top-1/2 flex -translate-y-1/2 flex-col gap-4">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <span key={index} className="h-20 w-14 rounded-lg border border-[#d9ff45]/20 bg-[#d9ff45]/10" />
-              ))}
-            </div>
-          </div>
-          <div
-            aria-hidden
-            className="absolute inset-y-0 right-0 z-30 w-[42vw] bg-[#10140a] shadow-[-20px_0_90px_rgba(16,20,10,0.28)]"
-            style={{
-              transform: `translateX(${rightPanelX}%) scale(${lerp(1, 1.18, eased)})`,
-              transformOrigin: "right center",
-              transition: entranceDone || reducedMotion ? "none" : "transform 1800ms cubic-bezier(0.16, 1, 0.3, 1)",
-            }}
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(270deg,rgba(217,255,69,0.18),transparent_32%),repeating-linear-gradient(0deg,rgba(255,255,255,0.10)_0_1px,transparent_1px_58px)]" />
-            <div className="absolute left-6 top-1/2 flex -translate-y-1/2 flex-col gap-4">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <span key={index} className="h-20 w-14 rounded-lg border border-[#d9ff45]/20 bg-[#d9ff45]/10" />
-              ))}
-            </div>
-          </div>
+          />
 
           <section
             id="workflow"

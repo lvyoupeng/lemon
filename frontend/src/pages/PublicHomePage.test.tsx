@@ -30,13 +30,16 @@ describe("PublicHomePage", () => {
     }
   });
 
-  it("shows concrete product proof in the first viewport", () => {
+  it("shows the lemon grove gate scene with lightweight proof in the first viewport", () => {
     renderHome();
 
-    expect(screen.getByText("原始故事")).toBeInTheDocument();
-    expect(screen.getAllByText("剧本拆解").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("分镜资产")).toBeInTheDocument();
-    expect(screen.getAllByText("视频任务").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByTestId("public-home-hero-scene")).toHaveStyle({
+      backgroundImage: expect.stringContaining("lemon-grove-gate-hero.png"),
+    });
+    expect(screen.getByTestId("public-home-gate-focus")).toBeInTheDocument();
+    expect(screen.getByLabelText("首个项目预览")).toBeInTheDocument();
+    expect(screen.getByText("32")).toBeInTheDocument();
+    expect(screen.getByText(/生成可审阅、可修改、可导出的制作材料/)).toBeInTheDocument();
   });
 
   it("uses an immersive sticky scroll stage with all Lemon production modules", () => {
@@ -45,6 +48,10 @@ describe("PublicHomePage", () => {
     expect(screen.getByTestId("public-home-page")).toHaveAttribute("data-motion", "dreamcore-inspired");
     expect(screen.getByTestId("public-home-scroll-stage")).toHaveClass("h-[480vh]");
     expect(screen.getByTestId("public-home-sticky-viewport")).toHaveClass("sticky");
+    expect(screen.getByTestId("public-home-hero-scene")).toHaveStyle({
+      backgroundImage: expect.stringContaining("lemon-grove-gate-hero.png"),
+    });
+    expect(screen.getByTestId("public-home-gate-focus")).toBeInTheDocument();
 
     const modules = [
       "故事导入",
