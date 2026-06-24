@@ -10,7 +10,7 @@ interface GlassPopoverProps extends Omit<ComponentProps<typeof Popover>, "backgr
   children: ReactNode;
 }
 
-// GlassPopover — 在 Popover 之上套 PANEL_BG 渐变 + 顶部 hairline + 圆角。
+// GlassPopover — 在 Popover 之上套统一白底面板 + 顶部 hairline + 圆角。
 // 之前 TaskHud / UsageDrawer / WorkspaceNotificationsDrawer / ExportScopeDialog 等都各自
 // 手动 `<Popover backgroundColor="transparent" style={{ background: PANEL_BG, ... }}>`，
 // 现在统一收拢到这里。
@@ -24,8 +24,8 @@ export function GlassPopover({
   return (
     <Popover
       {...rest}
-      backgroundColor="transparent"
-      className={`arc-glass-panel relative overflow-hidden rounded-lg ${className}`.trim()}
+      backgroundColor="oklch(1 0 0)"
+      className={`apple-workspace-theme arc-glass-panel relative overflow-hidden rounded-lg ${className}`.trim()}
     >
       {showHairline && (
         <span aria-hidden="true" className="arc-glass-hairline" data-tone={hairlineTone} />

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
-import { Bot } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { GlobalHeader } from "./GlobalHeader";
 import { AssetSidebar } from "./AssetSidebar";
@@ -11,6 +10,7 @@ import { useProjectEventsSSE } from "@/hooks/useProjectEventsSSE";
 import { TaskFailureListener } from "./TaskFailureListener";
 import { ScriptGenerationNoticeListener } from "./ScriptGenerationNoticeListener";
 import { useProjectsStore } from "@/stores/projects-store";
+import { BRAND } from "@/branding";
 import {
   ASSISTANT_PANEL_DEFAULT_WIDTH,
   clampAssistantPanelWidth,
@@ -152,10 +152,11 @@ export function StudioLayout({ children }: StudioLayoutProps) {
       <GlobalHeader onNavigateBack={() => setLocation("~/app/projects")} />
       <div className="flex flex-1 overflow-hidden">
         <AssetSidebar />
-        <main className="flex-1 overflow-hidden">
+        <main className="flex-1 overflow-hidden bg-white">
           {children}
         </main>
         <div
+          data-testid="agent-light-workspace"
           className={`relative shrink-0 overflow-hidden ${
             isResizing
               ? "transition-[min-width,border-color]"
@@ -163,7 +164,7 @@ export function StudioLayout({ children }: StudioLayoutProps) {
           }`}
           style={{
             width: assistantPanelOpen ? displayedPanelWidth : 0,
-            background: "oklch(0.19 0.011 250 / 0.5)",
+            background: "oklch(1 0 0 / 0.92)",
             borderLeft: assistantPanelOpen
               ? "1px solid var(--color-hairline)"
               : "1px solid transparent",
@@ -205,17 +206,15 @@ export function StudioLayout({ children }: StudioLayoutProps) {
             : "scale-100 cursor-pointer opacity-100"
         }`}
         style={{
-          background:
-            "linear-gradient(135deg, var(--color-accent), oklch(0.60 0.10 280))",
-          color: "oklch(0.12 0 0)",
-          boxShadow:
-            "0 0 0 1px oklch(1 0 0 / 0.1), 0 6px 20px -6px var(--color-accent-glow)",
+          background: "oklch(1 0 0)",
+          border: "1px solid var(--color-hairline)",
+          boxShadow: "0 12px 28px -22px oklch(0 0 0 / 0.28)",
           transitionDelay: assistantPanelOpen ? "0ms" : "200ms",
         }}
         title={t("open_assistant_panel")}
         aria-label={t("open_assistant_panel")}
       >
-        <Bot className="h-5 w-5" />
+        <img src={BRAND.logoSrc} alt="" className="h-6 w-6 rounded-md" />
       </button>
     </div>
   );

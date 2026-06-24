@@ -23,6 +23,10 @@ vi.mock("@/components/pages/ProjectsPage", () => ({
   ProjectsPage: () => <div data-testid="projects-page">Projects Page</div>,
 }));
 
+vi.mock("@/pages/PublicHomePage", () => ({
+  PublicHomePage: () => <main data-testid="public-home-page">Lemon public home</main>,
+}));
+
 function renderAt(path: string) {
   const { hook } = memoryLocation({ path });
   return render(
@@ -52,14 +56,21 @@ describe("AppRoutes", () => {
     vi.useRealTimers();
   });
 
-  it("redirects root path to /app/projects", async () => {
+  it("renders the public Lemon home at root without requiring auth", async () => {
+    useAuthStore.setState({ isAuthenticated: false, isLoading: false });
     renderAt("/");
-    expect(await screen.findByTestId("projects-page")).toBeInTheDocument();
+    expect(await screen.findByTestId("public-home-page")).toBeInTheDocument();
+    expect(screen.queryByTestId("login-page")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("projects-page")).not.toBeInTheDocument();
   });
 
   it("redirects /app to /app/projects", async () => {
     renderAt("/app");
     expect(await screen.findByTestId("projects-page")).toBeInTheDocument();
+    expect(screen.getByTestId("app-workspace-background")).toBeInTheDocument();
+    expect(screen.getByTestId("app-workspace-background")).toHaveClass("apple-workspace-theme");
+    expect(screen.getByTestId("app-workspace-background").innerHTML).toContain("lemon-workspace-bg.png");
+    expect(screen.getByTestId("workspace-whitewash")).toBeInTheDocument();
   });
 
   it("renders 404 for unknown routes", () => {

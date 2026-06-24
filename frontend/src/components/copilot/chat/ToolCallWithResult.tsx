@@ -107,7 +107,7 @@ export function ToolCallWithResult({ block }: ToolCallWithResultProps) {
         }
       : {
           border: "1px solid var(--color-hairline-soft)",
-          background: "oklch(0.21 0.012 265 / 0.5)",
+          background: "oklch(1 0 0 / 0.92)",
         };
 
   const labelColor = isError
@@ -143,7 +143,7 @@ export function ToolCallWithResult({ block }: ToolCallWithResultProps) {
         aria-controls={detailsId}
         className="flex w-full items-center justify-between px-2.5 py-1.5 text-left transition-colors"
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = "oklch(1 0 0 / 0.04)";
+          e.currentTarget.style.background = "oklch(0.955 0.006 95)";
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.background = "transparent";
@@ -188,7 +188,7 @@ export function ToolCallWithResult({ block }: ToolCallWithResultProps) {
           {/* Tool Input */}
           <div
             className="px-2.5 py-2"
-            style={{ background: "oklch(0.16 0.010 265 / 0.5)" }}
+            style={{ background: "oklch(0.965 0.004 95)" }}
           >
             <div
               className="mb-1 text-[10px] uppercase tracking-wide"
@@ -235,7 +235,7 @@ export function ToolCallWithResult({ block }: ToolCallWithResultProps) {
                   : "1px solid var(--color-hairline-soft)",
                 background: isError
                   ? "oklch(0.70 0.18 25 / 0.08)"
-                  : "oklch(0.16 0.010 265 / 0.5)",
+                  : "oklch(0.965 0.004 95)",
               }}
             >
               <div
@@ -281,7 +281,7 @@ function TodoWriteCompact({ block }: Readonly<{ block: ContentBlock }>) {
       className="my-1.5 min-w-0 overflow-hidden rounded-lg"
       style={{
         border: "1px solid var(--color-hairline-soft)",
-        background: "oklch(0.21 0.012 265 / 0.5)",
+        background: "oklch(1 0 0 / 0.92)",
       }}
     >
       <div className="flex items-center justify-between px-2.5 py-1.5">

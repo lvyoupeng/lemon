@@ -32,10 +32,10 @@ interface CharacterCardProps {
 
 const FIELD_STYLE: React.CSSProperties = {
   background:
-    "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.6), oklch(0.18 0.010 265 / 0.45))",
+    "oklch(1 0 0)",
   border: "1px solid var(--color-hairline)",
   color: "var(--color-text)",
-  boxShadow: "inset 0 1px 2px oklch(0 0 0 / 0.2)",
+  boxShadow: "inset 0 1px 2px oklch(0 0 0 / 0.08)",
 };
 
 export function CharacterCard({
@@ -195,10 +195,10 @@ export function CharacterCard({
       }}
       style={{
         background:
-          "linear-gradient(180deg, oklch(0.22 0.012 265 / 0.55), oklch(0.19 0.010 265 / 0.40))",
+          "oklch(1 0 0)",
         border: "1px solid var(--color-hairline-soft)",
         boxShadow:
-          "inset 0 1px 0 oklch(1 0 0 / 0.04), 0 12px 30px -12px oklch(0 0 0 / 0.4)",
+          "inset 0 1px 0 oklch(1 0 0 / 0.75), 0 12px 28px -24px oklch(0 0 0 / 0.22)",
       }}
     >
       {/* Top accent hairline */}
@@ -206,8 +206,7 @@ export function CharacterCard({
         aria-hidden
         className="pointer-events-none absolute inset-x-5 top-0 h-px"
         style={{
-          background:
-            "linear-gradient(90deg, transparent, var(--color-accent-soft), transparent)",
+          background: "var(--color-hairline-soft)",
         }}
       />
 
@@ -218,8 +217,8 @@ export function CharacterCard({
           className="grid h-7 w-7 shrink-0 place-items-center rounded-md"
           style={{
             background: "var(--color-accent-dim)",
-            border: "1px solid var(--color-accent-soft)",
-            color: "var(--color-accent-2)",
+            border: "1px solid var(--color-hairline)",
+            color: "var(--color-text)",
           }}
         >
           <User className="h-3.5 w-3.5" />
@@ -336,10 +335,10 @@ export function CharacterCard({
                   className="h-28 w-full object-cover"
                 />
                 <div
-                  className="absolute inset-x-0 bottom-0 flex items-center justify-between px-3 py-2"
+                  className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t px-3 py-2"
                   style={{
-                    background:
-                      "linear-gradient(180deg, transparent, oklch(0 0 0 / 0.65))",
+                    background: "oklch(1 0 0 / 0.92)",
+                    borderColor: "var(--color-hairline-soft)",
                   }}
                 >
                   <span
@@ -354,9 +353,9 @@ export function CharacterCard({
                     onClick={() => fileInputRef.current?.click()}
                     className="focus-ring rounded px-2 py-0.5 text-[11px] transition-colors"
                     style={{
-                      background: "oklch(0 0 0 / 0.5)",
+                      background: "oklch(1 0 0)",
                       color: "var(--color-text)",
-                      border: "1px solid oklch(1 0 0 / 0.1)",
+                      border: "1px solid var(--color-hairline)",
                     }}
                   >
                     {t("change")}
@@ -369,7 +368,7 @@ export function CharacterCard({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               className="focus-ring mt-1.5 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--color-hairline)] px-3 py-4 text-sm text-[var(--color-text-4)] transition-colors hover:border-[var(--color-accent-soft)] hover:text-[var(--color-text-2)]"
-              style={{ background: "oklch(0.18 0.010 265 / 0.35)" }}
+              style={{ background: "oklch(0.965 0.004 95)" }}
             >
               <Upload className="h-4 w-4" />
               {t("upload_reference")}
@@ -419,11 +418,11 @@ export function CharacterCard({
           disabled={saving}
           className="focus-ring mt-3 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12px] font-medium transition-transform disabled:cursor-not-allowed disabled:opacity-50"
           style={{
-            color: "oklch(0.14 0 0)",
-            background:
-              "linear-gradient(135deg, var(--color-accent-2), var(--color-accent))",
+            color: "var(--color-text)",
+            background: "oklch(1 0 0)",
+            border: "1px solid var(--color-hairline-strong)",
             boxShadow:
-              "inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 18px -4px var(--color-accent-glow), 0 0 0 1px var(--color-accent-soft)",
+              "inset 0 1px 0 oklch(1 0 0 / 0.75), 0 8px 18px -16px oklch(0 0 0 / 0.28)",
           }}
         >
           {saving ? t("common:saving") : t("common:save")}

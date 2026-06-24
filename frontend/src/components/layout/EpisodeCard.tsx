@@ -85,7 +85,7 @@ export function EpisodeCard({
           : "none",
       }}
       onMouseEnter={(e) => {
-        if (!active) e.currentTarget.style.background = "oklch(0.24 0.012 265 / 0.4)";
+        if (!active) e.currentTarget.style.background = "oklch(0.955 0.006 95)";
       }}
       onMouseLeave={(e) => {
         if (!active) e.currentTarget.style.background = "transparent";
@@ -96,7 +96,7 @@ export function EpisodeCard({
         style={{
           background: active
             ? "linear-gradient(135deg, var(--color-accent) 0%, oklch(0.45 0.12 285) 100%)"
-            : "linear-gradient(180deg, oklch(0.28 0.013 265), oklch(0.24 0.012 265))",
+            : "linear-gradient(180deg, oklch(1 0 0 / 0.92), oklch(0.94 0.006 95))",
           color: active ? "oklch(0.14 0 0)" : "var(--color-text-3)",
           boxShadow: active
             ? "inset 0 1px 0 oklch(1 0 0 / 0.25), 0 0 0 1px oklch(1 0 0 / 0.12), 0 2px 6px -2px var(--color-accent-glow)"
@@ -146,7 +146,7 @@ export function EpisodeCard({
         {showProgress && (
           <div
             className="mt-[5px] h-[2px] overflow-hidden rounded-[1px]"
-            style={{ background: "oklch(0.22 0.010 265)" }}
+            style={{ background: "oklch(0.90 0.006 95)" }}
           >
             <div
               className="h-full"

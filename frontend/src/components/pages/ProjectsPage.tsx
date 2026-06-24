@@ -38,7 +38,12 @@ import { getProjectDisplayName } from "@/utils/project-display";
 import { CreateProjectModal } from "./CreateProjectModal";
 import { OpenClawModal } from "./OpenClawModal";
 import { rememberAssetLibraryReturnTo } from "./AssetLibraryPage";
-import { ICON_BTN_FILLED_CLS, posterGridStyle } from "@/components/ui/darkroom-tokens";
+import {
+  ICON_BTN_FILLED_CLS,
+  LEMON_GLASS_STRONG_STYLE,
+  LEMON_GLASS_STYLE,
+  posterGridStyle,
+} from "@/components/ui/darkroom-tokens";
 import { BRAND } from "@/branding";
 import {
   PHASE_ORDER,
@@ -49,8 +54,8 @@ import {
   type ProjectSummary,
 } from "@/types";
 
-// 项目大厅 · Darkroom
-// 设计：导演的暗房（Lemon Projects Darkroom）
+// 项目大厅 · Lemon glass lobby
+// 设计：浅柠檬制片空间 + 玻璃项目模块
 // 数据：仅消费 ProjectSummary 真实字段；hue 由 project.name 哈希派生
 
 type PhaseFilter = Phase | "all";
@@ -68,59 +73,50 @@ interface PhaseTone {
 
 const PHASE_TONE: Record<Phase, PhaseTone> = {
   setup: {
-    dot: "oklch(0.64 0.020 265)",
-    text: "oklch(0.78 0.010 265)",
+    dot: "var(--color-text-4)",
+    text: "var(--color-text-2)",
     glow: "transparent",
   },
   worldbuilding: {
-    dot: "oklch(0.78 0.10 220)",
-    text: "oklch(0.86 0.06 220)",
-    glow: "oklch(0.78 0.10 220 / 0.35)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
   scripting: {
-    dot: "oklch(0.80 0.12 75)",
-    text: "oklch(0.90 0.08 75)",
-    glow: "oklch(0.80 0.12 75 / 0.35)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
   production: {
-    dot: "oklch(0.76 0.09 295)",
-    text: "oklch(0.88 0.05 295)",
-    glow: "oklch(0.76 0.09 295 / 0.40)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
   completed: {
-    dot: "oklch(0.78 0.10 155)",
-    text: "oklch(0.86 0.06 155)",
-    glow: "oklch(0.78 0.10 155 / 0.35)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
 };
 
 const POSTER_FX_STYLE: CSSProperties = {
   background:
-    "linear-gradient(115deg, oklch(1 0 0 / 0.18) 0%, transparent 30%), linear-gradient(295deg, oklch(0 0 0 / 0.55) 0%, transparent 45%)",
+    "linear-gradient(180deg, oklch(1 0 0 / 0.34), transparent 42%)",
 };
 
 const POSTER_GRID_STYLE = posterGridStyle();
 
 const POSTER_SPROCKET_STYLE: CSSProperties = {
   background:
-    "repeating-linear-gradient(0deg, oklch(0 0 0 / 0.6) 0 6px, transparent 6px 12px)",
+    "repeating-linear-gradient(0deg, oklch(0 0 0 / 0.18) 0 6px, transparent 6px 12px)",
 };
 
 const ACCENT_BUTTON_STYLE: CSSProperties = {
-  color: "oklch(0.14 0 0)",
-  background:
-    "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))",
-  boxShadow:
-    "inset 0 1px 0 oklch(1 0 0 / 0.3), 0 0 0 1px oklch(0.55 0.10 295 / 0.4), 0 4px 14px -6px var(--color-accent)",
+  color: "var(--color-text)",
+  background: "oklch(1 0 0)",
+  border: "1px solid var(--color-hairline-strong)",
+  boxShadow: "0 10px 24px -20px oklch(0 0 0 / 0.20)",
 };
-
-function hashHue(name: string, salt: number): number {
-  let hash = salt;
-  for (let i = 0; i < name.length; i += 1) {
-    hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-  }
-  return hash % 360;
-}
 
 function asProjectStatus(s: ProjectSummary["status"]): ProjectStatus | null {
   return s && "current_phase" in s ? (s as ProjectStatus) : null;
@@ -173,7 +169,6 @@ interface PosterProps {
 
 function Poster({ project, styleLabel, large = false }: PosterProps) {
   const { t } = useTranslation("dashboard");
-  const hue1 = useMemo(() => hashHue(project.name, 17), [project.name]);
   const aspect = large ? "2.39 / 1" : "2 / 1";
   const radius = large ? 8 : 6;
   return (
@@ -183,8 +178,10 @@ function Poster({ project, styleLabel, large = false }: PosterProps) {
         width: "100%",
         aspectRatio: aspect,
         borderRadius: radius,
-        background: `radial-gradient(120% 80% at 30% 30%, oklch(0.55 0.15 ${hue1}) 0%, oklch(0.28 0.08 ${(hue1 + 10) % 360}) 45%, oklch(0.14 0.02 265) 100%)`,
-        boxShadow: "inset 0 0 0 1px oklch(1 0 0 / 0.06)",
+        background:
+          "linear-gradient(180deg, oklch(0.965 0 0), oklch(0.90 0 0))",
+        border: "1px solid var(--color-hairline)",
+        boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.72)",
       }}
     >
       {project.thumbnail ? (
@@ -214,7 +211,7 @@ function Poster({ project, styleLabel, large = false }: PosterProps) {
       />
       <div
         className="absolute left-[18px] top-[14px] font-mono font-bold uppercase tabular-nums"
-        style={{ color: "oklch(0.95 0 0 / 0.78)", fontSize: 9, letterSpacing: "0.14em" }}
+        style={{ color: "var(--color-text-3)", fontSize: 9, letterSpacing: "0.14em" }}
       >
         {styleLabel}
       </div>
@@ -225,9 +222,9 @@ function Poster({ project, styleLabel, large = false }: PosterProps) {
             fontWeight: 400,
             fontSize: large ? 54 : 30,
             lineHeight: 0.95,
-            color: "oklch(0.99 0.005 0)",
+            color: "var(--color-text)",
             letterSpacing: "-0.02em",
-            textShadow: "0 2px 28px oklch(0 0 0 / 0.5)",
+            textShadow: "none",
             wordBreak: "break-word",
             overflowWrap: "anywhere",
           }}
@@ -271,12 +268,12 @@ function episodeDotColor(
 ): { bg: string; glow?: string } {
   const inProductionEnd = summary.completed + summary.in_production;
   const scriptedEnd = inProductionEnd + summary.scripted;
-  if (i < summary.completed) return { bg: "var(--color-good)" };
+  if (i < summary.completed) return { bg: "var(--color-text)" };
   if (i < inProductionEnd) {
-    return { bg: "var(--color-accent)", glow: "0 0 6px var(--color-accent-glow)" };
+    return { bg: "var(--color-text)" };
   }
-  if (i < scriptedEnd) return { bg: "oklch(0.55 0.010 265)" };
-  return { bg: "oklch(0.22 0.011 265)" };
+  if (i < scriptedEnd) return { bg: "var(--color-text-3)" };
+  return { bg: "var(--color-hairline-strong)" };
 }
 
 function EpisodeStrip({ summary }: { summary: ProjectStatus["episodes_summary"] }) {
@@ -303,21 +300,21 @@ function gradientProgressStyles(variant: "accent" | "good"): {
   trackStyle: CSSProperties;
   barStyle: CSSProperties;
 } {
-  const trackStyle: CSSProperties = { background: "oklch(0.16 0.010 265)" };
+  const trackStyle: CSSProperties = { background: "var(--color-hairline-soft)" };
   if (variant === "good") {
     return {
       trackStyle,
       barStyle: {
-        background: "linear-gradient(90deg, var(--color-good), oklch(0.86 0.08 155))",
-        boxShadow: "0 0 6px var(--color-good)",
+        background: "var(--color-text)",
+        boxShadow: "none",
       },
     };
   }
   return {
     trackStyle,
     barStyle: {
-      background: "linear-gradient(90deg, var(--color-accent), var(--color-accent-2))",
-      boxShadow: "0 0 6px var(--color-accent-glow)",
+      background: "var(--color-text)",
+      boxShadow: "none",
     },
   };
 }
@@ -374,7 +371,11 @@ function ProjectCard({ project, styleLabel, phaseLabels, t, onDelete }: ProjectC
   );
 
   return (
-    <article className="group relative overflow-hidden rounded-[12px] border border-hairline bg-bg-grad-a/85 transition-[transform,border-color,box-shadow] duration-150 motion-safe:hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-[0_18px_40px_-22px_oklch(0_0_0_/_0.6),0_0_0_1px_var(--color-accent-soft)] focus-within:border-accent/60 focus-within:shadow-[0_0_0_2px_var(--color-accent-soft)]">
+    <article
+      data-testid="project-glass-card"
+      className="group relative overflow-hidden rounded-[12px] border border-hairline transition-[transform,border-color,box-shadow] duration-150 motion-safe:hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-[0_18px_42px_-28px_oklch(0.36_0.08_120_/_0.36),0_0_0_1px_var(--color-accent-soft)] focus-within:border-accent/60 focus-within:shadow-[0_0_0_2px_var(--color-accent-soft)]"
+      style={LEMON_GLASS_STYLE}
+    >
       <Link
         href={`/app/projects/${project.name}`}
         className="block w-full text-left text-text no-underline outline-none"
@@ -405,7 +406,7 @@ function ProjectCard({ project, styleLabel, phaseLabels, t, onDelete }: ProjectC
 
           <div
             className="mt-3 grid grid-cols-4 overflow-hidden rounded-[7px] border border-hairline-soft"
-            style={{ background: "oklch(0.16 0.010 265 / 0.5)" }}
+            style={{ background: "oklch(1 0 0 / 0.28)" }}
           >
             {(
               [
@@ -449,7 +450,7 @@ function ProjectCard({ project, styleLabel, phaseLabels, t, onDelete }: ProjectC
               className="font-mono text-[10.5px] font-semibold tabular-nums"
               style={{
                 color:
-                  phase === "completed" ? "var(--color-good)" : "var(--color-accent-2)",
+                  "var(--color-text)",
               }}
             >
               {progressPct}%
@@ -476,7 +477,7 @@ function ProjectCard({ project, styleLabel, phaseLabels, t, onDelete }: ProjectC
             setMenuOpen((v) => !v);
           }}
           className={
-            "grid h-8 w-8 place-items-center rounded-md border border-hairline-soft bg-bg/70 text-text-3 backdrop-blur transition-[opacity,color,background] hover:bg-bg hover:text-text-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent " +
+            "grid h-8 w-8 place-items-center rounded-md border border-hairline-soft bg-white/60 text-text-3 backdrop-blur transition-[opacity,color,background] hover:bg-white/80 hover:text-text-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent " +
             (menuOpen
               ? "opacity-100"
               : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100")
@@ -487,7 +488,7 @@ function ProjectCard({ project, styleLabel, phaseLabels, t, onDelete }: ProjectC
         {menuOpen ? (
           <div
             ref={menuRef}
-            className="absolute right-0 bottom-[calc(100%+6px)] min-w-[148px] overflow-hidden rounded-md border border-hairline bg-bg-grad-a/95 shadow-[0_18px_40px_-22px_oklch(0_0_0_/_0.7)] backdrop-blur"
+            className="absolute right-0 bottom-[calc(100%+6px)] min-w-[148px] overflow-hidden rounded-md border border-hairline bg-white/85 shadow-[0_18px_40px_-26px_oklch(0.34_0.07_120_/_0.5)] backdrop-blur"
           >
             <button
               type="button"
@@ -536,21 +537,20 @@ function NowEditingCard({ project, styleLabel, phaseLabels, t }: NowEditingCardP
 
   return (
     <article
-      className="grid overflow-hidden rounded-[14px] border border-hairline bg-bg-grad-a"
+      data-testid="now-editing-glass-card"
+      className="grid overflow-hidden rounded-[14px] border border-hairline lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
       style={{
-        gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)",
-        boxShadow:
-          "0 30px 80px -40px oklch(0 0 0 / 0.7), inset 0 1px 0 oklch(1 0 0 / 0.04)",
+        ...LEMON_GLASS_STRONG_STYLE,
       }}
     >
       <div className="p-3.5">
         <Poster project={project} styleLabel={styleLabel} large />
       </div>
-      <div className="relative flex flex-col px-7 pb-6 pt-6">
+      <div className="relative flex min-w-0 flex-col px-4 pb-5 pt-4 sm:px-7 sm:pb-6 sm:pt-6">
         <span
           aria-hidden
-          className="font-editorial pointer-events-none absolute right-[-6px] top-2 italic"
-          style={{ fontSize: 120, lineHeight: 1, color: "oklch(0.22 0.013 280)" }}
+          className="font-editorial pointer-events-none absolute right-[-6px] top-2 hidden italic sm:block"
+          style={{ fontSize: 120, lineHeight: 1, color: "oklch(0 0 0 / 0.06)" }}
         >
           now
         </span>
@@ -563,21 +563,22 @@ function NowEditingCard({ project, styleLabel, phaseLabels, t }: NowEditingCardP
                 width: 5,
                 height: 5,
                 borderRadius: 3,
-                background: "var(--color-accent)",
-                boxShadow: "0 0 8px var(--color-accent-glow)",
+                background: "var(--color-text)",
+                boxShadow: "none",
               }}
             />
             {t("dashboard:lobby_continue_editing_chip")}
           </span>
         </div>
         <h3
-          className="font-editorial relative mt-3 mb-1"
+          className="font-editorial relative mt-3 mb-1 min-w-0"
           style={{
             fontWeight: 400,
-            fontSize: 36,
+            fontSize: "clamp(30px, 9vw, 36px)",
             lineHeight: 1,
             letterSpacing: "-0.012em",
             color: "var(--color-text)",
+            overflowWrap: "anywhere",
           }}
         >
           {getProjectDisplayName(project.title, t("dashboard:untitled_project"))}
@@ -599,16 +600,15 @@ function NowEditingCard({ project, styleLabel, phaseLabels, t }: NowEditingCardP
               barClassName="rounded-none"
               barStyle={barStyle}
             />
-            <span className="font-mono text-[11px] font-semibold tabular-nums text-accent-2">
+            <span className="font-mono text-[11px] font-semibold tabular-nums text-text">
               {progressPct}%
             </span>
           </div>
         </div>
 
         <div
-          className="relative grid overflow-hidden rounded-[8px]"
+          className="relative grid overflow-hidden rounded-[8px] sm:grid-cols-3"
           style={{
-            gridTemplateColumns: "1fr 1fr 1fr",
             gap: 1,
             background: "var(--color-hairline-soft)",
           }}
@@ -636,7 +636,7 @@ function NowEditingCard({ project, styleLabel, phaseLabels, t }: NowEditingCardP
             <div
               key={cell.k}
               className="px-3.5 py-3"
-              style={{ background: "oklch(0.16 0.010 265 / 0.6)" }}
+              style={{ background: "oklch(1 0 0 / 0.36)" }}
             >
               <div className="font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-text-3">
                 {cell.k}
@@ -682,7 +682,8 @@ function PlaceholderTile({ onClick, title, kicker, icon, ariaLabel }: Placeholde
     <button
       type="button"
       onClick={onClick}
-      className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[12px] border border-dashed border-hairline-strong bg-bg-grad-a/55 text-left transition-colors hover:border-accent/55 hover:bg-bg-grad-a/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[12px] border border-dashed border-hairline-strong text-left transition-colors hover:border-accent/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      style={LEMON_GLASS_STYLE}
       aria-label={ariaLabel ?? title}
     >
       <div className="p-2.5">
@@ -691,7 +692,7 @@ function PlaceholderTile({ onClick, title, kicker, icon, ariaLabel }: Placeholde
           style={{
             aspectRatio: "2 / 1",
             background:
-              "radial-gradient(120% 80% at 30% 30%, oklch(0.26 0.04 290 / 0.5) 0%, transparent 60%), oklch(0.18 0.011 265 / 0.55)",
+              "linear-gradient(180deg, oklch(1 0 0), oklch(0.965 0 0))",
           }}
         >
           <div className="flex flex-col items-center gap-2.5 transition-transform motion-safe:group-hover:-translate-y-0.5">
@@ -700,11 +701,11 @@ function PlaceholderTile({ onClick, title, kicker, icon, ariaLabel }: Placeholde
               className="grid h-12 w-12 place-items-center rounded-[12px]"
               style={{
                 background:
-                  "linear-gradient(180deg, oklch(0.30 0.04 290), oklch(0.22 0.02 280))",
-                border: "1px solid oklch(0.76 0.09 295 / 0.4)",
+                  "oklch(1 0 0)",
+                border: "1px solid var(--color-hairline-strong)",
                 boxShadow:
-                  "inset 0 1px 0 oklch(1 0 0 / 0.06), 0 8px 22px -14px var(--color-accent)",
-                color: "var(--color-accent-2)",
+                  "inset 0 1px 0 oklch(1 0 0 / 0.75), 0 8px 18px -16px oklch(0 0 0 / 0.25)",
+                color: "var(--color-text)",
               }}
             >
               {icon}
@@ -734,7 +735,7 @@ function PlaceholderTile({ onClick, title, kicker, icon, ariaLabel }: Placeholde
         </div>
         <div
           className="grid grid-cols-4 overflow-hidden rounded-[7px] border border-dashed border-hairline"
-          style={{ background: "oklch(0.16 0.010 265 / 0.45)" }}
+          style={{ background: "oklch(1 0 0 / 0.24)" }}
         >
           {[0, 1, 2, 3].map((i) => (
             <div
@@ -799,16 +800,16 @@ function TopBar({
       className="sticky top-0 z-30"
       style={{
         background:
-          "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.55), oklch(0.15 0.010 265 / 0.45))",
+          "linear-gradient(180deg, oklch(1 0 0 / 0.96), oklch(0.985 0 0 / 0.92))",
         backdropFilter: "blur(28px) saturate(1.5)",
         WebkitBackdropFilter: "blur(28px) saturate(1.5)",
-        borderBottom: "1px solid oklch(1 0 0 / 0.06)",
+        borderBottom: "1px solid var(--color-hairline)",
         boxShadow:
-          "inset 0 1px 0 oklch(1 0 0 / 0.05), 0 6px 24px -12px oklch(0 0 0 / 0.45)",
+          "inset 0 1px 0 oklch(1 0 0 / 0.70), 0 12px 30px -24px oklch(0 0 0 / 0.22)",
       }}
     >
-      <div className="mx-auto flex max-w-[1320px] items-center gap-4 px-6 py-3">
-        <div className="flex items-center gap-2.5">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6">
+        <div className="flex shrink-0 items-center gap-2.5">
           <img
             src={BRAND.logoSrc}
             alt={BRAND.name}
@@ -822,7 +823,7 @@ function TopBar({
           </span>
         </div>
 
-        <label className="ml-2 flex w-[min(420px,100%)] items-center gap-2 rounded-lg border border-hairline-soft bg-bg/55 px-3 py-1.5 transition-colors focus-within:border-accent/60">
+        <label className="order-3 flex w-full min-w-0 items-center gap-2 rounded-lg border border-hairline-soft bg-white/42 px-3 py-1.5 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.32)] backdrop-blur transition-colors focus-within:border-accent/60 sm:order-none sm:ml-2 sm:w-[min(420px,100%)]">
             <Search className="h-3.5 w-3.5 text-text-3" />
             <input
               ref={searchInputRef}
@@ -847,44 +848,49 @@ function TopBar({
             </kbd>
         </label>
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5">
           <button
             type="button"
             onClick={onAssets}
-            className="inline-flex items-center gap-1.5 rounded-[7px] border border-accent/25 bg-accent-dim px-3 py-1.5 text-[12px] text-text-2 transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex items-center gap-1.5 rounded-[7px] border border-accent/25 bg-white/40 px-2.5 py-1.5 text-[12px] text-text-2 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.32)] backdrop-blur transition-colors hover:border-accent/50 hover:bg-white/62 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-3"
             title={t("assets:library_title")}
+            aria-label={t("assets:library_title")}
           >
             <Library className="h-3.5 w-3.5" />
-            {t("assets:library_title")}
+            <span className="hidden sm:inline">{t("assets:library_title")}</span>
           </button>
           <span aria-hidden className="mx-1 h-5 w-px bg-hairline-soft" />
           <button
             type="button"
             onClick={onImport}
             disabled={importing}
-            className="inline-flex items-center gap-1.5 rounded-[7px] border border-hairline bg-bg-grad-a/50 px-3 py-1.5 text-[12px] text-text-2 transition-colors hover:border-hairline-strong hover:bg-bg-grad-a focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60"
+            aria-label={importing ? t("dashboard:importing") : t("dashboard:import_zip")}
+            className="inline-flex items-center gap-1.5 rounded-[7px] border border-hairline bg-white/40 px-2.5 py-1.5 text-[12px] text-text-2 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.32)] backdrop-blur transition-colors hover:border-hairline-strong hover:bg-white/62 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
           >
             {importing ? (
               <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" />
             ) : (
               <Upload className="h-3.5 w-3.5" />
             )}
-            {importing ? t("dashboard:importing") : t("dashboard:import_zip")}
+            <span className="hidden sm:inline">
+              {importing ? t("dashboard:importing") : t("dashboard:import_zip")}
+            </span>
           </button>
           <button
             type="button"
             onClick={onCreate}
-            className="inline-flex items-center gap-1.5 rounded-[7px] px-3.5 py-1.5 text-[12px] font-semibold transition-transform motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            aria-label={t("dashboard:create_project")}
+            className="inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1.5 text-[12px] font-semibold transition-transform motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-3.5"
             style={ACCENT_BUTTON_STYLE}
           >
             <Plus className="h-3.5 w-3.5" />
-            {t("dashboard:create_project")}
+            <span className="hidden sm:inline">{t("dashboard:create_project")}</span>
           </button>
           <span aria-hidden className="mx-1 h-5 w-px bg-hairline-soft" />
           <button
             type="button"
             onClick={onOpenClaw}
-            className="rounded-md px-2 py-1.5 text-sm text-text-3 transition-colors hover:bg-bg-grad-a hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="rounded-md px-2 py-1.5 text-sm text-text-3 transition-colors hover:bg-white/45 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             title={t("dashboard:openclaw")}
             aria-label={t("dashboard:openclaw")}
           >
@@ -967,33 +973,34 @@ function HeroStrip({ totals, t }: HeroStripProps) {
       key: "prod",
       label: t("dashboard:lobby_stat_production"),
       value: totals.production,
-      tone: { color: "var(--color-accent-2)" },
+      tone: { color: "var(--color-text)" },
     },
     {
       key: "draft",
       label: t("dashboard:lobby_stat_drafts"),
       value: totals.drafts,
-      tone: { color: "oklch(0.86 0.06 75)" },
+      tone: { color: "var(--color-text)" },
     },
     {
       key: "done",
       label: t("dashboard:lobby_stat_completed"),
       value: totals.completed,
-      tone: { color: "var(--color-good)" },
+      tone: { color: "var(--color-text)" },
     },
   ];
 
   return (
-    <div className="mx-auto flex max-w-[1320px] items-stretch justify-between gap-6 px-6 pb-5 pt-6">
+    <div className="mx-auto flex max-w-[1320px] flex-col items-stretch justify-between gap-5 px-4 pb-5 pt-6 md:flex-row md:gap-6 md:px-6">
       <div className="min-w-0 flex-1">
         <h1
           className="font-editorial m-0"
           style={{
-            fontSize: 46,
+            fontSize: "clamp(38px, 10vw, 46px)",
             fontWeight: 400,
-            lineHeight: 1.22,
+            lineHeight: 1.12,
             letterSpacing: "-0.012em",
             color: "var(--color-text)",
+            overflowWrap: "normal",
           }}
         >
           <Typewriter
@@ -1003,7 +1010,7 @@ function HeroStrip({ totals, t }: HeroStripProps) {
                 { text: t(`dashboard:${greetingKey}`), after: <br /> },
                 {
                   text: subtitle,
-                  style: { fontStyle: "italic", color: "var(--color-accent-2)" },
+                  style: { fontStyle: "italic", color: "var(--color-text)" },
                 },
               ] satisfies TypewriterSegment[]
             }
@@ -1013,19 +1020,19 @@ function HeroStrip({ totals, t }: HeroStripProps) {
           {summaryLine}
         </p>
       </div>
-      <div className="flex flex-col items-end justify-between gap-2.5">
-        <div className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-2">
+      <div className="flex min-w-0 flex-col items-start justify-between gap-2.5 md:items-end">
+        <div className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-text">
           {t("dashboard:lobby_hero_eyebrow")} — {dateLine}
         </div>
         <div
-          className="flex items-stretch overflow-hidden rounded-[10px] border border-hairline-soft"
-          style={{ background: "oklch(0.16 0.010 265 / 0.4)" }}
+          className="grid w-full grid-cols-4 items-stretch overflow-hidden rounded-[10px] border border-hairline-soft md:w-auto"
+          style={{ background: "oklch(1 0 0 / 0.32)" }}
         >
           {stats.map((s, i) => (
             <div
               key={s.key}
               className={
-                "px-4 py-2.5" +
+                "min-w-0 px-3 py-2.5 sm:px-4" +
                 (i < stats.length - 1 ? " border-r border-hairline-soft" : "")
               }
             >
@@ -1078,13 +1085,13 @@ function FilterPills({ active, onChange, counts, phaseLabels, t }: FilterPillsPr
       style={{
         top: "var(--lobby-topbar-h, 57px)",
         background:
-          "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.55), oklch(0.15 0.010 265 / 0.45))",
+          "linear-gradient(180deg, oklch(1 0 0 / 0.70), oklch(0.965 0 0 / 0.54))",
         backdropFilter: "blur(16px) saturate(1.1)",
         borderTopWidth: 1,
         borderTopColor: "var(--color-hairline-soft)",
       }}
     >
-      <div className="mx-auto flex max-w-[1320px] items-center gap-1.5 px-6 py-2.5">
+      <div className="mx-auto flex max-w-[1320px] items-center gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6">
         {pills.map((c) => {
           const isActive = active === c.key;
           return (
@@ -1096,8 +1103,8 @@ function FilterPills({ active, onChange, counts, phaseLabels, t }: FilterPillsPr
               className={
                 "inline-flex items-center rounded-full px-3 py-1 text-[11.5px] font-medium backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent " +
                 (isActive
-                  ? "border border-accent/40 bg-accent/45 text-text"
-                  : "border border-hairline-soft bg-[oklch(0.22_0.012_265_/_0.7)] text-text-3 hover:border-hairline hover:bg-[oklch(0.24_0.012_265_/_0.78)] hover:text-text-2")
+                  ? "border border-accent/45 bg-accent-dim text-text"
+                  : "border border-hairline-soft bg-white/42 text-text-3 hover:border-hairline hover:bg-white/62 hover:text-text-2")
               }
             >
               {c.label}
@@ -1112,8 +1119,8 @@ function FilterPills({ active, onChange, counts, phaseLabels, t }: FilterPillsPr
             </button>
           );
         })}
-        <div className="flex-1" />
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-text-3">
+        <div className="hidden flex-1 sm:block" />
+        <span className="hidden shrink-0 font-mono text-[10.5px] uppercase tracking-[0.06em] text-text-3 sm:inline">
           {t("dashboard:lobby_sort_recent")}
         </span>
       </div>
@@ -1365,14 +1372,13 @@ export function ProjectsPage() {
 
   return (
     <div
-      className="relative min-h-screen text-text"
+      data-testid="projects-lobby"
+      className="relative min-h-screen text-text [--lobby-topbar-h:108px] sm:[--lobby-topbar-h:57px]"
       style={
         {
-          // FilterPills 的 sticky top 读这个变量；TopBar = logo h-8 (32) + py-3 (24) + 1px border
-          "--lobby-topbar-h": "57px",
           background:
-            "radial-gradient(1100px 540px at 8% -10%, oklch(0.32 0.05 295 / 0.28), transparent 55%), radial-gradient(900px 500px at 100% 110%, oklch(0.26 0.04 260 / 0.25), transparent 55%), linear-gradient(180deg, var(--color-bg-grad-a), var(--color-bg-grad-b))",
-        } as CSSProperties
+            "linear-gradient(180deg, oklch(1 0 0 / 0.96), oklch(0.965 0 0 / 0.92))",
+        }
       }
     >
       <TopBar
@@ -1411,7 +1417,7 @@ export function ProjectsPage() {
         />
       ) : null}
 
-      <main className="mx-auto max-w-[1320px] px-6 pt-6 pb-16">
+      <main className="mx-auto max-w-[1320px] px-4 pt-6 pb-16 sm:px-6">
         {projectsLoading ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="h-6 w-6 motion-safe:animate-spin text-accent" />

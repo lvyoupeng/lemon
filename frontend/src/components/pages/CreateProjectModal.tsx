@@ -34,7 +34,7 @@ const STEPS = [
 ] as const;
 
 const STEP_BADGE_GRADIENT =
-  "linear-gradient(180deg, oklch(0.30 0.05 295 / 0.65), oklch(0.20 0.02 280 / 0.65))";
+  "linear-gradient(180deg, var(--color-accent), var(--color-accent-2))";
 
 const STEP_BADGE_ACTIVE_STYLE: CSSProperties = {
   background: STEP_BADGE_GRADIENT,
@@ -48,13 +48,13 @@ const STEP_BADGE_DONE_STYLE: CSSProperties = {
 };
 
 const STEP_BADGE_INACTIVE_STYLE: CSSProperties = {
-  background: "oklch(0.16 0.010 265 / 0.55)",
+  background: "oklch(1 0 0 / 0.38)",
 };
 
 const STEP_CONNECTOR_DONE_STYLE: CSSProperties = {
   height: 1,
   background:
-    "linear-gradient(90deg, var(--color-accent), oklch(0.55 0.06 295 / 0.4))",
+    "linear-gradient(90deg, var(--color-accent), var(--color-accent-2))",
 };
 
 const STEP_CONNECTOR_INACTIVE_STYLE: CSSProperties = {
@@ -321,7 +321,7 @@ export function CreateProjectModal() {
       className="fixed inset-0 z-50 flex items-center justify-center px-4"
       style={{
         background:
-          "radial-gradient(900px 480px at 12% -10%, oklch(0.32 0.05 295 / 0.30), transparent 55%), radial-gradient(800px 460px at 100% 110%, oklch(0.26 0.04 260 / 0.28), transparent 55%), oklch(0 0 0 / 0.62)",
+          "radial-gradient(900px 480px at 12% -10%, oklch(0.98 0.14 108 / 0.28), transparent 55%), radial-gradient(800px 460px at 100% 110%, oklch(0.88 0.12 112 / 0.22), transparent 55%), oklch(0.96 0.052 108 / 0.68)",
         backdropFilter: "blur(12px) saturate(1.1)",
         WebkitBackdropFilter: "blur(12px) saturate(1.1)",
       }}
@@ -339,10 +339,10 @@ export function CreateProjectModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-project-title"
-        className="relative w-full max-w-3xl overflow-hidden rounded-[14px] border border-hairline bg-bg-grad-a/95 shadow-[0_40px_100px_-30px_oklch(0_0_0_/_0.85)] backdrop-blur-md max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-3xl overflow-hidden rounded-[14px] border border-hairline bg-white/70 shadow-[0_34px_90px_-56px_oklch(0.36_0.08_120_/_0.48)] backdrop-blur-md max-h-[92vh] flex flex-col"
         style={{
           background:
-            "linear-gradient(180deg, oklch(0.20 0.012 270 / 0.95), oklch(0.16 0.010 265 / 0.95))",
+            "linear-gradient(180deg, oklch(1 0 0 / 0.74), oklch(0.96 0.060 108 / 0.60))",
         }}
       >
         {/* Hero header */}
@@ -361,7 +361,7 @@ export function CreateProjectModal() {
             type="button"
             onClick={handleClose}
             aria-label={t("common:close")}
-            className="absolute right-5 top-5 grid h-8 w-8 place-items-center rounded-md border border-hairline-soft bg-bg/55 text-text-3 transition-colors hover:border-hairline hover:bg-bg hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="absolute right-5 top-5 grid h-8 w-8 place-items-center rounded-md border border-hairline-soft bg-white/42 text-text-3 transition-colors hover:border-hairline hover:bg-white/64 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="h-4 w-4" />
           </button>
@@ -392,7 +392,7 @@ export function CreateProjectModal() {
         </div>
 
         {/* Step indicator strip */}
-        <div className="shrink-0 border-y border-hairline-soft bg-[oklch(0.16_0.010_265_/_0.55)] px-6">
+        <div className="shrink-0 border-y border-hairline-soft bg-white/34 px-6">
           <StepIndicator current={step} />
         </div>
 

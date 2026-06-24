@@ -291,7 +291,7 @@ export function CustomProviderDetail({ providerId, onDeleted, onSaved }: CustomP
         className="sticky bottom-0 z-10 border-t border-hairline px-6 py-3 backdrop-blur"
         style={{
           background:
-            "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.65), oklch(0.15 0.010 265 / 0.85))",
+            "linear-gradient(180deg, oklch(1 0 0 / 0.86), oklch(0.965 0.004 95 / 0.94))",
         }}
       >
         <div className="flex items-center gap-3">

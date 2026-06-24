@@ -52,7 +52,7 @@ export function SkillContentBlock({ text }: SkillContentBlockProps) {
         aria-controls={panelId}
         className="flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = "oklch(0.76 0.09 295 / 0.18)";
+          e.currentTarget.style.background = "oklch(0.955 0.006 95)";
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.background = "transparent";
@@ -85,7 +85,7 @@ export function SkillContentBlock({ text }: SkillContentBlockProps) {
           className="max-h-96 overflow-y-auto px-3 py-2"
           style={{
             borderTop: "1px solid var(--color-accent-soft)",
-            background: "oklch(0.76 0.09 295 / 0.06)",
+            background: "oklch(0.965 0.004 95)",
           }}
         >
           <StreamMarkdown content={text} />

@@ -58,7 +58,7 @@ export function GlassModal(props: GlassModalProps) {
       describedBy={describedBy}
       closeOnBackdrop={closeOnBackdrop}
       closeOnEscape={closeOnEscape}
-      className={`arc-glass-panel overflow-hidden rounded-2xl ${widthClassName} ${panelClassName}`.trim()}
+      className={`apple-workspace-theme arc-glass-panel overflow-hidden rounded-2xl ${widthClassName} ${panelClassName}`.trim()}
       style={panelStyle}
       {...shellA11y}
     >

@@ -1,32 +1,54 @@
 import type { CSSProperties } from "react";
 
 export const ACCENT_BUTTON_STYLE: CSSProperties = {
-  color: "oklch(0.14 0 0)",
-  background: "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))",
+  color: "oklch(0.98 0 0)",
+  background: "oklch(0.12 0 0)",
   boxShadow:
-    "inset 0 1px 0 oklch(1 0 0 / 0.3), 0 0 0 1px oklch(0.55 0.10 295 / 0.4), 0 6px 18px -8px var(--color-accent-glow)",
+    "inset 0 1px 0 oklch(1 0 0 / 0.12), 0 14px 30px -24px oklch(0 0 0 / 0.42)",
 };
 
 export const CARD_STYLE: CSSProperties = {
-  background:
-    "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.55), oklch(0.16 0.010 265 / 0.55))",
+  background: "oklch(1 0 0 / 0.92)",
+  borderColor: "var(--color-hairline)",
+  backdropFilter: "blur(14px)",
+  WebkitBackdropFilter: "blur(14px)",
+  boxShadow:
+    "0 18px 45px -34px oklch(0 0 0 / 0.20), inset 0 1px 0 oklch(1 0 0 / 0.72)",
+};
+
+export const LEMON_GLASS_STYLE: CSSProperties = {
+  background: "oklch(1 0 0 / 0.86)",
+  borderColor: "var(--color-hairline)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
+  boxShadow:
+    "0 16px 40px -34px oklch(0 0 0 / 0.18), inset 0 1px 0 oklch(1 0 0 / 0.70)",
+};
+
+export const LEMON_GLASS_STRONG_STYLE: CSSProperties = {
+  background: "oklch(1 0 0 / 0.94)",
+  borderColor: "var(--color-hairline)",
+  backdropFilter: "blur(16px)",
+  WebkitBackdropFilter: "blur(16px)",
+  boxShadow:
+    "0 20px 52px -38px oklch(0 0 0 / 0.22), inset 0 1px 0 oklch(1 0 0 / 0.75)",
 };
 
 export const INPUT_CLS =
-  "w-full rounded-[8px] border border-hairline bg-bg-grad-a/55 px-3 py-2 text-[13px] text-text placeholder:text-text-4 transition-colors hover:border-hairline-strong focus:border-accent/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50";
+  "w-full rounded-[8px] border border-hairline bg-white px-3 py-2.5 text-[13px] text-text placeholder:text-text-4 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.65)] transition-colors hover:border-hairline-strong focus:border-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50";
 
 const GHOST_BTN_BASE_CLS =
-  "inline-flex items-center rounded-[8px] border border-hairline bg-bg-grad-a/55 text-text-2 transition-colors hover:border-hairline-strong hover:bg-bg-grad-a hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-[8px] border border-hairline bg-white text-text-2 shadow-[inset_0_1px_0_oklch(1_0_0_/_0.65)] transition-colors hover:border-hairline-strong hover:bg-[oklch(0.975_0.004_95)] hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50";
 
 export const GHOST_BTN_CLS = `${GHOST_BTN_BASE_CLS} gap-1.5 px-3 py-1.5 text-[12px]`;
 
 export const GHOST_BTN_LG_CLS = `${GHOST_BTN_BASE_CLS} gap-2 px-3.5 py-2 text-[12.5px]`;
 
 export const DROPDOWN_PANEL_STYLE: CSSProperties = {
-  background:
-    "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.92), oklch(0.16 0.010 265 / 0.92))",
-  backdropFilter: "blur(12px)",
-  WebkitBackdropFilter: "blur(12px)",
+  background: "oklch(1 0 0 / 0.96)",
+  backdropFilter: "blur(14px)",
+  WebkitBackdropFilter: "blur(14px)",
+  boxShadow: "0 18px 45px -30px oklch(0 0 0 / 0.24)",
 };
 
 const ACCENT_BTN_BASE_CLS =
@@ -80,6 +102,6 @@ export function ambientGlowStyle(opts?: AmbientGlowOptions): CSSProperties {
   const at = opts?.at ?? "50% 0%";
   const alpha = opts?.intensity ?? 0.16;
   return {
-    background: `radial-gradient(circle at ${at}, oklch(0.76 0.09 295 / ${alpha}), transparent 60%)`,
+    background: `radial-gradient(circle at ${at}, oklch(0.90 0.19 113 / ${alpha}), transparent 60%)`,
   };
 }

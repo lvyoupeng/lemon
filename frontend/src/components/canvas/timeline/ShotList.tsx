@@ -114,7 +114,7 @@ export function ShotList({
           aria-label={t("shot_list_expand")}
           className="grid h-7 w-7 place-items-center rounded-md focus-ring"
           style={{
-            background: "oklch(0.24 0.012 265 / 0.5)",
+            background: "oklch(0.955 0.006 95)",
             border: "1px solid var(--color-hairline-soft)",
             color: "var(--color-text-3)",
           }}
@@ -148,7 +148,7 @@ export function ShotList({
                   background:
                     i === selectedIndex
                       ? "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))"
-                      : "oklch(0.22 0.011 265 / 0.5)",
+                      : "oklch(1 0 0 / 0.82)",
                   border: "1px solid var(--color-hairline-soft)",
                 }}
               >
@@ -207,7 +207,7 @@ export function ShotList({
         <div
           className="flex items-center gap-1.5 rounded-md px-2 py-1.5"
           style={{
-            background: "oklch(0.20 0.011 265 / 0.55)",
+            background: "oklch(1 0 0 / 0.82)",
             border: "1px solid var(--color-hairline-soft)",
           }}
         >

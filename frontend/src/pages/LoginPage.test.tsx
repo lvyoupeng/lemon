@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
@@ -17,24 +17,6 @@ function renderLoginAt(path: string) {
     </Router>,
   );
   return { ...view, history: memory.history };
-}
-
-// 填表并提交。input id 来自 LoginPage（login-username / login-password），
-// 用 id 选择避免依赖 i18n 解析后的 label / 按钮文案。
-function clickGateOnly() {
-  fireEvent.click(screen.getByRole("button", { name: "开始创作" }));
-}
-
-async function enterGate(container: HTMLElement) {
-  vi.useFakeTimers();
-  clickGateOnly();
-  act(() => {
-    vi.advanceTimersByTime(400);
-  });
-  vi.useRealTimers();
-  await waitFor(() => {
-    expect(container.querySelector("#login-username")).toBeInTheDocument();
-  });
 }
 
 function submitLogin(container: HTMLElement) {
@@ -69,7 +51,6 @@ describe("LoginPage returnTo consumption", () => {
   // 防止以后误改回固定跳转 /app/projects 而主流程回归漏过。
   it("navigates to a valid internal ?from path after successful login", async () => {
     const { container, history } = renderLoginAt("/login?from=%2Fapp%2Fprojects%2Fdemo%3Ftab%3Dscene");
-    await enterGate(container);
     submitLogin(container);
     await waitFor(() => {
       expect(history.at(-1)).toBe("/app/projects/demo?tab=scene");
@@ -80,7 +61,6 @@ describe("LoginPage returnTo consumption", () => {
   // 若源码（AuthGuard / 401 拦截 / safeReturnPath）丢掉 hash，此断言会失败。
   it("preserves the URL hash in the return path", async () => {
     const { container, history } = renderLoginAt("/login?from=%2Fapp%2Fprojects%2Fdemo%23shot-3");
-    await enterGate(container);
     submitLogin(container);
     await waitFor(() => {
       expect(history.at(-1)).toBe("/app/projects/demo#shot-3");
@@ -89,7 +69,6 @@ describe("LoginPage returnTo consumption", () => {
 
   it("falls back to /app/projects when ?from is an unsafe open-redirect target", async () => {
     const { container, history } = renderLoginAt("/login?from=https%3A%2F%2Fevil.com%2Fapp%2Fx");
-    await enterGate(container);
     submitLogin(container);
     await waitFor(() => {
       expect(history.at(-1)).toBe("/app/projects");
@@ -97,46 +76,37 @@ describe("LoginPage returnTo consumption", () => {
   });
 
 
-  it("shows a user-controlled cinematic gate before the login form", () => {
-    vi.useFakeTimers();
+  it("shows the login form immediately without the cinematic gate", () => {
     const { container } = renderLoginAt("/login");
 
-    expect(screen.getByTestId("studio-ritual-overlay")).toHaveAttribute("data-mode", "manual");
-    expect(screen.getByText("STUDIO GATE")).toBeInTheDocument();
-    expect(
-      screen.queryByText("开场影像会停在这里。确认准备好后，再进入账号登录和项目工作台。"),
-    ).not.toBeInTheDocument();
-    expect(container.querySelector("#login-username")).not.toBeInTheDocument();
-
-    clickGateOnly();
-
-    expect(screen.getByTestId("studio-ritual-overlay")).toHaveAttribute("data-state", "exiting");
-    expect(container.querySelector("#login-username")).not.toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(400);
-    });
-
     expect(screen.queryByTestId("studio-ritual-overlay")).not.toBeInTheDocument();
+    expect(screen.queryByText("STUDIO GATE")).not.toBeInTheDocument();
+    expect(screen.getByTestId("login-background-image").getAttribute("style")).toContain("lemon-login-bg.png");
+    expect(screen.getByTestId("login-brand-panel")).toBeInTheDocument();
+    expect(screen.getByTestId("login-auth-card")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Lemon" })).toBeInTheDocument();
+    expect(screen.getByText(/把故事变成可拍的 AI 短剧生产包/)).toBeInTheDocument();
     expect(container.querySelector("#login-username")).toBeInTheDocument();
-  });
-
-  it("shows the cinematic gate every time the login page mounts", async () => {
-    const first = renderLoginAt("/login");
-    await enterGate(first.container);
-    first.unmount();
-
-    renderLoginAt("/login");
-
-    expect(screen.getByTestId("studio-ritual-overlay")).toHaveAttribute("data-mode", "manual");
+    expect(container.querySelector("#login-password")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "登录" })).toBeInTheDocument();
   });
 
   it("falls back to /app/projects when no ?from is present", async () => {
     const { container, history } = renderLoginAt("/login");
-    await enterGate(container);
     submitLogin(container);
     await waitFor(() => {
       expect(history.at(-1)).toBe("/app/projects");
     });
+  });
+
+  it("uses Lemon theme styling instead of the old purple accent on the login surface", () => {
+    renderLoginAt("/login");
+    const ambient = screen.getByTestId("login-ambient-glow");
+
+    expect(ambient?.getAttribute("style")).toContain("oklch(0.9 0.19 113");
+    expect(ambient?.getAttribute("style")).not.toContain("oklch(0.76 0.09 295");
+    expect(screen.getByTestId("login-page")).toHaveClass("lemon-workspace-theme", "bg-bg");
+    expect(screen.getByTestId("login-auth-card").getAttribute("style")).toContain("oklch(1 0 0");
+    expect(screen.getByTestId("login-auth-card").getAttribute("style")).not.toContain("oklch(0.20 0.040");
   });
 });

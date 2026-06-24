@@ -25,24 +25,24 @@ const TONE_TOKENS: Record<
   { color: string; soft: string; ring: string }
 > = {
   success: {
-    color: "var(--color-good)",
-    soft: "oklch(0.30 0.10 155 / 0.18)",
-    ring: "oklch(0.45 0.10 155 / 0.40)",
+    color: "var(--color-text)",
+    soft: "oklch(1 0 0)",
+    ring: "var(--color-hairline)",
   },
   warning: {
-    color: "oklch(0.85 0.13 75)",
-    soft: "oklch(0.30 0.10 75 / 0.18)",
-    ring: "oklch(0.45 0.13 75 / 0.40)",
+    color: "var(--color-text)",
+    soft: "oklch(1 0 0)",
+    ring: "var(--color-hairline)",
   },
   error: {
-    color: "oklch(0.85 0.10 25)",
-    soft: "oklch(0.30 0.10 25 / 0.18)",
-    ring: "oklch(0.45 0.18 25 / 0.40)",
+    color: "var(--color-text)",
+    soft: "oklch(1 0 0)",
+    ring: "var(--color-hairline)",
   },
   info: {
-    color: "var(--color-accent-2)",
-    soft: "var(--color-accent-dim)",
-    ring: "var(--color-accent-soft)",
+    color: "var(--color-text)",
+    soft: "oklch(1 0 0)",
+    ring: "var(--color-hairline)",
   },
 };
 
@@ -83,11 +83,9 @@ export function WorkspaceNotificationsDrawer({
           aria-hidden
           className="grid h-7 w-7 place-items-center rounded-lg"
           style={{
-            background:
-              "linear-gradient(135deg, var(--color-accent-dim), oklch(0.76 0.09 295 / 0.05))",
-            border: "1px solid var(--color-accent-soft)",
-            color: "var(--color-accent-2)",
-            boxShadow: "0 8px 18px -8px var(--color-accent-glow)",
+            background: "oklch(1 0 0)",
+            border: "1px solid var(--color-hairline)",
+            color: "var(--color-text)",
           }}
         >
           <BellRing className="h-3.5 w-3.5" />
@@ -110,7 +108,7 @@ export function WorkspaceNotificationsDrawer({
             {unreadCount > 0 && (
               <>
                 <span style={{ color: "var(--color-hairline-strong)" }}>·</span>
-                <span style={{ color: "var(--color-accent-2)" }}>
+                <span style={{ color: "var(--color-text)" }}>
                   {t("unread_count", { count: unreadCount })}
                 </span>
               </>
@@ -128,18 +126,16 @@ export function WorkspaceNotificationsDrawer({
             className="flex flex-col items-center justify-center gap-3 rounded-xl px-6 py-12 text-center"
             style={{
               border: "1px dashed var(--color-hairline)",
-              background:
-                "radial-gradient(400px 200px at 50% -10%, var(--color-accent-dim), transparent 60%), oklch(0.18 0.010 265 / 0.30)",
+              background: "oklch(1 0 0)",
             }}
           >
             <span
               aria-hidden
               className="grid h-10 w-10 place-items-center rounded-xl"
               style={{
-                background:
-                  "linear-gradient(135deg, var(--color-accent-dim), oklch(0.76 0.09 295 / 0.04))",
-                border: "1px solid var(--color-accent-soft)",
-                color: "var(--color-accent-2)",
+                background: "oklch(1 0 0)",
+                border: "1px solid var(--color-hairline)",
+                color: "var(--color-text)",
               }}
             >
               <BellRing className="h-4 w-4" />
@@ -172,21 +168,19 @@ export function WorkspaceNotificationsDrawer({
                   className="group rounded-xl px-3.5 py-3 text-[12px] transition-colors"
                   style={{
                     border: actionable
-                      ? "1px solid var(--color-accent-soft)"
+                      ? "1px solid var(--color-hairline)"
                       : `1px solid ${tone.ring}`,
                     background: actionable
-                      ? "linear-gradient(135deg, var(--color-accent-dim) 0%, oklch(0.20 0.011 265 / 0.5) 60%)"
+                      ? "oklch(1 0 0)"
                       : tone.soft,
-                    boxShadow: actionable
-                      ? "inset 0 1px 0 oklch(1 0 0 / 0.04), 0 6px 18px -6px var(--color-accent-glow)"
-                      : "inset 0 1px 0 oklch(1 0 0 / 0.03)",
+                    boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.70)",
                   }}
                 >
                   <div className="flex items-start gap-3">
                     <span
                       className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg"
                       style={{
-                        background: "oklch(0.16 0.010 265 / 0.6)",
+                        background: "oklch(0.965 0.004 95)",
                         border: `1px solid ${tone.ring}`,
                         color: tone.color,
                       }}
@@ -200,7 +194,7 @@ export function WorkspaceNotificationsDrawer({
                           style={{
                             color: item.read
                               ? "var(--color-text-4)"
-                              : "var(--color-accent-2)",
+                              : "var(--color-text)",
                             letterSpacing: "1.0px",
                           }}
                         >
@@ -224,19 +218,17 @@ export function WorkspaceNotificationsDrawer({
                           <button
                             type="button"
                             onClick={() => onNavigate(item)}
-                            className="focus-ring inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-transform"
+                            className="focus-ring inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors"
                             style={{
-                              color: "oklch(0.14 0 0)",
-                              background:
-                                "linear-gradient(135deg, var(--color-accent-2), var(--color-accent))",
-                              boxShadow:
-                                "inset 0 1px 0 oklch(1 0 0 / 0.35), 0 4px 14px -4px var(--color-accent-glow), 0 0 0 1px var(--color-accent-soft)",
+                              color: "var(--color-text)",
+                              background: "oklch(1 0 0)",
+                              border: "1px solid var(--color-hairline-strong)",
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.transform = "translateY(-1px)";
+                              e.currentTarget.style.background = "oklch(0.965 0 0)";
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.transform = "translateY(0)";
+                              e.currentTarget.style.background = "oklch(1 0 0)";
                             }}
                           >
                             {t("view_location")}
@@ -257,7 +249,7 @@ export function WorkspaceNotificationsDrawer({
                           style={{ color: "var(--color-text-4)" }}
                           onMouseEnter={(e) => {
                             e.currentTarget.style.color = "var(--color-text-2)";
-                            e.currentTarget.style.background = "oklch(1 0 0 / 0.05)";
+                            e.currentTarget.style.background = "oklch(0.965 0 0)";
                           }}
                           onMouseLeave={(e) => {
                             e.currentTarget.style.color = "var(--color-text-4)";

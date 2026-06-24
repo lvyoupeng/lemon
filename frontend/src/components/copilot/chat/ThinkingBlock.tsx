@@ -33,7 +33,7 @@ export function ThinkingBlock({ thinking }: ThinkingBlockProps) {
         aria-controls={detailsId}
         className="flex w-full items-center justify-between px-3 py-2 text-left transition-colors"
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = "oklch(0.76 0.09 295 / 0.18)";
+          e.currentTarget.style.background = "oklch(0.955 0.006 95)";
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.background = "transparent";

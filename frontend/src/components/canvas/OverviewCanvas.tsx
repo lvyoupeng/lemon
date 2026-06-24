@@ -21,15 +21,15 @@ interface OverviewCanvasProps {
 }
 
 const CARD_BG =
-  "linear-gradient(180deg, oklch(0.22 0.012 265 / 0.55), oklch(0.19 0.010 265 / 0.40))";
+  "linear-gradient(180deg, oklch(1 0 0 / 0.52), oklch(0.96 0.060 108 / 0.38))";
 const CARD_SHADOW =
-  "inset 0 1px 0 oklch(1 0 0 / 0.04), 0 8px 24px -10px oklch(0 0 0 / 0.5)";
+  "inset 0 1px 0 oklch(1 0 0 / 0.46), 0 18px 50px -36px oklch(0.38 0.08 120 / 0.42)";
 const FIELD_STYLE: React.CSSProperties = {
   background:
-    "linear-gradient(180deg, oklch(0.20 0.011 265 / 0.6), oklch(0.18 0.010 265 / 0.45))",
+    "linear-gradient(180deg, oklch(1 0 0 / 0.52), oklch(0.96 0.060 108 / 0.38))",
   border: "1px solid var(--color-hairline)",
   color: "var(--color-text)",
-  boxShadow: "inset 0 1px 2px oklch(0 0 0 / 0.2)",
+  boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.38)",
 };
 
 interface OverviewDraft {
@@ -437,7 +437,7 @@ export function OverviewCanvas({ projectName, projectData }: OverviewCanvasProps
                       <span
                         className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5"
                         style={{
-                          background: "oklch(0.20 0.011 265 / 0.6)",
+                          background: "oklch(1 0 0 / 0.38)",
                           border: "1px solid var(--color-hairline)",
                         }}
                       >
@@ -468,7 +468,7 @@ export function OverviewCanvas({ projectName, projectData }: OverviewCanvasProps
                   type="button"
                   onClick={enterOverviewEdit}
                   className="focus-ring flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--color-hairline)] px-3 py-4 text-[13px] text-[var(--color-text-4)] transition-colors hover:border-[var(--color-accent-soft)] hover:text-[var(--color-text-2)]"
-                  style={{ background: "oklch(0.18 0.010 265 / 0.35)" }}
+                  style={{ background: "oklch(1 0 0 / 0.32)" }}
                 >
                   <Pencil className="h-4 w-4" />
                   {t("create_overview")}
@@ -534,7 +534,7 @@ export function OverviewCanvas({ projectName, projectData }: OverviewCanvasProps
                       </div>
                       <div
                         className="relative h-1.5 overflow-hidden rounded-full"
-                        style={{ background: "oklch(0.16 0.010 265 / 0.7)" }}
+                        style={{ background: "oklch(0.62 0.08 112 / 0.22)" }}
                         role="progressbar"
                         aria-label={t("progress_aria_label", { label: labels[key] })}
                         aria-valuenow={pct}
@@ -696,7 +696,7 @@ export function OverviewCanvas({ projectName, projectData }: OverviewCanvasProps
                         style={{
                           border: "1px solid var(--color-hairline-soft)",
                           background:
-                            "linear-gradient(180deg, oklch(0.21 0.011 265 / 0.5), oklch(0.18 0.010 265 / 0.35))",
+                            "linear-gradient(180deg, oklch(1 0 0 / 0.82), oklch(0.965 0.004 95))",
                           boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.03)",
                         }}
                       >

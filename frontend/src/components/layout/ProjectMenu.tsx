@@ -8,7 +8,7 @@ import { getProjectDisplayName } from "@/utils/project-display";
 /**
  * 顶栏左上的项目切换菜单。
  *
- * 触发器 = 头像（项目名首字 + accent 紫梯度）+ 项目名（display-serif）
+ * 触发器 = 项目名首字 + 项目名 + 模式徽标。
  *          + DRAMA·9:16 模式徽标 + chevron。
  * 下拉 = 当前项目卡片 + 新建项目 / 项目设置 操作项。
  */
@@ -47,21 +47,21 @@ export function ProjectMenu() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex min-w-0 items-center gap-2 rounded-md py-[3px] pl-1 pr-2 transition-colors focus-ring"
-        style={{ background: open ? "oklch(0.26 0.012 265 / 0.5)" : "transparent" }}
+        style={{ background: open ? "oklch(0.955 0 0)" : "transparent" }}
         onMouseEnter={(e) => {
-          if (!open) e.currentTarget.style.background = "oklch(0.26 0.012 265 / 0.5)";
+          if (!open) e.currentTarget.style.background = "oklch(0.955 0 0)";
         }}
         onMouseLeave={(e) => {
           if (!open) e.currentTarget.style.background = "transparent";
         }}
       >
         <div
-          className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[11.5px] font-bold display-serif"
+          className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[11.5px] font-bold"
           style={{
-            background: "linear-gradient(135deg, var(--color-accent) 0%, oklch(0.55 0.12 260) 100%)",
-            color: "oklch(0.12 0 0)",
-            boxShadow:
-              "inset 0 1px 0 oklch(1 0 0 / 0.25), inset 0 -1px 0 oklch(0 0 0 / 0.15), 0 0 0 1px oklch(1 0 0 / 0.08), 0 2px 10px -2px var(--color-accent-glow)",
+            background: "oklch(1 0 0)",
+            color: "var(--color-text)",
+            border: "1px solid var(--color-hairline-strong)",
+            boxShadow: "none",
           }}
         >
           {initial}
@@ -98,12 +98,11 @@ export function ProjectMenu() {
           className="absolute left-0 z-50 min-w-[280px] rounded-[10px] p-1.5"
           style={{
             top: "calc(100% + 6px)",
-            background: "oklch(0.20 0.011 265 / 0.98)",
-            backdropFilter: "blur(20px) saturate(1.2)",
-            WebkitBackdropFilter: "blur(20px) saturate(1.2)",
+            background: "oklch(1 0 0 / 0.94)",
+            backdropFilter: "none",
+            WebkitBackdropFilter: "none",
             border: "1px solid var(--color-hairline-strong)",
-            boxShadow:
-              "0 14px 40px -10px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(1 0 0 / 0.04)",
+            boxShadow: "0 18px 48px -36px oklch(0 0 0 / 0.32)",
           }}
         >
           <div
@@ -115,13 +114,17 @@ export function ProjectMenu() {
           <div
             className="flex items-center gap-2.5 rounded-md p-2"
             style={{
-              background: "var(--color-accent-dim)",
-              border: "1px solid var(--color-accent)",
+              background: "oklch(0.955 0 0)",
+              border: "1px solid var(--color-hairline)",
             }}
           >
             <div
-              className="display-serif grid h-[30px] w-[30px] shrink-0 place-items-center rounded-md text-sm font-bold"
-              style={{ background: "var(--color-accent)", color: "oklch(0.12 0 0)" }}
+              className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-md text-sm font-bold"
+              style={{
+                background: "oklch(1 0 0)",
+                color: "var(--color-text)",
+                border: "1px solid var(--color-hairline-strong)",
+              }}
             >
               {initial}
             </div>
@@ -129,15 +132,16 @@ export function ProjectMenu() {
               <div className="flex items-center gap-1.5">
                 <span
                   className="text-[13px] font-semibold"
-                  style={{ color: "var(--color-accent-2)" }}
+                  style={{ color: "var(--color-text)" }}
                 >
                   {projectTitle}
                 </span>
                 <span
                   className="num rounded-[3px] px-1 py-px text-[9.5px] font-bold"
                   style={{
-                    background: "var(--color-accent)",
-                    color: "oklch(0.12 0 0)",
+                    background: "oklch(1 0 0)",
+                    color: "var(--color-text)",
+                    border: "1px solid var(--color-hairline)",
                     letterSpacing: "0.4px",
                   }}
                 >
@@ -167,7 +171,7 @@ export function ProjectMenu() {
             className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] transition-colors focus-ring"
             style={{ color: "var(--color-text-3)" }}
             onMouseEnter={(e) =>
-              (e.currentTarget.style.background = "oklch(0.26 0.012 265 / 0.55)")
+              (e.currentTarget.style.background = "oklch(0.955 0 0)")
             }
             onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
           >
@@ -191,7 +195,7 @@ export function ProjectMenu() {
             style={{ color: "var(--color-text-3)" }}
             onMouseEnter={(e) => {
               if (!currentProjectName) return;
-              e.currentTarget.style.background = "oklch(0.26 0.012 265 / 0.55)";
+              e.currentTarget.style.background = "oklch(0.955 0 0)";
             }}
             onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
           >

@@ -169,11 +169,10 @@ export function PendingQuestionWizard({
     <form
       className="relative px-3 py-3"
       style={{
-        borderTop: "1px solid var(--color-accent-soft)",
-        background:
-          "linear-gradient(180deg, oklch(0.76 0.09 295 / 0.10), transparent 60%), oklch(0.18 0.010 265 / 0.6)",
-        backdropFilter: "blur(10px)",
-        WebkitBackdropFilter: "blur(10px)",
+        borderTop: "1px solid var(--color-hairline)",
+        background: "oklch(1 0 0 / 0.96)",
+        backdropFilter: "none",
+        WebkitBackdropFilter: "none",
       }}
       onSubmit={handleSubmit}
     >
@@ -183,8 +182,8 @@ export function PendingQuestionWizard({
         className="pointer-events-none absolute left-0 right-0 top-0 h-px"
         style={{
           background:
-            "linear-gradient(90deg, transparent, var(--color-accent), transparent)",
-          opacity: 0.6,
+            "linear-gradient(90deg, transparent, var(--color-hairline-strong), transparent)",
+          opacity: 0.45,
         }}
       />
 
@@ -194,12 +193,12 @@ export function PendingQuestionWizard({
           <div className="flex items-center gap-1.5">
             <Sparkles
               className="h-3 w-3"
-              style={{ color: "var(--color-accent)" }}
+              style={{ color: "var(--color-text)" }}
             />
             <span
               className="text-[10px] font-semibold uppercase"
               style={{
-                color: "var(--color-accent-2)",
+                color: "var(--color-text)",
                 letterSpacing: "0.18em",
               }}
             >
@@ -231,13 +230,11 @@ export function PendingQuestionWizard({
                   className="h-[3px] flex-1 rounded-full transition-all disabled:cursor-not-allowed"
                   style={{
                     background: isActiveStep
-                      ? "var(--color-accent)"
+                      ? "oklch(0.145 0 0)"
                       : isVisitedStep
-                        ? "var(--color-accent-soft)"
-                        : "oklch(0.30 0.012 265 / 0.4)",
-                    boxShadow: isActiveStep
-                      ? "0 0 8px var(--color-accent-glow)"
-                      : "none",
+                        ? "oklch(0.70 0 0)"
+                        : "oklch(0.88 0 0)",
+                    boxShadow: "none",
                   }}
                 />
               );
@@ -254,7 +251,7 @@ export function PendingQuestionWizard({
             <div
               className="relative pl-3 pr-1"
               style={{
-                borderLeft: "2px solid var(--color-accent)",
+                borderLeft: "2px solid var(--color-text)",
               }}
             >
               <div className="mb-1 flex items-center gap-2">
@@ -262,7 +259,7 @@ export function PendingQuestionWizard({
                   <span
                     className="text-[10.5px] font-semibold uppercase"
                     style={{
-                      color: "var(--color-accent-2)",
+                      color: "var(--color-text)",
                       letterSpacing: "0.12em",
                     }}
                   >
@@ -295,7 +292,7 @@ export function PendingQuestionWizard({
               className="mt-3 overflow-hidden rounded-lg"
               style={{
                 border: "1px solid var(--color-hairline-soft)",
-                background: "oklch(0.16 0.010 265 / 0.45)",
+                background: "oklch(1 0 0 / 0.92)",
               }}
             >
               {currentQuestionOptions.map((option, optionIndex) => {
@@ -312,11 +309,11 @@ export function PendingQuestionWizard({
                       borderBottom: isLast
                         ? "none"
                         : "1px solid var(--color-hairline-soft)",
-                      background: checked ? "var(--color-accent-dim)" : "transparent",
+                      background: checked ? "oklch(0.955 0 0)" : "transparent",
                     }}
                     onMouseEnter={(e) => {
                       if (!checked && !answeringQuestion)
-                        e.currentTarget.style.background = "oklch(1 0 0 / 0.03)";
+                        e.currentTarget.style.background = "oklch(0.955 0 0)";
                     }}
                     onMouseLeave={(e) => {
                       if (!checked && !answeringQuestion)
@@ -329,8 +326,8 @@ export function PendingQuestionWizard({
                         aria-hidden
                         className="absolute inset-y-0 left-0 w-[2px]"
                         style={{
-                          background: "var(--color-accent)",
-                          boxShadow: "0 0 8px var(--color-accent-glow)",
+                          background: "oklch(0.145 0 0)",
+                          boxShadow: "none",
                         }}
                       />
                     )}
@@ -341,9 +338,9 @@ export function PendingQuestionWizard({
                         className="mt-[3px] grid h-[14px] w-[14px] shrink-0 place-items-center"
                         style={{
                           borderRadius: currentQuestion.multiSelect ? "3px" : "9999px",
-                          border: `1.5px solid ${checked ? "var(--color-accent)" : "var(--color-hairline-strong)"}`,
+                          border: `1.5px solid ${checked ? "oklch(0.145 0 0)" : "var(--color-hairline-strong)"}`,
                           background: checked
-                            ? "var(--color-accent)"
+                            ? "oklch(0.145 0 0)"
                             : "transparent",
                           transition: "all 0.15s ease",
                         }}
@@ -355,7 +352,7 @@ export function PendingQuestionWizard({
                               width: currentQuestion.multiSelect ? "8px" : "5px",
                               height: currentQuestion.multiSelect ? "8px" : "5px",
                               borderRadius: currentQuestion.multiSelect ? "1px" : "9999px",
-                              background: "oklch(0.14 0 0)",
+                              background: "oklch(1 0 0)",
                             }}
                           />
                         )}
@@ -410,13 +407,13 @@ export function PendingQuestionWizard({
             <div
               className="mb-1 flex items-center gap-1.5 text-[10px] uppercase"
               style={{
-                color: "var(--color-accent-2)",
+                color: "var(--color-text)",
                 letterSpacing: "0.14em",
               }}
             >
               <span
                 className="inline-block h-[2px] w-3 rounded-full"
-                style={{ background: "var(--color-accent)" }}
+                style={{ background: "oklch(0.145 0 0)" }}
               />
               {t("pending_question_wizard_other_label")}
             </div>
@@ -438,8 +435,8 @@ export function PendingQuestionWizard({
               rows={2}
               className="w-full resize-none rounded-md px-3 py-2 text-[12.5px] leading-[1.55] outline-none transition-colors focus-ring"
               style={{
-                border: "1px solid var(--color-accent-soft)",
-                background: "oklch(0.16 0.010 265 / 0.7)",
+                border: "1px solid var(--color-hairline)",
+                background: "oklch(1 0 0)",
                 color: "var(--color-text)",
                 maxHeight: `${OTHER_TEXTAREA_MAX_PX}px`,
                 overflowY: "hidden",
@@ -491,11 +488,9 @@ export function PendingQuestionWizard({
                 disabled={answeringQuestion || !allQuestionsReady}
                 className="rounded-lg px-4 py-2 text-[12.5px] font-semibold transition-all focus-ring disabled:cursor-not-allowed disabled:opacity-40"
                 style={{
-                  color: "oklch(0.14 0 0)",
-                  background:
-                    "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))",
-                  boxShadow:
-                    "inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 18px -4px var(--color-accent-glow), 0 0 0 1px var(--color-accent-soft)",
+                  color: "oklch(1 0 0)",
+                  background: "oklch(0.145 0 0)",
+                  boxShadow: "0 10px 24px -18px oklch(0 0 0 / 0.35)",
                   letterSpacing: "0.04em",
                 }}
               >
@@ -510,11 +505,9 @@ export function PendingQuestionWizard({
                 disabled={answeringQuestion || !currentQuestionReady}
                 className="rounded-lg px-4 py-2 text-[12.5px] font-semibold transition-all focus-ring disabled:cursor-not-allowed disabled:opacity-40"
                 style={{
-                  color: "oklch(0.14 0 0)",
-                  background:
-                    "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))",
-                  boxShadow:
-                    "inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 18px -4px var(--color-accent-glow), 0 0 0 1px var(--color-accent-soft)",
+                  color: "oklch(1 0 0)",
+                  background: "oklch(0.145 0 0)",
+                  boxShadow: "0 10px 24px -18px oklch(0 0 0 / 0.35)",
                   letterSpacing: "0.04em",
                 }}
               >
