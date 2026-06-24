@@ -278,26 +278,26 @@ body {
 
 /* 玻璃面板 — GlassModal / GlassPopover 的内容容器样式 */
 .arc-glass-panel {
-    background: oklch(1 0 0 / 0.98);
+    background: oklch(1 0 0);
     border: 1px solid var(--color-hairline);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow:
-        0 18px 48px -36px oklch(0 0 0 / 0.28),
+        0 14px 32px -26px oklch(0 0 0 / 0.22),
         inset 0 1px 0 oklch(1 0 0 / 0.80);
 }
 
-/* 顶部 hairline 渐变线（accent 默认 / warm 用 data-tone="warm"） */
+/* 顶部 hairline：不再使用彩色渐变，避免浮层残留玻璃感 */
 .arc-glass-hairline {
     pointer-events: none;
     position: absolute;
     inset-inline: 0;
     top: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-accent-soft), transparent);
+    background: var(--color-hairline-soft);
 }
 .arc-glass-hairline[data-tone="warm"] {
-    background: linear-gradient(90deg, transparent, var(--color-warm-fade), transparent);
+    background: var(--color-hairline-soft);
 }
 
 /* 玻璃 X 关闭按钮 */
