@@ -346,7 +346,11 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               {runningCount > 0 && (
                 <span
                   className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold"
-                  style={{ background: "oklch(0.145 0 0)", color: "oklch(1 0 0)" }}
+                  style={{
+                    background: "oklch(1 0 0)",
+                    color: "var(--color-text)",
+                    border: "1px solid var(--color-hairline-strong)",
+                  }}
                 >
                   {runningCount}
                 </span>
@@ -369,9 +373,10 @@ export function GlobalHeader({ onNavigateBack }: GlobalHeaderProps) {
               disabled={!currentProjectName || exportingProject}
               className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-ring disabled:cursor-not-allowed disabled:opacity-50"
               style={{
-                background: "oklch(0.145 0 0)",
-                color: "oklch(1 0 0)",
-                boxShadow: "0 10px 24px -18px oklch(0 0 0 / 0.35)",
+                background: "oklch(1 0 0)",
+                border: "1px solid var(--color-hairline-strong)",
+                color: "var(--color-text)",
+                boxShadow: "0 10px 24px -20px oklch(0 0 0 / 0.22)",
               }}
               title={t("dashboard:export_project_zip")}
               aria-label={t("dashboard:export_project_zip")}

@@ -73,29 +73,29 @@ interface PhaseTone {
 
 const PHASE_TONE: Record<Phase, PhaseTone> = {
   setup: {
-    dot: "oklch(0.62 0.006 95)",
-    text: "oklch(0.38 0.006 95)",
+    dot: "var(--color-text-4)",
+    text: "var(--color-text-2)",
     glow: "transparent",
   },
   worldbuilding: {
-    dot: "oklch(0.78 0.10 220)",
-    text: "oklch(0.86 0.06 220)",
-    glow: "oklch(0.78 0.10 220 / 0.35)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
   scripting: {
-    dot: "oklch(0.80 0.12 75)",
-    text: "oklch(0.90 0.08 75)",
-    glow: "oklch(0.80 0.12 75 / 0.35)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
   production: {
-    dot: "oklch(0.84 0.15 112)",
-    text: "oklch(0.42 0.11 122)",
-    glow: "oklch(0.84 0.15 112 / 0.40)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
   completed: {
-    dot: "oklch(0.78 0.10 155)",
-    text: "oklch(0.86 0.06 155)",
-    glow: "oklch(0.78 0.10 155 / 0.35)",
+    dot: "var(--color-text)",
+    text: "var(--color-text)",
+    glow: "transparent",
   },
 };
 
@@ -268,12 +268,12 @@ function episodeDotColor(
 ): { bg: string; glow?: string } {
   const inProductionEnd = summary.completed + summary.in_production;
   const scriptedEnd = inProductionEnd + summary.scripted;
-  if (i < summary.completed) return { bg: "var(--color-good)" };
+  if (i < summary.completed) return { bg: "var(--color-text)" };
   if (i < inProductionEnd) {
-    return { bg: "var(--color-accent)", glow: "0 0 6px var(--color-accent-glow)" };
+    return { bg: "var(--color-text)" };
   }
-  if (i < scriptedEnd) return { bg: "oklch(0.55 0.010 265)" };
-  return { bg: "oklch(0.86 0.006 95)" };
+  if (i < scriptedEnd) return { bg: "var(--color-text-3)" };
+  return { bg: "var(--color-hairline-strong)" };
 }
 
 function EpisodeStrip({ summary }: { summary: ProjectStatus["episodes_summary"] }) {
@@ -300,21 +300,21 @@ function gradientProgressStyles(variant: "accent" | "good"): {
   trackStyle: CSSProperties;
   barStyle: CSSProperties;
 } {
-  const trackStyle: CSSProperties = { background: "oklch(0.62 0.08 112 / 0.22)" };
+  const trackStyle: CSSProperties = { background: "var(--color-hairline-soft)" };
   if (variant === "good") {
     return {
       trackStyle,
       barStyle: {
-        background: "linear-gradient(90deg, var(--color-good), oklch(0.86 0.08 155))",
-        boxShadow: "0 0 6px var(--color-good)",
+        background: "var(--color-text)",
+        boxShadow: "none",
       },
     };
   }
   return {
     trackStyle,
     barStyle: {
-      background: "linear-gradient(90deg, var(--color-accent), var(--color-accent-2))",
-      boxShadow: "0 0 6px var(--color-accent-glow)",
+      background: "var(--color-text)",
+      boxShadow: "none",
     },
   };
 }
@@ -450,7 +450,7 @@ function ProjectCard({ project, styleLabel, phaseLabels, t, onDelete }: ProjectC
               className="font-mono text-[10.5px] font-semibold tabular-nums"
               style={{
                 color:
-                  phase === "completed" ? "var(--color-good)" : "var(--color-accent-2)",
+                  "var(--color-text)",
               }}
             >
               {progressPct}%
@@ -550,7 +550,7 @@ function NowEditingCard({ project, styleLabel, phaseLabels, t }: NowEditingCardP
         <span
           aria-hidden
           className="font-editorial pointer-events-none absolute right-[-6px] top-2 hidden italic sm:block"
-          style={{ fontSize: 120, lineHeight: 1, color: "oklch(0.80 0.12 112 / 0.24)" }}
+          style={{ fontSize: 120, lineHeight: 1, color: "oklch(0 0 0 / 0.06)" }}
         >
           now
         </span>
@@ -563,8 +563,8 @@ function NowEditingCard({ project, styleLabel, phaseLabels, t }: NowEditingCardP
                 width: 5,
                 height: 5,
                 borderRadius: 3,
-                background: "var(--color-accent)",
-                boxShadow: "0 0 8px var(--color-accent-glow)",
+                background: "var(--color-text)",
+                boxShadow: "none",
               }}
             />
             {t("dashboard:lobby_continue_editing_chip")}
@@ -600,7 +600,7 @@ function NowEditingCard({ project, styleLabel, phaseLabels, t }: NowEditingCardP
               barClassName="rounded-none"
               barStyle={barStyle}
             />
-            <span className="font-mono text-[11px] font-semibold tabular-nums text-accent-2">
+            <span className="font-mono text-[11px] font-semibold tabular-nums text-text">
               {progressPct}%
             </span>
           </div>
@@ -692,7 +692,7 @@ function PlaceholderTile({ onClick, title, kicker, icon, ariaLabel }: Placeholde
           style={{
             aspectRatio: "2 / 1",
             background:
-              "radial-gradient(120% 80% at 30% 30%, oklch(0.94 0.12 108 / 0.18) 0%, transparent 60%), oklch(1 0 0 / 0.72)",
+              "linear-gradient(180deg, oklch(1 0 0), oklch(0.965 0 0))",
           }}
         >
           <div className="flex flex-col items-center gap-2.5 transition-transform motion-safe:group-hover:-translate-y-0.5">
@@ -701,11 +701,11 @@ function PlaceholderTile({ onClick, title, kicker, icon, ariaLabel }: Placeholde
               className="grid h-12 w-12 place-items-center rounded-[12px]"
               style={{
                 background:
-                  "linear-gradient(180deg, var(--color-accent), var(--color-accent-2))",
-                border: "1px solid var(--color-accent-soft)",
+                  "oklch(1 0 0)",
+                border: "1px solid var(--color-hairline-strong)",
                 boxShadow:
-                  "inset 0 1px 0 oklch(1 0 0 / 0.06), 0 8px 22px -14px var(--color-accent)",
-                color: "var(--color-accent-2)",
+                  "inset 0 1px 0 oklch(1 0 0 / 0.75), 0 8px 18px -16px oklch(0 0 0 / 0.25)",
+                color: "var(--color-text)",
               }}
             >
               {icon}
@@ -800,12 +800,12 @@ function TopBar({
       className="sticky top-0 z-30"
       style={{
         background:
-          "linear-gradient(180deg, oklch(1 0 0 / 0.92), oklch(0.985 0.004 95 / 0.88))",
+          "linear-gradient(180deg, oklch(1 0 0 / 0.96), oklch(0.985 0 0 / 0.92))",
         backdropFilter: "blur(28px) saturate(1.5)",
         WebkitBackdropFilter: "blur(28px) saturate(1.5)",
         borderBottom: "1px solid var(--color-hairline)",
         boxShadow:
-          "inset 0 1px 0 oklch(1 0 0 / 0.46), 0 12px 30px -24px oklch(0.40 0.08 120 / 0.42)",
+          "inset 0 1px 0 oklch(1 0 0 / 0.70), 0 12px 30px -24px oklch(0 0 0 / 0.22)",
       }}
     >
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6">
@@ -973,19 +973,19 @@ function HeroStrip({ totals, t }: HeroStripProps) {
       key: "prod",
       label: t("dashboard:lobby_stat_production"),
       value: totals.production,
-      tone: { color: "var(--color-accent-2)" },
+      tone: { color: "var(--color-text)" },
     },
     {
       key: "draft",
       label: t("dashboard:lobby_stat_drafts"),
       value: totals.drafts,
-      tone: { color: "oklch(0.86 0.06 75)" },
+      tone: { color: "var(--color-text)" },
     },
     {
       key: "done",
       label: t("dashboard:lobby_stat_completed"),
       value: totals.completed,
-      tone: { color: "var(--color-good)" },
+      tone: { color: "var(--color-text)" },
     },
   ];
 
@@ -1010,7 +1010,7 @@ function HeroStrip({ totals, t }: HeroStripProps) {
                 { text: t(`dashboard:${greetingKey}`), after: <br /> },
                 {
                   text: subtitle,
-                  style: { fontStyle: "italic", color: "var(--color-accent-2)" },
+                  style: { fontStyle: "italic", color: "var(--color-text)" },
                 },
               ] satisfies TypewriterSegment[]
             }
@@ -1021,7 +1021,7 @@ function HeroStrip({ totals, t }: HeroStripProps) {
         </p>
       </div>
       <div className="flex min-w-0 flex-col items-start justify-between gap-2.5 md:items-end">
-        <div className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-2">
+        <div className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-text">
           {t("dashboard:lobby_hero_eyebrow")} — {dateLine}
         </div>
         <div
@@ -1085,7 +1085,7 @@ function FilterPills({ active, onChange, counts, phaseLabels, t }: FilterPillsPr
       style={{
         top: "var(--lobby-topbar-h, 57px)",
         background:
-          "linear-gradient(180deg, oklch(1 0 0 / 0.54), oklch(0.96 0.060 108 / 0.40))",
+          "linear-gradient(180deg, oklch(1 0 0 / 0.70), oklch(0.965 0 0 / 0.54))",
         backdropFilter: "blur(16px) saturate(1.1)",
         borderTopWidth: 1,
         borderTopColor: "var(--color-hairline-soft)",
@@ -1377,7 +1377,7 @@ export function ProjectsPage() {
       style={
         {
           background:
-            "radial-gradient(900px 440px at 10% -12%, oklch(1 0 0 / 0.72), transparent 58%), linear-gradient(180deg, oklch(0.995 0.003 95 / 0.94), oklch(0.965 0.010 96 / 0.90))",
+            "linear-gradient(180deg, oklch(1 0 0 / 0.96), oklch(0.965 0 0 / 0.92))",
         }
       }
     >

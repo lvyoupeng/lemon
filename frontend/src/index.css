@@ -129,12 +129,71 @@ body {
     --color-text-2: oklch(0.320 0 0);
     --color-text-3: oklch(0.500 0 0);
     --color-text-4: oklch(0.640 0 0);
-    --color-accent: oklch(0.145 0 0);
-    --color-accent-2: oklch(0.145 0 0);
-    --color-accent-soft: oklch(0.145 0 0 / 0.16);
-    --color-accent-dim: oklch(0.935 0 0);
+    --color-accent: oklch(1 0 0);
+    --color-accent-2: oklch(1 0 0);
+    --color-accent-soft: oklch(0.845 0 0);
+    --color-accent-dim: oklch(1 0 0);
     --color-accent-glow: oklch(0 0 0 / 0.10);
+    --color-good: oklch(0.145 0 0);
+    --color-warn: oklch(0.145 0 0);
+    --color-danger: oklch(0.145 0 0);
+    --color-warm: oklch(0.145 0 0);
+    --color-warm-bright: oklch(0.145 0 0);
+    --color-warm-fade: oklch(0.145 0 0 / 0.45);
+    --color-warm-soft: oklch(0.94 0 0);
+    --color-warm-tint: oklch(0.96 0 0);
+    --color-warm-tint-faint: oklch(0.985 0 0);
+    --color-warm-ring: oklch(0.70 0 0);
+    --color-warm-glow: oklch(0 0 0 / 0.10);
+    --color-danger-2: oklch(0.145 0 0);
+    --color-danger-bright: oklch(0.145 0 0);
+    --color-danger-soft: oklch(0.94 0 0);
+    --color-danger-ring: oklch(0.70 0 0);
+    --color-danger-glow: oklch(0 0 0 / 0.10);
     --shadow-glow: 0 10px 28px oklch(0 0 0 / 0.08);
+}
+
+.apple-workspace-theme .text-accent,
+.apple-workspace-theme .text-accent-2,
+.apple-workspace-theme .text-good,
+.apple-workspace-theme .text-warm,
+.apple-workspace-theme .text-warm-bright,
+.apple-workspace-theme .text-danger,
+.apple-workspace-theme .text-danger-2 {
+    color: var(--color-text) !important;
+}
+
+.apple-workspace-theme .text-text-3,
+.apple-workspace-theme .text-text-4 {
+    color: var(--color-text-2) !important;
+}
+
+.apple-workspace-theme .bg-accent,
+.apple-workspace-theme .bg-accent-dim,
+.apple-workspace-theme .bg-accent-soft,
+.apple-workspace-theme .bg-warm,
+.apple-workspace-theme .bg-warm-tint,
+.apple-workspace-theme .bg-warm-soft,
+.apple-workspace-theme .bg-danger,
+.apple-workspace-theme .bg-danger-soft {
+    background: oklch(1 0 0) !important;
+}
+
+.apple-workspace-theme .border-accent,
+.apple-workspace-theme .border-accent\/25,
+.apple-workspace-theme .border-accent\/40,
+.apple-workspace-theme .border-accent\/45,
+.apple-workspace-theme .border-accent-soft,
+.apple-workspace-theme .border-warm-ring,
+.apple-workspace-theme .border-danger-ring {
+    border-color: var(--color-hairline) !important;
+}
+
+.apple-workspace-theme .shadow-glow,
+.apple-workspace-theme [class*="shadow-"][class*="accent"],
+.apple-workspace-theme [class*="shadow-"][class*="warm"],
+.apple-workspace-theme [class*="shadow-"][class*="danger"] {
+    box-shadow: none !important;
 }
 
 .agent-dark-theme {
@@ -270,28 +329,23 @@ body {
 
 /* 主按钮 CTA — accent 默认，warm/danger 用 data-tone */
 .arc-btn-primary {
-    color: oklch(1 0 0);
-    background: oklch(0.145 0 0);
-    box-shadow: 0 10px 24px -18px oklch(0 0 0 / 0.35);
+    color: var(--color-text);
+    background: oklch(1 0 0);
+    border: 1px solid var(--color-hairline-strong);
+    box-shadow: 0 10px 24px -20px oklch(0 0 0 / 0.22);
     transition: transform 150ms, opacity 150ms;
 }
 .arc-btn-primary[data-tone="warm"] {
-    background: linear-gradient(135deg, var(--color-warm-bright), var(--color-warm));
-    box-shadow:
-        inset 0 1px 0 oklch(1 0 0 / 0.35),
-        0 6px 18px -6px var(--color-warm-glow),
-        0 0 0 1px var(--color-warm-ring);
+    background: oklch(1 0 0);
+    box-shadow: 0 10px 24px -20px oklch(0 0 0 / 0.22);
 }
 .arc-btn-primary[data-tone="danger"] {
-    background: linear-gradient(135deg, var(--color-danger-bright), var(--color-danger-2));
-    box-shadow:
-        inset 0 1px 0 oklch(1 0 0 / 0.35),
-        0 6px 18px -6px var(--color-danger-glow),
-        0 0 0 1px var(--color-danger-ring);
+    background: oklch(1 0 0);
+    box-shadow: 0 10px 24px -20px oklch(0 0 0 / 0.22);
 }
 .arc-btn-primary:hover:not(:disabled) {
     transform: none;
-    background: oklch(0.245 0 0);
+    background: oklch(0.965 0 0);
 }
 
 .apple-workspace-theme .markdown-body,

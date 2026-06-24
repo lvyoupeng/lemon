@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect, useId } from "react";
 import { voidCall, voidPromise } from "@/utils/async";
-import { Bot, Send, Square, Plus, ChevronDown, Trash2, MessageSquare, PanelRightClose, Paperclip, X } from "lucide-react";
+import { Send, Square, Plus, ChevronDown, Trash2, MessageSquare, PanelRightClose, Paperclip, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
@@ -19,6 +19,7 @@ import { ChatMessage } from "./chat/ChatMessage";
 import { composeAllTurns } from "./chat/utils";
 import { uid } from "@/utils/id";
 import { formatShortDateTime } from "@/utils/date-format";
+import { BRAND } from "@/branding";
 
 const MAX_IMAGES = 5;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB
@@ -94,9 +95,10 @@ function SessionSelector({
                   className="group flex items-center gap-2 px-3 py-2 text-[12.5px] transition-colors"
                   style={
                     isActive
-                      ? {
-                          background: "var(--color-accent-dim)",
-                          color: "var(--color-accent-2)",
+                        ? {
+                          background: "oklch(1 0 0)",
+                          color: "var(--color-text)",
+                          boxShadow: "inset 3px 0 0 var(--color-text)",
                         }
                       : { color: "var(--color-text-2)" }
                   }
@@ -124,7 +126,7 @@ function SessionSelector({
                     className="focus-ring shrink-0 rounded p-0.5 opacity-0 transition-all group-hover:opacity-100 focus-visible:opacity-100"
                     style={{ color: "var(--color-text-4)" }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.color = "var(--color-danger)";
+                      e.currentTarget.style.color = "var(--color-text)";
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.color = "var(--color-text-4)";
@@ -147,9 +149,9 @@ function SessionSelector({
 function StatusDot({ status }: { status: string }) {
   const colorMap: Record<string, string> = {
     idle: "var(--color-text-4)",
-    running: "var(--color-warn)",
-    completed: "var(--color-good)",
-    error: "var(--color-danger)",
+    running: "var(--color-text)",
+    completed: "var(--color-text)",
+    error: "var(--color-text)",
     interrupted: "var(--color-text-3)",
   };
   return (
@@ -393,24 +395,23 @@ export function AgentCopilot() {
             <PanelRightClose aria-hidden className="h-4 w-4" />
           </button>
           <div
-            className="grid h-6 w-6 shrink-0 place-items-center rounded-md"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-md"
             style={{
-              background:
-                "linear-gradient(135deg, var(--color-accent), var(--color-accent-2))",
-              color: "oklch(0.12 0 0)",
+              background: "oklch(1 0 0)",
+              border: "1px solid var(--color-hairline)",
             }}
           >
-            <Bot className="h-3.5 w-3.5" />
+            <img src={BRAND.logoSrc} alt="" className="h-5 w-5 rounded" />
           </div>
           {isRunning ? (
             <span
               className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[12px]"
-              style={{ color: "var(--color-accent-2)" }}
+              style={{ color: "var(--color-text)" }}
               title={t("arcreel_agent")}
             >
               <span
                 className="h-1.5 w-1.5 animate-pulse rounded-full"
-                style={{ background: "var(--color-accent)" }}
+                style={{ background: "var(--color-text)" }}
               />
               {t("thinking")}
             </span>
@@ -453,16 +454,12 @@ export function AgentCopilot() {
             <div
               className="mb-3 grid h-12 w-12 place-items-center rounded-2xl"
               style={{
-                background:
-                  "linear-gradient(135deg, oklch(1 0 0), oklch(0.965 0.010 96))",
-                border: "1px solid var(--color-accent-soft)",
-                boxShadow: "0 0 24px -8px var(--color-accent-glow)",
+                background: "oklch(1 0 0)",
+                border: "1px solid var(--color-hairline)",
+                boxShadow: "0 12px 28px -24px oklch(0 0 0 / 0.25)",
               }}
             >
-              <Bot
-                className="h-5 w-5"
-                style={{ color: "var(--color-accent-2)" }}
-              />
+              <img src={BRAND.logoSrc} alt="" className="h-8 w-8 rounded-lg" />
             </div>
             <p
               className="display-serif text-[14px] font-semibold"
@@ -501,8 +498,8 @@ export function AgentCopilot() {
           className="px-3 py-2 text-[11.5px]"
           style={{
             borderTop: "1px solid oklch(0.70 0.18 25 / 0.3)",
-            background: "oklch(0.70 0.18 25 / 0.12)",
-            color: "oklch(0.85 0.10 25)",
+            background: "oklch(1 0 0)",
+            color: "var(--color-text)",
           }}
         >
           {error || attachError}
@@ -537,19 +534,19 @@ export function AgentCopilot() {
                   onClick={() => removeImage(img.id)}
                   className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full transition-colors focus-ring"
                   style={{
-                    background: "oklch(0.14 0 0)",
-                    color: "var(--color-text-2)",
-                    border: "1px solid var(--color-hairline)",
+                    background: "oklch(1 0 0)",
+                    color: "var(--color-text)",
+                    border: "1px solid var(--color-hairline-strong)",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "var(--color-danger)";
-                    e.currentTarget.style.color = "oklch(0.14 0 0)";
-                    e.currentTarget.style.borderColor = "var(--color-danger)";
+                    e.currentTarget.style.background = "oklch(0.965 0 0)";
+                    e.currentTarget.style.color = "var(--color-text)";
+                    e.currentTarget.style.borderColor = "var(--color-hairline-strong)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "oklch(0.14 0 0)";
-                    e.currentTarget.style.color = "var(--color-text-2)";
-                    e.currentTarget.style.borderColor = "var(--color-hairline)";
+                    e.currentTarget.style.background = "oklch(1 0 0)";
+                    e.currentTarget.style.color = "var(--color-text)";
+                    e.currentTarget.style.borderColor = "var(--color-hairline-strong)";
                   }}
                   aria-label={t("remove_image")}
                 >
@@ -563,14 +560,12 @@ export function AgentCopilot() {
         <div
           className="relative flex items-end gap-2 rounded-lg px-3 py-2 transition-colors"
           style={{
-            border: `1px solid ${isDragOver ? "var(--color-accent)" : "var(--color-hairline)"}`,
-            background: isDragOver
-              ? "var(--color-accent-dim)"
-              : "oklch(1 0 0)",
+            border: `1px solid ${isDragOver ? "var(--color-hairline-strong)" : "var(--color-hairline)"}`,
+            background: "oklch(1 0 0)",
             backdropFilter: "blur(8px)",
             WebkitBackdropFilter: "blur(8px)",
             boxShadow: isDragOver
-              ? "0 0 0 3px var(--color-accent-soft), inset 0 1px 0 oklch(1 0 0 / 0.04)"
+              ? "0 0 0 3px oklch(0 0 0 / 0.06), inset 0 1px 0 oklch(1 0 0 / 0.75)"
               : "inset 0 1px 0 oklch(1 0 0 / 0.04)",
           }}
           onDragOver={handleDragOver}
@@ -641,9 +636,9 @@ export function AgentCopilot() {
             <button
               onClick={voidPromise(interrupt)}
               className="shrink-0 rounded p-1.5 transition-colors focus-ring"
-              style={{ color: "var(--color-danger)" }}
+              style={{ color: "var(--color-text)" }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "oklch(0.70 0.18 25 / 0.15)";
+                e.currentTarget.style.background = "oklch(0.965 0 0)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
@@ -659,11 +654,11 @@ export function AgentCopilot() {
               disabled={(!localInput.trim() && attachedImages.length === 0) || inputDisabled}
               className="shrink-0 rounded-md p-1.5 transition-opacity focus-ring disabled:cursor-not-allowed disabled:opacity-30"
               style={{
-                color: "oklch(0.14 0 0)",
-                background:
-                  "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))",
+                color: "var(--color-text)",
+                background: "oklch(1 0 0)",
+                border: "1px solid var(--color-hairline-strong)",
                 boxShadow:
-                  "inset 0 1px 0 oklch(1 0 0 / 0.3), 0 4px 14px -4px var(--color-accent-glow)",
+                  "inset 0 1px 0 oklch(1 0 0 / 0.75), 0 8px 18px -16px oklch(0 0 0 / 0.28)",
               }}
               title={t("send_message")}
               aria-label={t("send_message")}

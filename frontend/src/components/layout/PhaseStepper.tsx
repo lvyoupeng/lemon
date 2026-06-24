@@ -46,8 +46,9 @@ export function PhaseStepper({ currentPhase }: PhaseStepperProps) {
                   style={
                     isActive
                       ? {
-                          background: "oklch(0.145 0 0)",
-                          color: "oklch(1 0 0)",
+                          background: "oklch(1 0 0)",
+                          color: "var(--color-text)",
+                          border: "1px solid var(--color-hairline-strong)",
                           boxShadow: "none",
                         }
                       : {

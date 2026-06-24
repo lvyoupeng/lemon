@@ -145,11 +145,10 @@ export function AssetSidebar({ className }: AssetSidebarProps) {
         width: collapsed ? 64 : 256,
         transition: "width .18s ease",
         borderRight: "1px solid var(--color-hairline)",
-        background:
-          "linear-gradient(180deg, oklch(1 0 0 / 0.50), oklch(0.96 0.060 108 / 0.36))",
-        backdropFilter: "blur(22px) saturate(1.25)",
-        WebkitBackdropFilter: "blur(22px) saturate(1.25)",
-        boxShadow: "inset -1px 0 0 oklch(1 0 0 / 0.28)",
+        background: "oklch(1 0 0)",
+        backdropFilter: "none",
+        WebkitBackdropFilter: "none",
+        boxShadow: "none",
       }}
     >
       {/* ---- Workspace nav ---- */}
@@ -176,7 +175,7 @@ export function AssetSidebar({ className }: AssetSidebarProps) {
                 <span
                   className="absolute -left-px top-[7px] bottom-[7px] w-0.5 rounded"
                   style={{
-                    background: "oklch(0.145 0 0)",
+                    background: "var(--color-text)",
                     boxShadow: "none",
                   }}
                 />

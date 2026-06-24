@@ -58,8 +58,9 @@ export function ProjectMenu() {
         <div
           className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[11.5px] font-bold"
           style={{
-            background: "oklch(0.145 0 0)",
-            color: "oklch(1 0 0)",
+            background: "oklch(1 0 0)",
+            color: "var(--color-text)",
+            border: "1px solid var(--color-hairline-strong)",
             boxShadow: "none",
           }}
         >
@@ -119,7 +120,11 @@ export function ProjectMenu() {
           >
             <div
               className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-md text-sm font-bold"
-              style={{ background: "oklch(0.145 0 0)", color: "oklch(1 0 0)" }}
+              style={{
+                background: "oklch(1 0 0)",
+                color: "var(--color-text)",
+                border: "1px solid var(--color-hairline-strong)",
+              }}
             >
               {initial}
             </div>
@@ -134,8 +139,9 @@ export function ProjectMenu() {
                 <span
                   className="num rounded-[3px] px-1 py-px text-[9.5px] font-bold"
                   style={{
-                    background: "oklch(0.145 0 0)",
-                    color: "oklch(1 0 0)",
+                    background: "oklch(1 0 0)",
+                    color: "var(--color-text)",
+                    border: "1px solid var(--color-hairline)",
                     letterSpacing: "0.4px",
                   }}
                 >

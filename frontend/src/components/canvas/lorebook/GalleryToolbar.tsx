@@ -19,9 +19,9 @@ export function GalleryToolbar({ title, count, onAdd, onPickFromLibrary }: Props
       className="sticky top-0 z-10 flex items-center gap-3 px-5 py-3"
       style={{
         background:
-          "linear-gradient(180deg, oklch(1 0 0 / 0.92), oklch(0.965 0.004 95 / 0.78))",
-        backdropFilter: "blur(10px)",
-        WebkitBackdropFilter: "blur(10px)",
+          "oklch(1 0 0 / 0.96)",
+        backdropFilter: "none",
+        WebkitBackdropFilter: "none",
         borderBottom: "1px solid var(--color-hairline-soft)",
       }}
     >
@@ -30,9 +30,8 @@ export function GalleryToolbar({ title, count, onAdd, onPickFromLibrary }: Props
         aria-hidden
         className="h-3 w-[3px] rounded-full"
         style={{
-          background:
-            "linear-gradient(180deg, var(--color-accent-2), var(--color-accent))",
-          boxShadow: "0 0 8px var(--color-accent-glow)",
+          background: "var(--color-text)",
+          boxShadow: "none",
         }}
       />
       <h2
@@ -45,8 +44,8 @@ export function GalleryToolbar({ title, count, onAdd, onPickFromLibrary }: Props
         className="num inline-flex items-center justify-center rounded-md px-1.5 py-[2px] text-[10.5px]"
         style={{
           color: "var(--color-text-3)",
-          background: "var(--color-accent-dim)",
-          border: "1px solid var(--color-accent-soft)",
+          background: "oklch(1 0 0)",
+          border: "1px solid var(--color-hairline)",
           minWidth: 22,
         }}
       >
@@ -81,11 +80,11 @@ export function GalleryToolbar({ title, count, onAdd, onPickFromLibrary }: Props
         onClick={onAdd}
         className="focus-ring inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-[11.5px] font-medium transition-transform"
         style={{
-          color: "oklch(0.14 0 0)",
-          background:
-            "linear-gradient(135deg, var(--color-accent-2), var(--color-accent))",
+          color: "var(--color-text)",
+          background: "oklch(1 0 0)",
+          border: "1px solid var(--color-hairline-strong)",
           boxShadow:
-            "inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 18px -4px var(--color-accent-glow), 0 0 0 1px var(--color-accent-soft)",
+            "inset 0 1px 0 oklch(1 0 0 / 0.75), 0 8px 18px -16px oklch(0 0 0 / 0.28)",
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = "translateY(-1px)";

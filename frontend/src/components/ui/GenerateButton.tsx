@@ -2,7 +2,7 @@ import { Sparkles, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // ---------------------------------------------------------------------------
-// GenerateButton — v3 视觉：紫色 accent 梯度 + glow 光晕
+// GenerateButton — neutral workspace CTA.
 // ---------------------------------------------------------------------------
 
 interface GenerateButtonProps {
@@ -14,12 +14,10 @@ interface GenerateButtonProps {
   layoutId?: string;
 }
 
-const ACTIVE_BG =
-  "linear-gradient(135deg, var(--color-accent-2), var(--color-accent))";
-const LOADING_BG =
-  "linear-gradient(135deg, oklch(0.66 0.08 295), oklch(0.58 0.07 295))";
+const ACTIVE_BG = "oklch(1 0 0)";
+const LOADING_BG = "oklch(0.955 0 0)";
 const ACTIVE_SHADOW =
-  "inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 18px -4px var(--color-accent-glow), 0 0 0 1px var(--color-accent-soft)";
+  "inset 0 1px 0 oklch(1 0 0 / 0.75), 0 8px 18px -16px oklch(0 0 0 / 0.28), 0 0 0 1px var(--color-hairline-strong)";
 
 export function GenerateButton({
   onClick,
@@ -42,7 +40,7 @@ export function GenerateButton({
         isDisabled ? "cursor-not-allowed opacity-60" : ""
       } ${className ?? ""}`}
       style={{
-        color: "oklch(0.14 0 0)",
+        color: "var(--color-text)",
         background: loading ? LOADING_BG : ACTIVE_BG,
         boxShadow: ACTIVE_SHADOW,
       }}
